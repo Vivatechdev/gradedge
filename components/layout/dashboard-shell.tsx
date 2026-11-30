@@ -31,6 +31,7 @@ import {
   Scale,
   Building2,
   FileCheck,
+  UserCog,
 } from "lucide-react";
 
 export interface DashboardNavSubItem {
@@ -98,6 +99,7 @@ export function DashboardShell({
     { label: "Currency and Prices", href: "/admin/prices", icon: CreditCard },
     { label: "Content and Blog", href: "/admin/blog", icon: BookOpen },
     { label: "Academic Integrity", href: "/admin/integrity", icon: ShieldCheck },
+    { label: "Admin Team", href: "/admin/team", icon: UserCog },
     { label: "Platform Settings", href: "/admin/settings", icon: Settings },
   ];
 

@@ -9,6 +9,7 @@ export type UserRole = "student" | "mentor" | "admin";
 export interface UserProfile {
   id: string;
   role: UserRole;
+  is_super_admin?: boolean;
   full_name: string;
   email: string;
   institution: string;
@@ -121,6 +122,39 @@ export async function requireRole(
     }
   }
 
+  return { user, profile };
+}
+
+const DEFAULT_SUPER_ADMIN_EMAIL = "musayefreedom@gmail.com";
+
+/**
+ * Returns true if the given profile belongs to the designated Super Admin.
+ */
+export function isSuperAdminProfile(
+  profile: Partial<UserProfile> | null | undefined
+): boolean {
+  if (!profile || profile.role !== "admin") return false;
+  if (profile.is_super_admin) return true;
+  const superAdminEmail = (
+    process.env.SUPER_ADMIN_EMAIL || DEFAULT_SUPER_ADMIN_EMAIL
+  )
+    .toLowerCase()
+    .trim();
+  return Boolean(profile.email && profile.email.toLowerCase().trim() === superAdminEmail);
+}
+
+/**
+ * Server-side helper: Require the designated Super Admin.
+ * Regular admins are redirected to /admin.
+ */
+export async function requireSuperAdmin(returnTo?: string): Promise<{
+  user: any;
+  profile: UserProfile;
+}> {
+  const { user, profile } = await requireRole("admin", returnTo);
+  if (!isSuperAdminProfile(profile)) {
+    redirect("/admin");
+  }
   return { user, profile };
 }
 
