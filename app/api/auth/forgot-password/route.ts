@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { ForgotPasswordSchema } from "@/lib/validators";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/server";
+import { sendPasswordResetEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -34,15 +35,29 @@ export async function POST(request: Request) {
     recordFailedAttempt("forgot-password", email);
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
-    const supabase = await createClient();
+    const adminSupabase = createServiceRoleClient();
 
-    // Call Supabase password reset flow
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${siteUrl}/api/auth/callback?next=/reset-password`,
+    // Generate recovery token via Admin API and dispatch branded reset email via Resend
+    const { data: linkData, error } = await adminSupabase.auth.admin.generateLink({
+      type: "recovery",
+      email,
     });
 
     if (error) {
       console.warn("[Forgot Password Warning]", error.message);
+    } else if (linkData?.properties?.hashed_token) {
+      const resetUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
+        linkData.properties.hashed_token
+      )}&type=recovery&next=/reset-password`;
+
+      const userName =
+        (linkData.user?.user_metadata?.full_name as string) || "Researcher";
+
+      await sendPasswordResetEmail({
+        to: email,
+        name: userName,
+        resetUrl,
+      }).catch((err) => console.error("[Password Reset Email Error]", err));
     }
 
     // Always return safe friendly message (anti-enumeration)

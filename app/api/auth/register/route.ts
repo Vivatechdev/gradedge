@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { RegisterSchema } from "@/lib/validators";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/server";
-import { sendWelcomeEmail } from "@/lib/email";
+import { sendVerificationEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -41,15 +41,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createClient();
+    const adminSupabase = createServiceRoleClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
-    // 2. Sign up user via Supabase Auth
-    const { data: authData, error: authError } = await supabase.auth.signUp({
+    // 2. Generate signup user & verification token via Admin API (bypasses Supabase default localhost mailer)
+    const { data: linkData, error: authError } = await adminSupabase.auth.admin.generateLink({
+      type: "signup",
       email,
       password,
       options: {
-        emailRedirectTo: `${siteUrl}/api/auth/callback?next=/student`,
         data: {
           full_name,
           study_level,
@@ -66,9 +66,9 @@ export async function POST(request: Request) {
 
       if (
         authError.message.toLowerCase().includes("already registered") ||
-        authError.message.toLowerCase().includes("unique constraint")
+        authError.message.toLowerCase().includes("unique constraint") ||
+        authError.message.toLowerCase().includes("already been registered")
       ) {
-        // Do not reveal email existence (neutral anti-enumeration response)
         return NextResponse.json({
           success: true,
           requiresVerification: true,
@@ -83,12 +83,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = authData?.user;
+    const user = linkData?.user;
+    const hashedToken = linkData?.properties?.hashed_token;
     const nowIso = new Date().toISOString();
 
     if (user) {
       // 3. Upsert public.profiles with role = 'student' and completed profile details
-      await supabase.from("profiles").upsert(
+      await adminSupabase.from("profiles").upsert(
         {
           id: user.id,
           role: "student",
@@ -107,23 +108,24 @@ export async function POST(request: Request) {
         { onConflict: "id" }
       );
 
-      // If user has instant session (email verification disabled in env), send welcome email now
-      if (authData.session) {
-        sendWelcomeEmail({
+      // 4. Send branded verification email via Resend pointing directly to production domain
+      if (hashedToken) {
+        const verificationUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
+          hashedToken
+        )}&type=signup&next=/student`;
+
+        await sendVerificationEmail({
           to: email,
           name: full_name,
-        }).catch((err) => console.error("[Welcome Email Error]", err));
+          verificationUrl,
+        }).catch((err) => console.error("[Verification Email Error]", err));
       }
     }
 
-    // Determine if email confirmation is required
-    const session = authData?.session;
-    const requiresVerification = !session;
-
     return NextResponse.json({
       success: true,
-      requiresVerification,
-      redirectTo: requiresVerification ? "/verify-email" : "/student",
+      requiresVerification: true,
+      redirectTo: `/verify-email?email=${encodeURIComponent(email)}`,
       user: {
         id: user?.id,
         email: user?.email,

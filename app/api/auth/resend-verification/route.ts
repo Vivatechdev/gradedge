@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { ResendVerificationSchema } from "@/lib/validators";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/server";
+import { sendVerificationEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -33,19 +34,29 @@ export async function POST(request: Request) {
 
     recordFailedAttempt("resend-verification", email, 3, 15 * 60 * 1000);
 
-    const supabase = await createClient();
+    const adminSupabase = createServiceRoleClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
-    const { error } = await supabase.auth.resend({
-      type: "signup",
+    const { data: linkData, error } = await adminSupabase.auth.admin.generateLink({
+      type: "magiclink",
       email,
-      options: {
-        emailRedirectTo: `${siteUrl}/api/auth/callback?next=/student`,
-      },
     });
 
     if (error) {
       console.warn("[Resend Verification Warning]", error.message);
+    } else if (linkData?.properties?.hashed_token && !linkData.user?.email_confirmed_at) {
+      const verificationUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
+        linkData.properties.hashed_token
+      )}&type=magiclink&next=/student`;
+
+      const userName =
+        (linkData.user?.user_metadata?.full_name as string) || "Researcher";
+
+      await sendVerificationEmail({
+        to: email,
+        name: userName,
+        verificationUrl,
+      }).catch((err) => console.error("[Resend Verification Email Error]", err));
     }
 
     // Always return safe neutral success

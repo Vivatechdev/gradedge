@@ -6,14 +6,37 @@ import { isProfileComplete } from "@/lib/auth/server";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  const tokenHash = searchParams.get("token_hash");
+  const otpType = searchParams.get("type") as
+    | "signup"
+    | "recovery"
+    | "magiclink"
+    | "invite"
+    | "email_change"
+    | null;
   const next = searchParams.get("next");
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || origin || "https://getgradedge.com";
 
-  if (code) {
-    const supabase = await createClient();
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  let authenticatedUser: any = null;
+  const supabase = await createClient();
 
+  if (tokenHash && otpType) {
+    const { data, error } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: otpType,
+    });
     if (!error && data?.user) {
-      const user = data.user;
+      authenticatedUser = data.user;
+    }
+  } else if (code) {
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error && data?.user) {
+      authenticatedUser = data.user;
+    }
+  }
+
+  if (authenticatedUser) {
+    const user = authenticatedUser;
 
       // 1. Check if user profile already exists by id OR by email (linking safety)
       let { data: existingProfile } = await supabase
@@ -90,26 +113,25 @@ export async function GET(request: NextRequest) {
       // If student and profile is incomplete, redirect to /complete-profile
       if (userRole === "student" && !profileCompleted) {
         const targetNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/student";
-        return NextResponse.redirect(`${origin}/complete-profile?returnTo=${encodeURIComponent(targetNext)}`);
+        return NextResponse.redirect(`${baseUrl}/complete-profile?returnTo=${encodeURIComponent(targetNext)}`);
       }
 
       // If explicit 'next' parameter is provided (e.g. for /reset-password)
       if (next && next.startsWith("/") && !next.startsWith("//")) {
-        return NextResponse.redirect(`${origin}${next}`);
+        return NextResponse.redirect(`${baseUrl}${next}`);
       }
 
       // Otherwise redirect based on role
       if (userRole === "admin") {
-        return NextResponse.redirect(`${origin}/admin`);
+        return NextResponse.redirect(`${baseUrl}/admin`);
       } else if (userRole === "mentor") {
-        return NextResponse.redirect(`${origin}/mentor`);
+        return NextResponse.redirect(`${baseUrl}/mentor`);
       } else {
-        return NextResponse.redirect(`${origin}/student`);
+        return NextResponse.redirect(`${baseUrl}/student`);
       }
-    }
   }
 
-  // Return the user to login with error notice if code exchange fails
-  return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
+  // Return the user to login with error notice if verification/exchange fails
+  return NextResponse.redirect(`${baseUrl}/login?error=auth_callback_failed`);
 }
 
