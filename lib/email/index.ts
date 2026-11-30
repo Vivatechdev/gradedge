@@ -68,7 +68,10 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailRes
     return { success: false, error: err.message };
   }
 
-  const from = options.from || "GradEdge Academic Solutions <support@gradedge.com>";
+  const from =
+    options.from ||
+    process.env.RESEND_FROM_EMAIL ||
+    "GradEdge Academic Solutions <support@gradedge.com>";
 
   try {
     const payload: Record<string, unknown> = {
