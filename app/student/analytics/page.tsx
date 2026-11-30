@@ -28,55 +28,15 @@ interface ChapterBurndown {
   completionDate?: string;
 }
 
-const CHAPTERS: ChapterBurndown[] = [
-  {
-    id: "ch-1",
-    name: "Chapter 1: Problem Statement and Epidemiological Hypotheses",
-    targetWords: 10000,
-    currentWords: 10250,
-    status: "completed",
-    similarityScore: "3%",
-    completionDate: "Oct 28, 2026",
-  },
-  {
-    id: "ch-2",
-    name: "Chapter 2: Literature Review and Conceptual Synthesis",
-    targetWords: 18000,
-    currentWords: 18450,
-    status: "completed",
-    similarityScore: "5%",
-    completionDate: "Nov 02, 2026",
-  },
-  {
-    id: "ch-3",
-    name: "Chapter 3: Methodology and Propensity Score Protocol",
-    targetWords: 15000,
-    currentWords: 14320,
-    status: "in_review",
-    similarityScore: "4%",
-  },
-  {
-    id: "ch-4",
-    name: "Chapter 4: Empirical Results and Covariate Balance Analysis",
-    targetWords: 22000,
-    currentWords: 11180,
-    status: "drafting",
-  },
-  {
-    id: "ch-5",
-    name: "Chapter 5: Discussion, Limitations and Policy Implications",
-    targetWords: 15000,
-    currentWords: 0,
-    status: "planned",
-  },
-];
+const CHAPTERS: ChapterBurndown[] = [];
 
 export default function StudentAnalyticsPage() {
   const student = useStudent();
 
   const totalTargetWords = CHAPTERS.reduce((sum, c) => sum + c.targetWords, 0);
   const totalWrittenWords = CHAPTERS.reduce((sum, c) => sum + c.currentWords, 0);
-  const overallPercentage = Math.round((totalWrittenWords / totalTargetWords) * 100);
+  const overallPercentage =
+    totalTargetWords > 0 ? Math.round((totalWrittenWords / totalTargetWords) * 100) : 0;
 
   return (
     <DashboardShell role="student" title="Writing Velocity and Burndown" user={student}>
@@ -136,14 +96,14 @@ export default function StudentAnalyticsPage() {
               </span>
               <div className="flex items-center justify-between pt-1">
                 <span className="font-serif text-3xl font-bold text-emerald-700">
-                  1,420
+                  0
                 </span>
                 <TrendingUp className="w-5 h-5 text-emerald-600" />
               </div>
             </CardHeader>
             <CardContent>
               <span className="text-[11px] text-stone-500 font-sans block mt-2">
-                Words per week (+18% above target velocity of 1,200 w/wk)
+                Words per week (calculated once drafts are submitted)
               </span>
             </CardContent>
           </Card>
@@ -155,14 +115,14 @@ export default function StudentAnalyticsPage() {
               </span>
               <div className="flex items-center justify-between pt-1">
                 <span className="font-serif text-2xl font-bold text-navy">
-                  May 15, 2027
+                  Not Set
                 </span>
                 <Calendar className="w-5 h-5 text-navy" />
               </div>
             </CardHeader>
             <CardContent>
-              <span className="text-[11px] text-emerald-700 font-sans block mt-2 font-medium">
-                Pacing 18 days ahead of university registry deadline
+              <span className="text-[11px] text-stone-500 font-sans block mt-2">
+                Set your target milestone dates in your active project
               </span>
             </CardContent>
           </Card>
@@ -180,7 +140,12 @@ export default function StudentAnalyticsPage() {
           </CardHeader>
 
           <CardContent className="p-5 space-y-6">
-            {CHAPTERS.map((ch) => {
+            {CHAPTERS.length === 0 ? (
+              <div className="text-center py-8 text-xs text-stone-500 font-sans">
+                No chapter milestones recorded yet. Upload a chapter draft or start a project to track writing velocity.
+              </div>
+            ) : (
+              CHAPTERS.map((ch) => {
               const chPercentage = Math.min(
                 100,
                 Math.round((ch.currentWords / ch.targetWords) * 100)
@@ -240,7 +205,8 @@ export default function StudentAnalyticsPage() {
                   </div>
                 </div>
               );
-            })}
+            })
+            )}
           </CardContent>
         </Card>
       </div>

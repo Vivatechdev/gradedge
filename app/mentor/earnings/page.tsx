@@ -38,58 +38,7 @@ const CURRENCY_RATES: Record<string, { symbol: string; rate: number; name: strin
   ZAR: { symbol: "R ", rate: 23.4, name: "South African Rand" },
 };
 
-const TRANSACTIONS: PayoutTransaction[] = [
-  {
-    id: "tx-401",
-    date: "Nov 19, 2026",
-    candidateName: "Freedom Sola",
-    milestoneTitle: "Chapter 3: Methodology Redline and Caliper Matching Diagnostics",
-    amount: 450,
-    currency: "GBP",
-    status: "processing",
-    referenceId: "HON-2026-8812",
-  },
-  {
-    id: "tx-402",
-    date: "Nov 14, 2026",
-    candidateName: "Amina Bello",
-    milestoneTitle: "Live Advisory: Dynamic Panel GMM Regression Interpretation",
-    amount: 180,
-    currency: "GBP",
-    status: "cleared",
-    referenceId: "HON-2026-8740",
-  },
-  {
-    id: "tx-403",
-    date: "Nov 08, 2026",
-    candidateName: "Chidi Okafor",
-    milestoneTitle: "Chapter 2: Conceptual Framework Review and Thematic Matrix",
-    amount: 400,
-    currency: "GBP",
-    status: "cleared",
-    referenceId: "HON-2026-8692",
-  },
-  {
-    id: "tx-404",
-    date: "Nov 03, 2026",
-    candidateName: "Khadija Umar",
-    milestoneTitle: "Research Proposal Addendum and Empirical Scope Audit",
-    amount: 250,
-    currency: "GBP",
-    status: "cleared",
-    referenceId: "HON-2026-8519",
-  },
-  {
-    id: "tx-405",
-    date: "Oct 28, 2026",
-    candidateName: "Freedom Sola",
-    milestoneTitle: "Chapter 1: Problem Statement and Epidemiological Hypotheses",
-    amount: 350,
-    currency: "GBP",
-    status: "cleared",
-    referenceId: "HON-2026-8401",
-  },
-];
+const TRANSACTIONS: PayoutTransaction[] = [];
 
 export default function MentorEarningsPage() {
   const { showToast } = useToast();

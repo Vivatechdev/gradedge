@@ -37,68 +37,7 @@ interface MenteeRecord {
   turnitinScore: string;
 }
 
-const MENTEES_DATA: MenteeRecord[] = [
-  {
-    id: "m-001",
-    name: "Freedom Sola",
-    email: "freedom.sola@university.edu",
-    institution: "Cambridge Institute of Public Health",
-    degree: "PhD in Public Health and Epidemiology",
-    field: "Quantitative / Propensity Matching",
-    topic: "Epidemiological Analysis of Maternal Health Access in Sub-Saharan Rural Districts",
-    currentMilestone: "Chapter 3: Sampling and Propensity Score Matching",
-    progressPercent: 68,
-    status: "in_review",
-    lastReviewDate: "Nov 19, 2026",
-    nextSession: "Nov 25, 2026 at 14:00 UTC",
-    turnitinScore: "4% (Compliant)",
-  },
-  {
-    id: "m-002",
-    name: "Amina Bello",
-    email: "a.bello@lse.ac.uk",
-    institution: "London School of Economics",
-    degree: "PhD in Applied Econometrics",
-    field: "Panel Data and Time-Series Stata",
-    topic: "Panel Econometrics on Carbon Pricing Mechanisms and Inflationary Pressures Across Sub-Saharan Markets",
-    currentMilestone: "Chapter 4: Stata Empirical Regression Tables",
-    progressPercent: 82,
-    status: "active",
-    lastReviewDate: "Nov 12, 2026",
-    nextSession: "Nov 28, 2026 at 10:00 UTC",
-    turnitinScore: "6% (Compliant)",
-  },
-  {
-    id: "m-003",
-    name: "Chidi Okafor",
-    email: "c.okafor@education.ox.ac.uk",
-    institution: "Faculty of Education, University of Oxford",
-    degree: "DPhil in Educational Technology",
-    field: "Qualitative Phenomenology / NVivo",
-    topic: "Qualitative Phenomenology of Hybrid Learning Experiences in Tertiary STEM",
-    currentMilestone: "NVivo Thematic Coding Framework and Audit Trail",
-    progressPercent: 54,
-    status: "scheduled",
-    lastReviewDate: "Nov 08, 2026",
-    nextSession: "Dec 02, 2026 at 15:30 UTC",
-    turnitinScore: "3% (Compliant)",
-  },
-  {
-    id: "m-004",
-    name: "Khadija Umar",
-    email: "k.umar@business.manchester.ac.uk",
-    institution: "Alliance Manchester Business School",
-    degree: "PhD in Accounting and Corporate Governance",
-    field: "Mixed-Methods / Governance Indices",
-    topic: "Corporate Governance and Financial Restatement Frequencies in Emerging Capital Markets",
-    currentMilestone: "Chapter 2: Literature Review Synthesis Matrix",
-    progressPercent: 40,
-    status: "in_review",
-    lastReviewDate: "Nov 18, 2026",
-    nextSession: "Dec 06, 2026 at 11:00 UTC",
-    turnitinScore: "5% (Compliant)",
-  },
-];
+const MENTEES_DATA: MenteeRecord[] = [];
 
 export default function MentorMenteesPage() {
   const [searchTerm, setSearchTerm] = useState("");

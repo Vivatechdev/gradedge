@@ -34,64 +34,7 @@ interface FacultyMentor {
   status: "active" | "at_capacity" | "sabbatical";
 }
 
-const MENTORS_DATA: FacultyMentor[] = [
-  {
-    id: "f-101",
-    name: "Dr. Eleanor Vance",
-    title: "Associate Professor of Quantitative Methodology",
-    institution: "University of Cambridge",
-    specialization: "Propensity Score Matching, Stata and R, Panel Econometrics",
-    activeMentees: 4,
-    maxCapacity: 4,
-    averageRating: 4.96,
-    lifetimeHonorariumGbp: 18450,
-    pendingHonorariumGbp: 450,
-    verifiedAt: "Oct 2024",
-    status: "at_capacity",
-  },
-  {
-    id: "f-102",
-    name: "Prof. Arthur Pendelton",
-    title: "Chair of Econometric Theory and Public Policy",
-    institution: "London School of Economics",
-    specialization: "Dynamic Panel GMM, Instrumental Variables, Macroeconomics",
-    activeMentees: 3,
-    maxCapacity: 5,
-    averageRating: 4.92,
-    lifetimeHonorariumGbp: 22800,
-    pendingHonorariumGbp: 800,
-    verifiedAt: "Jan 2024",
-    status: "active",
-  },
-  {
-    id: "f-103",
-    name: "Dr. Miriam Al-Hassan",
-    title: "Senior Lecturer in Qualitative Research Methods",
-    institution: "University of Oxford",
-    specialization: "Phenomenology, Grounded Theory, NVivo Reflexive Coding",
-    activeMentees: 2,
-    maxCapacity: 4,
-    averageRating: 4.98,
-    lifetimeHonorariumGbp: 14200,
-    pendingHonorariumGbp: 650,
-    verifiedAt: "May 2025",
-    status: "active",
-  },
-  {
-    id: "f-104",
-    name: "Dr. Kwesi Mensah",
-    title: "Reader in Biostatistics and Epidemiology",
-    institution: "Imperial College London",
-    specialization: "Survival Analysis, Cox Proportional Hazards, Clinical Trials",
-    activeMentees: 4,
-    maxCapacity: 4,
-    averageRating: 4.95,
-    lifetimeHonorariumGbp: 19600,
-    pendingHonorariumGbp: 1200,
-    verifiedAt: "Sep 2024",
-    status: "at_capacity",
-  },
-];
+const MENTORS_DATA: FacultyMentor[] = [];
 
 export default function AdminMentorsPage() {
   const { showToast } = useToast();

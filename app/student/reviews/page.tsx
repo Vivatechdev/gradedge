@@ -32,44 +32,14 @@ interface ChapterSubmissionReview {
   actionRequired?: string;
 }
 
-const REVIEWS: ChapterSubmissionReview[] = [
-  {
-    id: "sub-1",
-    chapterTitle: "Chapter 3: Methodology and Propensity Score Matching Protocol",
-    mentorName: "Dr. Eleanor Vance",
-    submittedAt: "Nov 20, 2026",
-    status: "in_review",
-    similarityIndex: "4% (Turnitin verified)",
-    rubricScore: "In Evaluation",
-    feedbackSummary: "Currently under review by Dr. Eleanor Vance. Expected completion within 48-hour faculty turnaround window.",
-    actionRequired: "Review Stata log sensitivity bounds in preparation for upcoming consultation.",
-  },
-  {
-    id: "sub-2",
-    chapterTitle: "Chapter 2: Literature Review and Conceptual Synthesis Matrix",
-    mentorName: "Dr. Eleanor Vance",
-    submittedAt: "Nov 02, 2026",
-    status: "approved",
-    similarityIndex: "5% (Turnitin verified)",
-    rubricScore: "19 / 20 (Grade: A+)",
-    feedbackSummary: "Exemplary thematic structuring. Agency theory synthesis successfully bridges macro and micro econometric paradigms. All minor citations integrated.",
-  },
-  {
-    id: "sub-3",
-    chapterTitle: "Chapter 1: Problem Statement and Epidemiological Hypotheses",
-    mentorName: "Dr. Eleanor Vance",
-    submittedAt: "Oct 15, 2026",
-    status: "approved",
-    similarityIndex: "3% (Turnitin verified)",
-    rubricScore: "18 / 20 (Grade: A)",
-    feedbackSummary: "Problem statement is sharp and policy-relevant. Hypotheses 1 through 4 are testable and properly operationalized against national survey data.",
-  },
-];
+const REVIEWS: ChapterSubmissionReview[] = [];
 
 export default function StudentReviewsPage() {
   const student = useStudent();
   const { showToast } = useToast();
-  const [selectedReview, setSelectedReview] = useState<ChapterSubmissionReview>(REVIEWS[0]);
+  const [selectedReview, setSelectedReview] = useState<ChapterSubmissionReview | null>(
+    REVIEWS[0] ?? null
+  );
 
   const handleDownloadDraft = (title: string) => {
     showToast(`Downloading redlined manuscript for "${title}"`, "info");
@@ -101,6 +71,13 @@ export default function StudentReviewsPage() {
         </div>
 
         {/* 2-Column Review Archive */}
+        {REVIEWS.length === 0 || !selectedReview ? (
+          <Card className="bg-white border-tone-rule">
+            <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
+              No chapter reviews yet. Submit a chapter draft from the Files section to receive faculty feedback.
+            </CardContent>
+          </Card>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Submissions History (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
@@ -234,6 +211,7 @@ export default function StudentReviewsPage() {
             </Card>
           </div>
         </div>
+        )}
       </div>
     </DashboardShell>
   );

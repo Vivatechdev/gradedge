@@ -32,56 +32,7 @@ interface AcceleratorApplication {
   submittedDate: string;
 }
 
-const APPLICATIONS: AcceleratorApplication[] = [
-  {
-    id: "app-501",
-    applicantName: "Oluwaseun Adeleke",
-    email: "o.adeleke@postgrad.ox.ac.uk",
-    targetUniversity: "University of Oxford",
-    fieldOfStudy: "Computational Genomics and Epigenetics",
-    thesisTopic: "Machine Learning Predictors of Polygenic Risk Scores in Under-Sampled African Cohorts",
-    proposedCohort: "Winter 2026 Doctoral Cohort",
-    evaluationScore: 92,
-    status: "interview_scheduled",
-    submittedDate: "Nov 18, 2026",
-  },
-  {
-    id: "app-502",
-    applicantName: "Marcus Sterling",
-    email: "m.sterling@warwick.ac.uk",
-    targetUniversity: "Warwick Business School",
-    fieldOfStudy: "Behavioral Finance and Market Microstructure",
-    thesisTopic: "High-Frequency Algorithmic Order Flow Toxicity During Central Bank Rate Announcements",
-    proposedCohort: "Winter 2026 Doctoral Cohort",
-    evaluationScore: 88,
-    status: "under_review",
-    submittedDate: "Nov 19, 2026",
-  },
-  {
-    id: "app-503",
-    applicantName: "Fatima Zahra",
-    email: "f.zahra@kcl.ac.uk",
-    targetUniversity: "King's College London",
-    fieldOfStudy: "Global Health Policy and Health Economics",
-    thesisTopic: "Cost-Effectiveness Evaluations of Universal Health Coverage Rollouts in Low-Income Federations",
-    proposedCohort: "Winter 2026 Doctoral Cohort",
-    evaluationScore: 95,
-    status: "offer_extended",
-    submittedDate: "Nov 14, 2026",
-  },
-  {
-    id: "app-504",
-    applicantName: "David Thornton",
-    email: "d.thornton@ed.ac.uk",
-    targetUniversity: "University of Edinburgh",
-    fieldOfStudy: "Environmental Law and Policy",
-    thesisTopic: "Extraterritorial Jurisdiction and Corporate Climate Due Diligence Under European Directives",
-    proposedCohort: "Winter 2026 Doctoral Cohort",
-    evaluationScore: 79,
-    status: "waitlisted",
-    submittedDate: "Nov 10, 2026",
-  },
-];
+const APPLICATIONS: AcceleratorApplication[] = [];
 
 export default function AdminApplicationsPage() {
   const { showToast } = useToast();

@@ -27,26 +27,7 @@ export async function GET(
     }
 
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      // Mock booking for development
-      const mockStarts = new Date(Date.now() + 24 * 3600 * 1000);
-      const mockEnds = new Date(mockStarts.getTime() + 20 * 60 * 1000);
-      const slotInfo = formatSlotForTimezone(mockStarts, mockEnds, "UTC");
-      return NextResponse.json({
-        booking: {
-          id: "mock-booking",
-          starts_at: mockStarts.toISOString(),
-          ends_at: mockEnds.toISOString(),
-          status: "confirmed",
-          guest_name: "Alex Researcher",
-          guest_email: "alex@university.edu",
-          meeting_url: "https://meet.google.com/lookup/gradedge-consultation",
-          timezone: "UTC",
-          localDate: slotInfo.localDate,
-          localTimeDisplay: slotInfo.localTimeDisplay,
-        },
-        canModify: true,
-        hoursUntilStart: 24,
-      });
+      return NextResponse.json({ error: "Database service is not configured." }, { status: 503 });
     }
 
     const supabase = createServiceRoleClient();
@@ -115,8 +96,7 @@ export async function POST(
     }
 
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      // Mock response for dev
-      return NextResponse.json({ success: true, action, mocked: true });
+      return NextResponse.json({ error: "Database service is not configured." }, { status: 503 });
     }
 
     const supabase = createServiceRoleClient();

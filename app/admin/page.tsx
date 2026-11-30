@@ -30,83 +30,15 @@ interface BriefItem {
   turnaroundTarget: string;
 }
 
-const RECENT_BRIEFS: BriefItem[] = [
-  {
-    id: "br-101",
-    candidateName: "Freedom Sola",
-    projectTitle: "Epidemiological Analysis of Maternal Health Access in Rural Districts",
-    institution: "University Research Scholar",
-    level: "PhD Candidate",
-    assignedMentor: "Dr. E. R.",
-    status: "active",
-    receivedDate: "Oct 27, 2026",
-    turnaroundTarget: "3 business days",
-  },
-  {
-    id: "br-102",
-    candidateName: "Amina Bello",
-    projectTitle: "Panel Econometrics on Carbon Pricing Mechanisms and Inflationary Pressures",
-    institution: "Institute of Development Economics",
-    level: "PhD Candidate",
-    assignedMentor: "Dr. A. T.",
-    status: "in_scoping",
-    receivedDate: "Oct 30, 2026",
-    turnaroundTarget: "48 hours",
-  },
-  {
-    id: "br-103",
-    candidateName: "Chidi Okafor",
-    projectTitle: "Qualitative Phenomenology of Hybrid Learning Experiences in Tertiary STEM",
-    institution: "Faculty of Education",
-    level: "Masters Researcher",
-    assignedMentor: "Dr. M. K.",
-    status: "in_scoping",
-    receivedDate: "Oct 30, 2026",
-    turnaroundTarget: "48 hours",
-  },
-  {
-    id: "br-104",
-    candidateName: "Khadija Umar",
-    projectTitle: "Corporate Governance and Financial Restatement Frequencies in Emerging Markets",
-    institution: "School of Business and Finance",
-    level: "PhD Candidate",
-    assignedMentor: "Dr. H. W.",
-    status: "active",
-    receivedDate: "Oct 25, 2026",
-    turnaroundTarget: "5 business days",
-  },
-];
+const RECENT_BRIEFS: BriefItem[] = [];
 
-const MENTOR_FACULTY_POOL = [
-  {
-    name: "Dr. E. R.",
-    specialty: "Biostatistics and Quantitative Modeling",
-    activeMentees: 4,
-    capacity: 5,
-    status: "Available",
-  },
-  {
-    name: "Dr. A. T.",
-    specialty: "Applied Econometrics and Stata/Python",
-    activeMentees: 3,
-    capacity: 4,
-    status: "Available",
-  },
-  {
-    name: "Dr. M. K.",
-    specialty: "Qualitative Inquiry and NVivo Hierarchy",
-    activeMentees: 4,
-    capacity: 4,
-    status: "At Capacity",
-  },
-  {
-    name: "Dr. H. W.",
-    specialty: "Literature Synthesis and Academic Prose",
-    activeMentees: 2,
-    capacity: 4,
-    status: "Available",
-  },
-];
+const MENTOR_FACULTY_POOL: {
+  name: string;
+  specialty: string;
+  activeMentees: number;
+  capacity: number;
+  status: string;
+}[] = [];
 
 export default function AdminDashboardPage() {
   const [filterStatus, setFilterStatus] = useState<"all" | "in_scoping" | "active">("all");
@@ -121,8 +53,8 @@ export default function AdminDashboardPage() {
       role="admin"
       title="Platform Operations"
       user={{
-        name: "Freedom Sola",
-        email: "freedom.sola@gradedge.internal",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "Academic Administration",
       }}
     >
@@ -172,11 +104,11 @@ export default function AdminDashboardPage() {
               <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-tone-muted">
                 Pending Scoping
               </span>
-              <CardTitle className="text-2xl font-serif text-navy">2 Briefs</CardTitle>
+              <CardTitle className="text-2xl font-serif text-navy">0 Briefs</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-[11px] text-tone-muted">Awaiting mentor assignment within SLA</p>
-              <span className="text-[10px] text-gold font-medium block mt-1">Average wait: 4.2 hours</span>
+              <span className="text-[10px] text-tone-muted font-medium block mt-1">No pending briefs</span>
             </CardContent>
           </Card>
 
@@ -185,11 +117,11 @@ export default function AdminDashboardPage() {
               <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-tone-muted">
                 Active Engagements
               </span>
-              <CardTitle className="text-2xl font-serif text-tone-heading">13 Scholars</CardTitle>
+              <CardTitle className="text-2xl font-serif text-tone-heading">0 Scholars</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-[11px] text-tone-muted">Mentoring cycles in progress across disciplines</p>
-              <span className="text-[10px] text-tone-muted block mt-1">9 PhD / 4 Masters</span>
+              <span className="text-[10px] text-tone-muted block mt-1">0 PhD / 0 Masters</span>
             </CardContent>
           </Card>
 
@@ -198,11 +130,11 @@ export default function AdminDashboardPage() {
               <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-tone-muted">
                 Mentor Pool Allocation
               </span>
-              <CardTitle className="text-2xl font-serif text-navy">76% Utilized</CardTitle>
+              <CardTitle className="text-2xl font-serif text-navy">0% Utilized</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-[11px] text-tone-muted">13 of 17 available mentoring slots filled</p>
-              <span className="text-[10px] text-success font-medium block mt-1">4 senior slots open</span>
+              <p className="text-[11px] text-tone-muted">0 active mentoring slots filled</p>
+              <span className="text-[10px] text-tone-muted font-medium block mt-1">No mentors assigned yet</span>
             </CardContent>
           </Card>
 
@@ -251,7 +183,7 @@ export default function AdminDashboardPage() {
                 className={`px-2.5 py-1 rounded-[1px] font-medium transition-colors cursor-pointer ${filterStatus === "in_scoping" ? "bg-navy text-white" : "text-tone-muted hover:text-tone-heading"
                   }`}
               >
-                In Scoping (2)
+                In Scoping ({RECENT_BRIEFS.filter((b) => b.status === "in_scoping").length})
               </button>
               <button
                 type="button"
@@ -259,13 +191,18 @@ export default function AdminDashboardPage() {
                 className={`px-2.5 py-1 rounded-[1px] font-medium transition-colors cursor-pointer ${filterStatus === "active" ? "bg-navy text-white" : "text-tone-muted hover:text-tone-heading"
                   }`}
               >
-                Active (2)
+                Active ({RECENT_BRIEFS.filter((b) => b.status === "active").length})
               </button>
             </div>
           </div>
 
           <div className="divide-y divide-tone-rule text-xs">
-            {filteredBriefs.map((b) => (
+            {filteredBriefs.length === 0 ? (
+              <div className="p-8 text-center text-tone-muted">
+                No researcher briefs yet. New submissions will appear here automatically.
+              </div>
+            ) : (
+            filteredBriefs.map((b) => (
               <div
                 key={b.id}
                 className="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:bg-paper/50 transition-colors"
@@ -306,7 +243,8 @@ export default function AdminDashboardPage() {
                   </Button>
                 </div>
               </div>
-            ))}
+            ))
+            )}
           </div>
         </div>
 
@@ -321,7 +259,7 @@ export default function AdminDashboardPage() {
                 Anonymous faculty pool oversight complying with Scholar and Mentor Privacy Protocols.
               </p>
             </div>
-            <Badge variant="outline">4 Mentors Online</Badge>
+            <Badge variant="outline">{MENTOR_FACULTY_POOL.length} Mentors Online</Badge>
           </div>
 
           <div className="overflow-x-auto">

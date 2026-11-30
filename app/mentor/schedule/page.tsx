@@ -32,44 +32,7 @@ interface ConsultationSession {
   prepNote: string;
 }
 
-const UPCOMING_SESSIONS: ConsultationSession[] = [
-  {
-    id: "sess-301",
-    candidateName: "Freedom Sola",
-    topic: "Propensity Score Matching Caliper Diagnostics and Covariate Balance",
-    dateStr: "Wednesday, Nov 25, 2026",
-    timeStr: "14:00 - 15:00 UTC",
-    durationMinutes: 60,
-    meetUrl: "https://meet.google.com/abc-defg-hij",
-    type: "methodology_review",
-    status: "confirmed",
-    prepNote: "Review Stata propensity log file prior to call; discuss overlap plots.",
-  },
-  {
-    id: "sess-302",
-    candidateName: "Amina Bello",
-    topic: "Panel Econometrics: Two-Way Fixed Effects vs Arellano-Bond GMM",
-    dateStr: "Friday, Nov 28, 2026",
-    timeStr: "10:00 - 10:45 UTC",
-    durationMinutes: 45,
-    meetUrl: "https://meet.google.com/klm-nopq-rst",
-    type: "methodology_review",
-    status: "confirmed",
-    prepNote: "Check serial correlation diagnostics table for lag justification.",
-  },
-  {
-    id: "sess-303",
-    candidateName: "Chidi Okafor",
-    topic: "Qualitative Oral Defense Simulation: Defending Thematic Saturation",
-    dateStr: "Tuesday, Dec 02, 2026",
-    timeStr: "15:30 - 16:30 UTC",
-    durationMinutes: 60,
-    meetUrl: "https://meet.google.com/uvw-xyza-bcd",
-    type: "defense_prep",
-    status: "confirmed",
-    prepNote: "mock defense examiner interrogation focusing on epistemology and researcher bias.",
-  },
-];
+const UPCOMING_SESSIONS: ConsultationSession[] = [];
 
 export default function MentorSchedulePage() {
   const { showToast } = useToast();

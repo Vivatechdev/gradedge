@@ -33,47 +33,7 @@ interface UniversityContract {
   status: "active" | "renewal_pending";
 }
 
-const INSTITUTIONS: UniversityContract[] = [
-  {
-    id: "inst-701",
-    institutionName: "University of Cambridge",
-    department: "Institute of Public Health and Global Health Epidemiology",
-    contractType: "doctoral_consortium",
-    allocatedSeats: 20,
-    activeSeats: 18,
-    annualValueGbp: 48000,
-    renewalDate: "Oct 2027",
-    liaisonName: "Prof. Kenneth Davies",
-    liaisonEmail: "k.davies@iph.cam.ac.uk",
-    status: "active",
-  },
-  {
-    id: "inst-702",
-    institutionName: "Oxford Africa Scholars Doctoral Consortium",
-    department: "Faculty of Social Sciences and International Development",
-    contractType: "enterprise_lab",
-    allocatedSeats: 15,
-    activeSeats: 14,
-    annualValueGbp: 36000,
-    renewalDate: "Jan 2027",
-    liaisonName: "Dr. Ngozi Nwosu",
-    liaisonEmail: "n.nwosu@qeh.ox.ac.uk",
-    status: "active",
-  },
-  {
-    id: "inst-703",
-    institutionName: "Wellcome Trust PhD Training Partnership",
-    department: "Genomics, Biostatistics and Infectious Disease Informatics",
-    contractType: "enterprise_lab",
-    allocatedSeats: 25,
-    activeSeats: 21,
-    annualValueGbp: 62500,
-    renewalDate: "Mar 2027",
-    liaisonName: "Dr. Sarah Thornton",
-    liaisonEmail: "s.thornton@wellcome.ac.uk",
-    status: "active",
-  },
-];
+const INSTITUTIONS: UniversityContract[] = [];
 
 export default function AdminInstitutionsPage() {
   const { showToast } = useToast();

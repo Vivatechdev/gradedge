@@ -33,61 +33,25 @@ interface QualityEscalation {
   description: string;
 }
 
-const DISPUTES: QualityEscalation[] = [
-  {
-    id: "dsp-601",
-    caseRef: "ESC-2026-092",
-    candidateName: "Freedom Sola",
-    mentorName: "Dr. Eleanor Vance",
-    chapter: "Chapter 3: Methodology (Propensity Score Matching)",
-    issueCategory: "supervisor_realignment",
-    issueLabel: "Supervisor Committee Realignment",
-    priority: "medium",
-    status: "second_reader_assigned",
-    reportedDate: "Nov 20, 2026",
-    description: "Candidate's university supervisor requested adding an Instrumental Variables comparison alongside PSM. Seeking additional faculty econometrics reader to validate identification assumptions.",
-  },
-  {
-    id: "dsp-602",
-    caseRef: "ESC-2026-088",
-    candidateName: "Chidi Okafor",
-    mentorName: "Dr. Miriam Al-Hassan",
-    chapter: "Chapter 2: Conceptual Framework",
-    issueCategory: "scope_creep",
-    issueLabel: "Scope and Thematic Depth Clarification",
-    priority: "low",
-    status: "open_triage",
-    reportedDate: "Nov 19, 2026",
-    description: "Candidate submitted 28,000 words instead of the scoped 15,000 word milestone. Requires agreement on whether to split into two separate review phases.",
-  },
-  {
-    id: "dsp-603",
-    caseRef: "ESC-2026-081",
-    candidateName: "Khadija Umar",
-    mentorName: "Prof. Arthur Pendelton",
-    chapter: "Chapter 4: Econometric Empirical Tables",
-    issueCategory: "turnaround_delay",
-    issueLabel: "SLA Turnaround Extension Request",
-    priority: "high",
-    status: "resolved",
-    reportedDate: "Nov 12, 2026",
-    description: "Complex dynamic GMM replication log required 12-hour review extension. Candidate notified; courtesy £100 milestone voucher applied.",
-  },
-];
+const DISPUTES: QualityEscalation[] = [];
 
 export default function AdminDisputesPage() {
   const { showToast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedDispute, setSelectedDispute] = useState<QualityEscalation>(DISPUTES[0]);
+  const [selectedDispute, setSelectedDispute] = useState<QualityEscalation | null>(
+    DISPUTES[0] ?? null
+  );
 
   const handleAssignSecondReader = () => {
+    if (!selectedDispute) return;
     showToast(
-      `Second Senior Faculty Reader (Prof. Arthur Pendelton) assigned to case ${selectedDispute.caseRef}.`,
+      `Second Senior Faculty Reader assigned to case ${selectedDispute.caseRef}.`,
       "success"
     );
   };
 
   const handleIssueVoucher = () => {
+    if (!selectedDispute) return;
     showToast(
       `Courtesy milestone credit voucher issued to ${selectedDispute.candidateName}.`,
       "info"
@@ -95,6 +59,7 @@ export default function AdminDisputesPage() {
   };
 
   const handleResolve = () => {
+    if (!selectedDispute) return;
     showToast(
       `Case ${selectedDispute.caseRef} marked as successfully resolved. Resolution statement archived.`,
       "success"
@@ -132,6 +97,13 @@ export default function AdminDisputesPage() {
         </div>
 
         {/* 2-Column Incident Workbench */}
+        {DISPUTES.length === 0 || !selectedDispute ? (
+          <Card className="bg-white border-tone-rule">
+            <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
+              No active quality escalations or disputes.
+            </CardContent>
+          </Card>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Incidents Queue (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
@@ -248,6 +220,7 @@ export default function AdminDisputesPage() {
             </Card>
           </div>
         </div>
+        )}
       </div>
     </DashboardShell>
   );

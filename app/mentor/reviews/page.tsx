@@ -35,51 +35,23 @@ interface ManuscriptReviewItem {
   summary: string;
 }
 
-const REVIEW_QUEUE: ManuscriptReviewItem[] = [
-  {
-    id: "rev-201",
-    candidateName: "Freedom Sola",
-    institution: "Cambridge Institute of Public Health",
-    title: "Epidemiological Analysis of Maternal Health Access in Rural Districts",
-    chapter: "Chapter 3: Methodology and Propensity Score Matching Protocol",
-    wordCount: 14320,
-    similarityScore: "4% (Turnitin verified)",
-    submittedAt: "Nov 20, 2026 &bull; 11:30 UTC",
-    deadlineHoursRemaining: 28,
-    status: "in_progress",
-    summary:
-      "Draft includes covariate balance tables and nearest-neighbor caliper matching algorithms. Requires faculty review on sensitivity analysis for unobserved confounders (Rosenbaum bounds).",
-  },
-  {
-    id: "rev-202",
-    candidateName: "Khadija Umar",
-    institution: "Alliance Manchester Business School",
-    title: "Corporate Governance and Financial Restatement Frequencies in Emerging Markets",
-    chapter: "Chapter 2: Literature Review Synthesis Matrix",
-    wordCount: 18450,
-    similarityScore: "5% (Turnitin verified)",
-    submittedAt: "Nov 21, 2026 &bull; 08:15 UTC",
-    deadlineHoursRemaining: 44,
-    status: "pending_review",
-    summary:
-      "Comprehensive synthesis of agency theory vs stewardship models. Seeks confirmation on synthesis matrix taxonomy and thematic structuring before supervisor committee presentation.",
-  },
-];
+const REVIEW_QUEUE: ManuscriptReviewItem[] = [];
 
 export default function MentorReviewsPage() {
   const { showToast } = useToast();
-  const [selectedReview, setSelectedReview] = useState<ManuscriptReviewItem>(REVIEW_QUEUE[0]);
+  const [selectedReview, setSelectedReview] = useState<ManuscriptReviewItem | null>(
+    REVIEW_QUEUE[0] ?? null
+  );
   const [rubricScores, setRubricScores] = useState({
     rigor: 4,
     theory: 5,
     citations: 5,
     reproducibility: 4,
   });
-  const [feedbackNote, setFeedbackNote] = useState(
-    "Overall methodological framing is robust. However, in Section 3.4 please ensure Rosenbaum sensitivity bounds are explicitly tabulated to address potential hidden bias in observational matching."
-  );
+  const [feedbackNote, setFeedbackNote] = useState("");
 
   const handleApprove = () => {
+    if (!selectedReview) return;
     showToast(
       `Chapter milestone approved for ${selectedReview.candidateName}. Milestone sign-off dispatched to candidate and supervisor portal.`,
       "success"
@@ -87,6 +59,7 @@ export default function MentorReviewsPage() {
   };
 
   const handleRequestRevision = () => {
+    if (!selectedReview) return;
     showToast(
       `Annotated feedback and revision notes delivered to ${selectedReview.candidateName}. SLA timer paused.`,
       "info"
@@ -118,12 +91,19 @@ export default function MentorReviewsPage() {
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-[2px] flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-amber-600" />
-              2 Pending Submissions
+              {REVIEW_QUEUE.length} Pending Submissions
             </span>
           </div>
         </div>
 
         {/* 2-Column Review Workbench */}
+        {REVIEW_QUEUE.length === 0 || !selectedReview ? (
+          <Card className="bg-white border-tone-rule">
+            <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
+              No manuscripts in your review queue yet.
+            </CardContent>
+          </Card>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Submissions Queue (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
@@ -303,6 +283,7 @@ export default function MentorReviewsPage() {
             </Card>
           </div>
         </div>
+        )}
       </div>
     </DashboardShell>
   );

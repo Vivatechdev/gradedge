@@ -29,58 +29,7 @@ interface AuditLogItem {
   complianceStatus: "verified" | "flagged_clean";
 }
 
-const AUDIT_LOGS: AuditLogItem[] = [
-  {
-    id: "log-801",
-    action: "Milestone Feedback Redline Uploaded",
-    actor: "Dr. Eleanor Vance",
-    role: "Faculty Mentor",
-    targetCandidate: "Freedom Sola (Cambridge)",
-    timestamp: "Nov 20, 2026, 16:42 UTC",
-    verificationHash: "sha256-8f3a9e10c...",
-    complianceStatus: "verified",
-  },
-  {
-    id: "log-802",
-    action: "Advisory Session Audio Digest Recorded",
-    actor: "System AI / Google Meet",
-    role: "System Automated",
-    targetCandidate: "Amina Bello (LSE)",
-    timestamp: "Nov 19, 2026, 11:15 UTC",
-    verificationHash: "sha256-4b2c1d89e...",
-    complianceStatus: "verified",
-  },
-  {
-    id: "log-803",
-    action: "Turnitin Similarity Index Audit Passed (8%)",
-    actor: "System Integrity Engine",
-    role: "Automated Audit",
-    targetCandidate: "Khadija Umar (Imperial)",
-    timestamp: "Nov 18, 2026, 09:30 UTC",
-    verificationHash: "sha256-9a7f6e54d...",
-    complianceStatus: "verified",
-  },
-  {
-    id: "log-804",
-    action: "Statistical Code Syntax Validated in Stata",
-    actor: "Dr. Alex Taylor",
-    role: "Faculty Mentor",
-    targetCandidate: "Amina Bello (LSE)",
-    timestamp: "Nov 17, 2026, 14:20 UTC",
-    verificationHash: "sha256-1c3e5a79b...",
-    complianceStatus: "verified",
-  },
-  {
-    id: "log-805",
-    action: "Annual Mentor Integrity Pledge Re-certified",
-    actor: "Dr. Marcus King",
-    role: "Faculty Mentor",
-    targetCandidate: "Faculty Pool Roster",
-    timestamp: "Nov 15, 2026, 10:00 UTC",
-    verificationHash: "sha256-7d9b1f35a...",
-    complianceStatus: "verified",
-  },
-];
+const AUDIT_LOGS: AuditLogItem[] = [];
 
 export default function AdminIntegrityPage() {
   const [search, setSearch] = useState("");

@@ -9,7 +9,7 @@ export interface MentorAssignmentParams {
 
 export interface MentorAssignmentResult {
   mentorId: string | null;
-  assignedMethod: "discipline_match" | "availability_pool" | "admin_pending" | "mock_assigned";
+  assignedMethod: "discipline_match" | "availability_pool" | "admin_pending";
   notes?: string;
 }
 
@@ -23,11 +23,10 @@ export async function assignMentorForBooking(
   const { serviceId, fieldOfStudy, startsAt, endsAt } = params;
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    // In local / mock environment without live DB credentials
     return {
-      mentorId: "00000000-0000-0000-0000-000000000001",
-      assignedMethod: "mock_assigned",
-      notes: "Mock mentor assigned automatically for local testing.",
+      mentorId: null,
+      assignedMethod: "admin_pending",
+      notes: "Database service not configured; pending manual mentor assignment.",
     };
   }
 
