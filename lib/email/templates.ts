@@ -1,7 +1,7 @@
 import { renderBrandedLayout } from "./layout";
 import { getTemplateConfig, EmailTemplateKey } from "./settings";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://gradedge.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
 // ============================================================================
 // 1. WELCOME EMAIL

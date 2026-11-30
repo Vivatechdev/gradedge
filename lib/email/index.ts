@@ -71,7 +71,7 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailRes
   const from =
     options.from ||
     process.env.RESEND_FROM_EMAIL ||
-    "GradEdge Academic Solutions <support@gradedge.com>";
+    "GradEdge Academic Solutions <support@getgradedge.com>";
 
   try {
     const payload: Record<string, unknown> = {

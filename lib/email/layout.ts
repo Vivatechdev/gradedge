@@ -24,7 +24,7 @@ export function renderBrandedLayout({
   reason,
   isMarketing = false,
   unsubscribeUrl,
-  siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gradedge.com",
+  siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com",
   customIntro,
 }: EmailLayoutOptions): { html: string; text: string } {
   const displayHeadline = headline || title;
@@ -83,7 +83,7 @@ export function renderBrandedLayout({
                 <p style="margin: 0; font-size: 14px; color: #555555; line-height: 1.6;">
                   With scholarly regard,<br>
                   <strong style="color: #14263F;">The GradEdge Advisory Team</strong><br>
-                  <a href="${siteUrl}" style="color: #14263F; text-decoration: underline; font-size: 13px;">gradedge.com</a>
+                  <a href="${siteUrl}" style="color: #14263F; text-decoration: underline; font-size: 13px;">getgradedge.com</a>
                 </p>
               </div>
             </td>
@@ -96,7 +96,7 @@ export function renderBrandedLayout({
                 <strong>Why you received this:</strong> ${escapeHtml(reason)}
               </p>
               <p style="margin: 0 0 8px 0;">
-                If you have questions or require academic accommodation, reply directly to this notice or contact <a href="mailto:support@gradedge.com" style="color: #14263F; text-decoration: underline;">support@gradedge.com</a>.
+                If you have questions or require academic accommodation, reply directly to this notice or contact <a href="mailto:support@getgradedge.com" style="color: #14263F; text-decoration: underline;">support@getgradedge.com</a>.
               </p>
               ${
                 isMarketing
@@ -169,7 +169,7 @@ function convertHtmlToText(
 
   text += `${plain}\n\n`;
   text += `---\nWith scholarly regard,\nThe GradEdge Advisory Team\n${siteUrl}\n\n`;
-  text += `========================================\nWhy you received this: ${reason}\nSupport inquiries: support@gradedge.com\n`;
+  text += `========================================\nWhy you received this: ${reason}\nSupport inquiries: support@getgradedge.com\n`;
 
   if (isMarketing) {
     text += `Unsubscribe: ${unsubscribeUrl || `${siteUrl}/newsletter/unsubscribe`}\n`;

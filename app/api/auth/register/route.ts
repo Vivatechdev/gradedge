@@ -69,10 +69,54 @@ export async function POST(request: Request) {
         authError.message.toLowerCase().includes("unique constraint") ||
         authError.message.toLowerCase().includes("already been registered")
       ) {
+        // Check if existing user is still unconfirmed; if so, resend a fresh verification link
+        const { data: existingProfile } = await adminSupabase
+          .from("profiles")
+          .select("id")
+          .eq("email", email)
+          .maybeSingle();
+
+        let isConfirmed = false;
+        if (existingProfile?.id) {
+          const { data: existingAuthUser } = await adminSupabase.auth.admin.getUserById(
+            existingProfile.id
+          );
+          isConfirmed = Boolean(existingAuthUser?.user?.email_confirmed_at);
+        }
+
+        if (!isConfirmed) {
+          const { data: retryLinkData, error: retryError } =
+            await adminSupabase.auth.admin.generateLink({
+              type: "magiclink",
+              email,
+            });
+
+          const retryToken = retryLinkData?.properties?.hashed_token;
+          if (!retryError && retryToken) {
+            const retryUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
+              retryToken
+            )}&type=magiclink&next=/student`;
+
+            const emailRes = await sendVerificationEmail({
+              to: email,
+              name: full_name,
+              verifyUrl: retryUrl,
+            });
+
+            if (!emailRes.success) {
+              console.error("[Verification Resend Email Error]", emailRes.error);
+              return NextResponse.json(
+                { error: "Unable to send verification email. Please try again later." },
+                { status: 502 }
+              );
+            }
+          }
+        }
+
         return NextResponse.json({
           success: true,
           requiresVerification: true,
-          redirectTo: "/verify-email",
+          redirectTo: `/verify-email?email=${encodeURIComponent(email)}`,
           message: "Please check your email to complete registration.",
         });
       }
@@ -114,11 +158,22 @@ export async function POST(request: Request) {
           hashedToken
         )}&type=signup&next=/student`;
 
-        await sendVerificationEmail({
+        const emailRes = await sendVerificationEmail({
           to: email,
           name: full_name,
           verifyUrl: verificationUrl,
-        }).catch((err) => console.error("[Verification Email Error]", err));
+        });
+
+        if (!emailRes.success) {
+          console.error("[Verification Email Error]", emailRes.error);
+          return NextResponse.json(
+            {
+              error:
+                "Account created, but we could not send your verification email. Please try again or contact support.",
+            },
+            { status: 502 }
+          );
+        }
       }
     }
 
