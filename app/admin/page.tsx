@@ -76,18 +76,6 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              href="/student"
-              className="px-2.5 py-1.5 text-xs font-sans text-navy bg-white border border-tone-rule rounded-[2px] hover:border-gold hover:text-gold transition-colors inline-flex items-center gap-1 shadow-2xs"
-            >
-              🎓 Student Workspace
-            </Link>
-            <Link
-              href="/mentor"
-              className="px-2.5 py-1.5 text-xs font-sans text-navy bg-white border border-tone-rule rounded-[2px] hover:border-gold hover:text-gold transition-colors inline-flex items-center gap-1 shadow-2xs"
-            >
-              👨‍🏫 Mentor Portal
-            </Link>
             <Button href="/admin/integrity" variant="secondary" size="sm">
               Audit Logs
             </Button>

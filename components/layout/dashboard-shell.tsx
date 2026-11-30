@@ -235,25 +235,6 @@ export function DashboardShell({
                 Notification Preferences
               </DropdownItem>
               <DropdownSeparator />
-              {role !== "student" && (
-                <DropdownItem onClick={() => { window.location.href = "/student"; }}>
-                  Switch to Student Workspace
-                </DropdownItem>
-              )}
-              {role !== "mentor" && (
-                <DropdownItem onClick={() => { window.location.href = "/mentor"; }}>
-                  Switch to Faculty Mentor Portal
-                </DropdownItem>
-              )}
-              {role !== "admin" && (
-                <DropdownItem onClick={() => { window.location.href = "/admin"; }}>
-                  Switch to Admin Console
-                </DropdownItem>
-              )}
-              <DropdownItem onClick={() => { window.location.href = "/supervisor"; }}>
-                Switch to University Supervisor View
-              </DropdownItem>
-              <DropdownSeparator />
               <DropdownItem
                 onClick={async () => {
                   await fetch("/api/auth/signout", { method: "POST" });
