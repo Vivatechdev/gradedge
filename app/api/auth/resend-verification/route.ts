@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       await sendVerificationEmail({
         to: email,
         name: userName,
-        verificationUrl,
+        verifyUrl: verificationUrl,
       }).catch((err) => console.error("[Resend Verification Email Error]", err));
     }
 
