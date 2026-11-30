@@ -49,8 +49,21 @@ export async function PATCH(request: Request) {
     if (typeof body.phone === "string" || body.phone === null) {
       allowedUpdates.phone = body.phone;
     }
-    if (typeof body.avatar_url === "string" || body.avatar_url === null) {
-      allowedUpdates.avatar_url = body.avatar_url;
+    if (body.avatar_url === null) {
+      allowedUpdates.avatar_url = null;
+    } else if (typeof body.avatar_url === "string") {
+      const trimmedAvatar = body.avatar_url.trim();
+      if (trimmedAvatar.length > 0) {
+        if (!trimmedAvatar.startsWith("https://") && !trimmedAvatar.startsWith("/")) {
+          return NextResponse.json(
+            { error: "Invalid avatar URL. Must be an https:// URL or relative path." },
+            { status: 400 }
+          );
+        }
+        allowedUpdates.avatar_url = trimmedAvatar;
+      } else {
+        allowedUpdates.avatar_url = null;
+      }
     }
     if (body.notification_preferences && typeof body.notification_preferences === "object") {
       allowedUpdates.notification_preferences = body.notification_preferences;

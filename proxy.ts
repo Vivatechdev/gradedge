@@ -101,10 +101,11 @@ export default async function proxy(request: NextRequest) {
       loginUrl.searchParams.set("returnTo", pathname + search);
       return NextResponse.redirect(loginUrl);
     }
-    // If student already has a complete profile, send to /student
+    // If student already has a complete profile, send to /student (prevent open redirects)
     if (role === "student" && isProfileCompleted) {
       const dest = request.nextUrl.searchParams.get("returnTo");
-      return NextResponse.redirect(new URL(dest || "/student", request.url));
+      const safeDest = dest && dest.startsWith("/") && !dest.startsWith("//") ? dest : "/student";
+      return NextResponse.redirect(new URL(safeDest, request.url));
     }
     return applyCurrencyHeaders(request, response);
   }

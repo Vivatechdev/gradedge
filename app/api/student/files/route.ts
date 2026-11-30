@@ -118,6 +118,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Verify project ownership if projectId is provided
+    let verifiedProjectId: string | null = null;
+    if (projectId && projectId.length === 36) {
+      const { data: ownedProject } = await supabase
+        .from("projects")
+        .select("id")
+        .eq("id", projectId)
+        .eq("student_id", user.id)
+        .single();
+
+      if (!ownedProject) {
+        return NextResponse.json(
+          { error: "Forbidden: you do not have permission to attach files to this project." },
+          { status: 403 }
+        );
+      }
+      verifiedProjectId = ownedProject.id;
+    }
+
     // Read bytes
     const buffer = Buffer.from(await file.arrayBuffer());
     const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
@@ -141,7 +160,7 @@ export async function POST(req: NextRequest) {
       .from("files")
       .insert({
         owner_id: user.id,
-        project_id: projectId && projectId.length === 36 ? projectId : null,
+        project_id: verifiedProjectId,
         bucket_path: bucketPath,
         file_name: fileName,
         mime_type: mimeType,
