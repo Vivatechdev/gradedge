@@ -21,11 +21,25 @@ export async function POST(request: Request) {
       study_level,
       institution,
       field_of_study,
+      phone,
+      country,
+      research_stage,
+      primary_goal,
+      target_timeline,
+      referral_source,
       timezone,
       terms_accepted,
       terms_version,
       marketing_opt_in,
     } = result.data;
+
+    const onboardingDetails = {
+      country,
+      research_stage,
+      primary_goal,
+      target_timeline,
+      referral_source: referral_source || "",
+    };
 
     // 1. Rate limiting on registration (5 attempts per 15 mins)
     const rateLimit = await checkRateLimit("register", email);
@@ -55,6 +69,8 @@ export async function POST(request: Request) {
           study_level,
           institution,
           field_of_study,
+          phone: phone || "",
+          onboarding: onboardingDetails,
           timezone: timezone || "UTC",
           marketing_opt_in,
         },
@@ -142,6 +158,10 @@ export async function POST(request: Request) {
           institution,
           study_level,
           field_of_study,
+          phone: phone || null,
+          notification_preferences: {
+            onboarding: onboardingDetails,
+          },
           timezone: timezone || "UTC",
           marketing_opt_in: !!marketing_opt_in,
           terms_accepted_at: nowIso,

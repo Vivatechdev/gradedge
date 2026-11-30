@@ -135,6 +135,45 @@ export const BlogPostSchema = z.object({
 
 export type BlogPostInput = z.infer<typeof BlogPostSchema>;
 
+export const OnboardingFieldsSchema = {
+  phone: z.string().trim().max(40).optional().default(""),
+  country: z.string().trim().min(2, "Please enter your country of study or residence").max(80),
+  research_stage: z.enum(
+    [
+      "topic_selection",
+      "proposal_design",
+      "literature_review",
+      "data_collection",
+      "data_analysis",
+      "writing_editing",
+      "defense_prep",
+    ],
+    { message: "Please select your current research stage" }
+  ),
+  primary_goal: z.enum(
+    [
+      "dissertation_mentoring",
+      "methodology_design",
+      "statistical_analysis",
+      "editing_review",
+      "defense_preparation",
+      "doctoral_accelerator",
+    ],
+    { message: "Please select your primary support goal" }
+  ),
+  target_timeline: z.enum(
+    [
+      "within_1_month",
+      "1_to_3_months",
+      "3_to_6_months",
+      "6_to_12_months",
+      "12_plus_months",
+    ],
+    { message: "Please select your target timeline" }
+  ),
+  referral_source: z.string().trim().max(120).optional().default(""),
+};
+
 export const RegisterSchema = z
   .object({
     full_name: z.string().min(2, "Please enter your full name"),
@@ -148,6 +187,7 @@ export const RegisterSchema = z
     }),
     institution: z.string().min(2, "Please enter your university or institution"),
     field_of_study: z.string().min(2, "Please enter your discipline or field of study"),
+    ...OnboardingFieldsSchema,
     timezone: z.string().default("UTC"),
     terms_accepted: z.literal(true, {
       message: "You must accept the Terms and Academic Integrity Policy to create an account.",
@@ -168,6 +208,7 @@ export const CompleteProfileSchema = z.object({
   }),
   institution: z.string().min(2, "Please enter your university or institution"),
   field_of_study: z.string().min(2, "Please enter your discipline or field of study"),
+  ...OnboardingFieldsSchema,
   timezone: z.string().default("UTC"),
   terms_accepted: z.literal(true, {
     message: "You must accept the Terms and Academic Integrity Policy to continue.",

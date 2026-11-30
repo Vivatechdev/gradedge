@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
+import { useStudent } from "@/components/layout/student-context";
 import { type DaySlots, type TimeSlot } from "@/lib/booking/availability";
 import { useCurrency } from "@/components/currency/currency-context";
 import { formatPrice } from "@/lib/currency/format";
@@ -42,6 +43,7 @@ const BASE_SERVICES = [
 
 export default function BookPaidSessionPage() {
   const router = useRouter();
+  const student = useStudent();
   const { currency, isLoaded } = useCurrency();
   const activeCurrency = currency || "USD";
 
@@ -167,7 +169,7 @@ export default function BookPaidSessionPage() {
   const selectedServiceObj = paidServices.find((s) => s.id === serviceId) || paidServices[0];
 
   return (
-    <DashboardShell role="student">
+    <DashboardShell role="student" title="Book Paid Session" user={student}>
       <div className="max-w-3xl mx-auto space-y-6 font-sans">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs text-tone-muted">

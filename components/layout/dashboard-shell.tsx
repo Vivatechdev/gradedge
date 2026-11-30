@@ -57,9 +57,9 @@ export function DashboardShell({
   role = "student",
   user = {
     id: "",
-    name: "Freedom Sola",
-    email: "freedom.sola@university.edu",
-    institution: "Postgraduate Researcher",
+    name: "Account",
+    email: "",
+    institution: "",
   },
   title = "Overview",
 }: DashboardShellProps) {
@@ -213,8 +213,8 @@ export function DashboardShell({
                   <Avatar name={user.name} size="sm" />
                   <div className="hidden sm:block text-left text-xs leading-tight">
                     <span className="font-semibold text-tone-heading block">{user.name}</span>
-                    <span className="text-[10px] text-tone-muted block max-w-[140px] truncate">
-                      {user.institution || user.email}
+                    <span className="text-[10px] text-tone-muted block max-w-[160px] truncate">
+                      {user.email || user.institution}
                     </span>
                   </div>
                 </div>
@@ -222,7 +222,12 @@ export function DashboardShell({
             >
               <div className="px-4 py-2 border-b border-tone-rule">
                 <span className="block text-xs font-semibold text-tone-heading">{user.name}</span>
-                <span className="block text-[11px] text-tone-muted truncate">{user.email}</span>
+                {user.email && (
+                  <span className="block text-[11px] text-tone-muted truncate">{user.email}</span>
+                )}
+                {user.institution && (
+                  <span className="block text-[10px] text-stone-400 truncate mt-0.5">{user.institution}</span>
+                )}
               </div>
               <DropdownItem onClick={() => { 
                 window.location.href = role === "admin" ? "/admin/settings" : role === "mentor" ? "/mentor/settings" : "/student/settings"; 

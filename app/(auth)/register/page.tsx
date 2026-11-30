@@ -20,6 +20,12 @@ export default function RegisterPage() {
   const [studyLevel, setStudyLevel] = useState("masters");
   const [fieldOfStudy, setFieldOfStudy] = useState("");
   const [institution, setInstitution] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("");
+  const [researchStage, setResearchStage] = useState("proposal_design");
+  const [primaryGoal, setPrimaryGoal] = useState("dissertation_mentoring");
+  const [targetTimeline, setTargetTimeline] = useState("3_to_6_months");
+  const [referralSource, setReferralSource] = useState("");
 
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
@@ -94,6 +100,12 @@ export default function RegisterPage() {
           study_level: studyLevel,
           field_of_study: fieldOfStudy,
           institution,
+          phone,
+          country,
+          research_stage: researchStage,
+          primary_goal: primaryGoal,
+          target_timeline: targetTimeline,
+          referral_source: referralSource,
           timezone,
           terms_accepted: termsAccepted,
           terms_version: "1.0",
@@ -292,6 +304,138 @@ export default function RegisterPage() {
             onChange={(e) => setInstitution(e.target.value)}
             className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
           />
+        </div>
+
+        {/* Country and Phone */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="country"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              Country of Study / Residence
+            </label>
+            <input
+              id="country"
+              type="text"
+              required
+              placeholder="e.g. United Kingdom, Nigeria, USA"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="phone"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              Phone / WhatsApp (Optional)
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              placeholder="e.g. +44 7700 900077"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            />
+          </div>
+        </div>
+
+        {/* Research Stage and Primary Support Goal */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="research_stage"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              Current Research Stage
+            </label>
+            <select
+              id="research_stage"
+              value={researchStage}
+              onChange={(e) => setResearchStage(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            >
+              <option value="topic_selection">Topic Selection and Scoping</option>
+              <option value="proposal_design">Proposal and Research Design</option>
+              <option value="literature_review">Literature Review and Synthesis</option>
+              <option value="data_collection">Data Collection and Ethics</option>
+              <option value="data_analysis">Data Analysis and Modeling</option>
+              <option value="writing_editing">Manuscript Writing and Editing</option>
+              <option value="defense_prep">Oral Defense Preparation</option>
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="primary_goal"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              Primary Support Goal
+            </label>
+            <select
+              id="primary_goal"
+              value={primaryGoal}
+              onChange={(e) => setPrimaryGoal(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            >
+              <option value="dissertation_mentoring">Dissertation Mentoring</option>
+              <option value="methodology_design">Methodology and Proposal Design</option>
+              <option value="statistical_analysis">Quantitative / Statistical Analysis</option>
+              <option value="editing_review">Developmental Editing and Review</option>
+              <option value="defense_preparation">Defense Coaching and Simulation</option>
+              <option value="doctoral_accelerator">Doctoral Accelerator Cohort</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Target Timeline and Referral Source */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="target_timeline"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              Target Submission Timeline
+            </label>
+            <select
+              id="target_timeline"
+              value={targetTimeline}
+              onChange={(e) => setTargetTimeline(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            >
+              <option value="within_1_month">Within 1 month</option>
+              <option value="1_to_3_months">1 to 3 months</option>
+              <option value="3_to_6_months">3 to 6 months</option>
+              <option value="6_to_12_months">6 to 12 months</option>
+              <option value="12_plus_months">12+ months</option>
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="referral_source"
+              className="block text-xs font-semibold uppercase tracking-wider text-tone-heading"
+            >
+              How Did You Hear About Us? (Optional)
+            </label>
+            <select
+              id="referral_source"
+              value={referralSource}
+              onChange={(e) => setReferralSource(e.target.value)}
+              className="block w-full border border-[#E4DFD5] bg-paper px-3.5 py-2.5 text-tone-heading rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold focus:border-gold transition-all"
+            >
+              <option value="">Select an option</option>
+              <option value="google_search">Google Search</option>
+              <option value="social_media">LinkedIn / Social Media</option>
+              <option value="colleague_referral">Colleague or Peer Referral</option>
+              <option value="university_workshop">University / Workshop</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
         </div>
 
         {/* Checkbox 1: Terms and Academic Integrity Policy (Required) */}

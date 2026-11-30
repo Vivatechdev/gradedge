@@ -30,6 +30,12 @@ export async function POST(request: Request) {
       study_level,
       institution,
       field_of_study,
+      phone,
+      country,
+      research_stage,
+      primary_goal,
+      target_timeline,
+      referral_source,
       timezone,
       terms_accepted,
       terms_version,
@@ -38,12 +44,32 @@ export async function POST(request: Request) {
 
     const nowIso = new Date().toISOString();
 
+    const { data: existingProfile } = await supabase
+      .from("profiles")
+      .select("notification_preferences")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const existingPrefs =
+      (existingProfile?.notification_preferences as Record<string, any>) || {};
+
     const { data: updatedProfile, error: updateError } = await supabase
       .from("profiles")
       .update({
         study_level,
         institution,
         field_of_study,
+        phone: phone || null,
+        notification_preferences: {
+          ...existingPrefs,
+          onboarding: {
+            country,
+            research_stage,
+            primary_goal,
+            target_timeline,
+            referral_source: referral_source || "",
+          },
+        },
         timezone: timezone || "UTC",
         terms_accepted_at: nowIso,
         terms_version: terms_version || "1.0",
