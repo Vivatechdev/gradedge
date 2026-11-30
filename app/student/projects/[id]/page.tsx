@@ -569,7 +569,7 @@ export default function ProjectDetailPage({
                   <div key={s.id} className="py-3 flex items-center justify-between">
                     <div>
                       <span className="font-medium text-tone-heading block">
-                        {new Date(s.starts_at).toDateString()} at {new Date(s.starts_at).toTimeString().slice(0, 5)} {s.timezone || "UTC"}
+                        {new Date(s.starts_at).toDateString()} at {new Date(s.starts_at).toTimeString().slice(0, 5)}
                       </span>
                       <span className="text-[11px] text-tone-muted">{s.notes || "Thesis Mentoring Session"}</span>
                     </div>

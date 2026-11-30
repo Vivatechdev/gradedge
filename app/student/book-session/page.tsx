@@ -281,7 +281,6 @@ export default function BookPaidSessionPage() {
                 <span className="text-xs font-semibold text-tone-heading block uppercase tracking-wider">
                   2. Choose Appointment Time
                 </span>
-                <span className="text-[11px] text-tone-muted">Timezone: {timezone}</span>
               </div>
 
               {loadingSlots ? (

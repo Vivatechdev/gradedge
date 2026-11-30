@@ -360,8 +360,7 @@ export default function StudentMentorPage() {
                         {new Date(nextSession.startsAt).toLocaleTimeString([], {
                           hour: "2-digit",
                           minute: "2-digit",
-                        })}{" "}
-                        ({nextSession.timezone || "UTC"})
+                        })}
                       </p>
                     </div>
                   </div>

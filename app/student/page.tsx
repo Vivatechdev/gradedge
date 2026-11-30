@@ -111,10 +111,10 @@ export default function StudentOverviewPage() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-mono tracking-wider text-tone-muted block">
-              Timezone Context
+              Field of Study
             </span>
             <span className="font-serif text-base font-semibold text-navy truncate block">
-              {student.timezone || "UTC"}
+              {student.fieldOfStudy || "Research Methodology"}
             </span>
           </div>
         </div>

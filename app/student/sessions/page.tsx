@@ -101,8 +101,7 @@ export default function StudentSessionsPage() {
               Mentoring and Consultation Sessions
             </h1>
             <p className="text-xs text-tone-muted leading-relaxed font-sans">
-              All times displayed in your detected local timezone:{" "}
-              <strong className="text-tone-heading font-mono">{tz}</strong>.
+              View your upcoming and past mentoring and consultation sessions.
             </p>
           </div>
           <Button variant="accent" href="/student/book-session" size="sm">
