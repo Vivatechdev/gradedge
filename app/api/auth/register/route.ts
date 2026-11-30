@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     } = result.data;
 
     // 1. Rate limiting on registration (5 attempts per 15 mins)
-    const rateLimit = checkRateLimit("register", email);
+    const rateLimit = await checkRateLimit("register", email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
       return NextResponse.json(
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     });
 
     if (authError) {
-      recordFailedAttempt("register", email);
+      await recordFailedAttempt("register", email);
 
       if (
         authError.message.toLowerCase().includes("already registered") ||

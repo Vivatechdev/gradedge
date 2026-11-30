@@ -4,14 +4,14 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 export async function GET(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-  const rl = checkRateLimit("newsletter_confirm", ip, 20, 600000);
+  const rl = await checkRateLimit("newsletter_confirm", ip, 20, 600000);
   if (!rl.allowed) {
     return NextResponse.json(
       { error: `Too many requests. Please wait ${rl.retryAfterSeconds} seconds.` },
       { status: 429 }
     );
   }
-  recordFailedAttempt("newsletter_confirm", ip, 20, 600000);
+  await recordFailedAttempt("newsletter_confirm", ip, 20, 600000);
 
   const token = request.nextUrl.searchParams.get("token");
   if (!token || !/^[a-zA-Z0-9_-]{8,128}$/.test(token)) {

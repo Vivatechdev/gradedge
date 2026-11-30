@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   try {
     const forwarded = req.headers.get("x-forwarded-for");
     const ip = forwarded ? forwarded.split(",")[0].trim() : "anonymous";
-    const rl = checkRateLimit("payment_verify", ip, 20, 600000);
+    const rl = await checkRateLimit("payment_verify", ip, 20, 600000);
 
     if (!rl.allowed) {
       return NextResponse.json(
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
         { status: 429 }
       );
     }
-    recordFailedAttempt("payment_verify", ip, 20, 600000);
+    await recordFailedAttempt("payment_verify", ip, 20, 600000);
 
     const { searchParams } = new URL(req.url);
     const reference = searchParams.get("reference") || searchParams.get("trxref");

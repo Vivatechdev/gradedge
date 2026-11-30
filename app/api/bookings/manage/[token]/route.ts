@@ -11,14 +11,14 @@ export async function GET(
 ) {
   try {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-    const rl = checkRateLimit("booking_manage", ip, 30, 600000);
+    const rl = await checkRateLimit("booking_manage", ip, 30, 600000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many requests. Please wait ${rl.retryAfterSeconds} seconds.` },
         { status: 429 }
       );
     }
-    recordFailedAttempt("booking_manage", ip, 30, 600000);
+    await recordFailedAttempt("booking_manage", ip, 30, 600000);
 
     const { token } = await params;
 
@@ -97,14 +97,14 @@ export async function POST(
 ) {
   try {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-    const rl = checkRateLimit("booking_manage", ip, 30, 600000);
+    const rl = await checkRateLimit("booking_manage", ip, 30, 600000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many requests. Please wait ${rl.retryAfterSeconds} seconds.` },
         { status: 429 }
       );
     }
-    recordFailedAttempt("booking_manage", ip, 30, 600000);
+    await recordFailedAttempt("booking_manage", ip, 30, 600000);
 
     const { token } = await params;
     const body = await request.json();

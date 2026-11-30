@@ -274,43 +274,43 @@ async function runAccessControlTests() {
   const testEmail = "security-test@gradedge.com";
 
   // Login rate limiting
-  resetLoginRateLimit(testEmail);
-  const initialCheck = checkLoginRateLimit(testEmail);
+  await resetLoginRateLimit(testEmail);
+  const initialCheck = await checkLoginRateLimit(testEmail);
   assert("Initial login check allowed", initialCheck.allowed && initialCheck.remainingAttempts === 5);
 
-  recordFailedLoginAttempt(testEmail);
-  recordFailedLoginAttempt(testEmail);
-  recordFailedLoginAttempt(testEmail);
-  recordFailedLoginAttempt(testEmail);
-  recordFailedLoginAttempt(testEmail);
-  const blockedCheck = checkLoginRateLimit(testEmail);
+  await recordFailedLoginAttempt(testEmail);
+  await recordFailedLoginAttempt(testEmail);
+  await recordFailedLoginAttempt(testEmail);
+  await recordFailedLoginAttempt(testEmail);
+  await recordFailedLoginAttempt(testEmail);
+  const blockedCheck = await checkLoginRateLimit(testEmail);
   assert(
     "Rate limiter blocks on 5th failed attempt",
     !blockedCheck.allowed && blockedCheck.remainingAttempts === 0,
     `Blocked: ${!blockedCheck.allowed}, Retry in: ${blockedCheck.retryAfterSeconds}s`
   );
-  resetLoginRateLimit(testEmail);
+  await resetLoginRateLimit(testEmail);
 
   // Register rate limiting
-  resetRateLimit("register", testEmail);
-  assert("Register rate limit allowed initially", checkRateLimit("register", testEmail).allowed);
-  for (let i = 0; i < 5; i++) recordFailedAttempt("register", testEmail);
-  assert("Register rate limit blocks after 5 attempts", !checkRateLimit("register", testEmail).allowed);
-  resetRateLimit("register", testEmail);
+  await resetRateLimit("register", testEmail);
+  assert("Register rate limit allowed initially", (await checkRateLimit("register", testEmail)).allowed);
+  for (let i = 0; i < 5; i++) await recordFailedAttempt("register", testEmail);
+  assert("Register rate limit blocks after 5 attempts", !(await checkRateLimit("register", testEmail)).allowed);
+  await resetRateLimit("register", testEmail);
 
   // Forgot password rate limiting
-  resetRateLimit("forgot-password", testEmail);
-  assert("Forgot-password rate limit allowed initially", checkRateLimit("forgot-password", testEmail).allowed);
-  for (let i = 0; i < 5; i++) recordFailedAttempt("forgot-password", testEmail);
-  assert("Forgot-password rate limit blocks after 5 attempts", !checkRateLimit("forgot-password", testEmail).allowed);
-  resetRateLimit("forgot-password", testEmail);
+  await resetRateLimit("forgot-password", testEmail);
+  assert("Forgot-password rate limit allowed initially", (await checkRateLimit("forgot-password", testEmail)).allowed);
+  for (let i = 0; i < 5; i++) await recordFailedAttempt("forgot-password", testEmail);
+  assert("Forgot-password rate limit blocks after 5 attempts", !(await checkRateLimit("forgot-password", testEmail)).allowed);
+  await resetRateLimit("forgot-password", testEmail);
 
   // Resend verification rate limiting (max 3)
-  resetRateLimit("resend-verification", testEmail);
-  assert("Resend-verification rate limit allowed initially", checkRateLimit("resend-verification", testEmail, 3).allowed);
-  for (let i = 0; i < 3; i++) recordFailedAttempt("resend-verification", testEmail, 3);
-  assert("Resend-verification rate limit blocks after 3 attempts", !checkRateLimit("resend-verification", testEmail, 3).allowed);
-  resetRateLimit("resend-verification", testEmail);
+  await resetRateLimit("resend-verification", testEmail);
+  assert("Resend-verification rate limit allowed initially", (await checkRateLimit("resend-verification", testEmail, 3)).allowed);
+  for (let i = 0; i < 3; i++) await recordFailedAttempt("resend-verification", testEmail, 3);
+  assert("Resend-verification rate limit blocks after 3 attempts", !(await checkRateLimit("resend-verification", testEmail, 3)).allowed);
+  await resetRateLimit("resend-verification", testEmail);
 
   // ─────────────────────────────────────────────────────────────────────────────
   // 6. Admin 8-Hour Inactivity Session Timeout

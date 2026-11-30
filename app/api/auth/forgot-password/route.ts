@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     const { email } = result.data;
 
     // Rate limit forgot-password attempts
-    const rateLimit = checkRateLimit("forgot-password", email);
+    const rateLimit = await checkRateLimit("forgot-password", email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
       return NextResponse.json(
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       );
     }
 
-    recordFailedAttempt("forgot-password", email);
+    await recordFailedAttempt("forgot-password", email);
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const adminSupabase = createServiceRoleClient();

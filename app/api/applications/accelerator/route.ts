@@ -6,7 +6,7 @@ import {
   sendAcceleratorApplicationAcknowledgement,
   sendAcceleratorAdminNotification,
 } from "@/lib/email";
-import { checkRateLimit } from "@/lib/auth/server";
+import { consumeRateLimit } from "@/lib/auth/server";
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     // Rate limiting (max 3 accelerator applications per 15 mins per IP/email)
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-    const rl = checkRateLimit("accelerator_app", `${ip}_${data.email.toLowerCase().trim()}`, 3, 15 * 60 * 1000);
+    const rl = await consumeRateLimit("accelerator_app", `${ip}_${data.email.toLowerCase().trim()}`, 3, 15 * 60 * 1000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: "Too many application submissions. Please try again later." },

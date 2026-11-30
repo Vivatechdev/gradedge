@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { redis, createRateLimiter } from "@/lib/redis";
 
 export type UserRole = "student" | "mentor" | "admin";
 
@@ -134,22 +135,95 @@ interface RateLimitRecord {
 }
 
 const rateLimitBuckets = new Map<string, RateLimitRecord>();
+const slidingLimiters = new Map<string, ReturnType<typeof createRateLimiter>>();
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const BLOCK_DURATION_MS = 15 * 60 * 1000; // 15 minutes block
 
-export function checkRateLimit(
+/**
+ * Distributed sliding-window rate limiter backed by @upstash/ratelimit (with in-memory fallback).
+ * Checks AND consumes 1 request atomically.
+ */
+export async function consumeRateLimit(
   action: string,
   identifier: string,
   maxAttempts: number = MAX_ATTEMPTS,
   windowMs: number = WINDOW_MS
-): {
+): Promise<{
   allowed: boolean;
   remainingAttempts: number;
   retryAfterSeconds?: number;
-} {
+}> {
+  const cleanId = identifier.toLowerCase().trim();
+  const windowSeconds = Math.max(1, Math.round(windowMs / 1000));
+  const limiterKey = `${action}:${maxAttempts}:${windowSeconds}`;
+
+  if (redis) {
+    try {
+      let limiter = slidingLimiters.get(limiterKey);
+      if (!limiter) {
+        limiter = createRateLimiter(action, maxAttempts, `${windowSeconds} s`);
+        if (limiter) slidingLimiters.set(limiterKey, limiter);
+      }
+      if (limiter) {
+        const res = await limiter.limit(cleanId);
+        return {
+          allowed: res.success,
+          remainingAttempts: res.remaining,
+          retryAfterSeconds: res.success
+            ? undefined
+            : Math.max(1, Math.ceil((res.reset - Date.now()) / 1000)),
+        };
+      }
+    } catch (err) {
+      console.warn("[Redis Ratelimit Fallback]", err);
+    }
+  }
+
+  const check = await checkRateLimit(action, identifier, maxAttempts, windowMs);
+  if (check.allowed) {
+    await recordFailedAttempt(action, identifier, maxAttempts, windowMs, windowMs);
+  }
+  return check;
+}
+
+export async function checkRateLimit(
+  action: string,
+  identifier: string,
+  maxAttempts: number = MAX_ATTEMPTS,
+  windowMs: number = WINDOW_MS
+): Promise<{
+  allowed: boolean;
+  remainingAttempts: number;
+  retryAfterSeconds?: number;
+}> {
   const cleanKey = `${action}:${identifier.toLowerCase().trim()}`;
+
+  if (redis) {
+    try {
+      const redisKey = `gradedge:rl:attempts:${cleanKey}`;
+      const [count, ttl] = await Promise.all([
+        redis.get<number>(redisKey),
+        redis.ttl(redisKey),
+      ]);
+      const attempts = Number(count || 0);
+      if (attempts >= maxAttempts) {
+        return {
+          allowed: false,
+          remainingAttempts: 0,
+          retryAfterSeconds: ttl > 0 ? ttl : Math.ceil(windowMs / 1000),
+        };
+      }
+      return {
+        allowed: true,
+        remainingAttempts: Math.max(0, maxAttempts - attempts),
+      };
+    } catch (err) {
+      console.warn("[Redis checkRateLimit Fallback]", err);
+    }
+  }
+
   const now = Date.now();
   const record = rateLimitBuckets.get(cleanKey);
 
@@ -180,14 +254,32 @@ export function checkRateLimit(
   };
 }
 
-export function recordFailedAttempt(
+export async function recordFailedAttempt(
   action: string,
   identifier: string,
   maxAttempts: number = MAX_ATTEMPTS,
   windowMs: number = WINDOW_MS,
   blockDurationMs: number = BLOCK_DURATION_MS
-): void {
+): Promise<void> {
   const cleanKey = `${action}:${identifier.toLowerCase().trim()}`;
+
+  if (redis) {
+    try {
+      const redisKey = `gradedge:rl:attempts:${cleanKey}`;
+      const attempts = await redis.incr(redisKey);
+      const ttlSeconds = Math.max(
+        1,
+        Math.ceil((attempts >= maxAttempts ? blockDurationMs : windowMs) / 1000)
+      );
+      if (attempts === 1 || attempts === maxAttempts) {
+        await redis.expire(redisKey, ttlSeconds);
+      }
+      return;
+    } catch (err) {
+      console.warn("[Redis recordFailedAttempt Fallback]", err);
+    }
+  }
+
   const now = Date.now();
   const record = rateLimitBuckets.get(cleanKey);
 
@@ -206,20 +298,27 @@ export function recordFailedAttempt(
   rateLimitBuckets.set(cleanKey, record);
 }
 
-export function resetRateLimit(action: string, identifier: string): void {
+export async function resetRateLimit(action: string, identifier: string): Promise<void> {
   const cleanKey = `${action}:${identifier.toLowerCase().trim()}`;
   rateLimitBuckets.delete(cleanKey);
+  if (redis) {
+    try {
+      await redis.del(`gradedge:rl:attempts:${cleanKey}`);
+    } catch {
+      // Ignore transient Redis error on reset
+    }
+  }
 }
 
 // Backward-compatible wrappers for login
-export function checkLoginRateLimit(identifier: string) {
+export async function checkLoginRateLimit(identifier: string) {
   return checkRateLimit("login", identifier);
 }
 
-export function recordFailedLoginAttempt(identifier: string) {
-  recordFailedAttempt("login", identifier);
+export async function recordFailedLoginAttempt(identifier: string) {
+  return recordFailedAttempt("login", identifier);
 }
 
-export function resetLoginRateLimit(identifier: string) {
-  resetRateLimit("login", identifier);
+export async function resetLoginRateLimit(identifier: string) {
+  return resetRateLimit("login", identifier);
 }

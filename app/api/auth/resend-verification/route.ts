@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     const { email } = result.data;
 
     // Rate limit resend verification (e.g. max 3 requests per 15 mins)
-    const rateLimit = checkRateLimit("resend-verification", email, 3, 15 * 60 * 1000);
+    const rateLimit = await checkRateLimit("resend-verification", email, 3, 15 * 60 * 1000);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
       return NextResponse.json(
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       );
     }
 
-    recordFailedAttempt("resend-verification", email, 3, 15 * 60 * 1000);
+    await recordFailedAttempt("resend-verification", email, 3, 15 * 60 * 1000);
 
     const adminSupabase = createServiceRoleClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";

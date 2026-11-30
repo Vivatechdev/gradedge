@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     // 1. IP rate limiting (10 attempts per 10 minutes)
     const forwarded = req.headers.get("x-forwarded-for");
     const ip = forwarded ? forwarded.split(",")[0].trim() : "anonymous";
-    const rl = checkRateLimit("payment_init", ip, 10, 600000);
+    const rl = await checkRateLimit("payment_init", ip, 10, 600000);
 
     if (!rl.allowed) {
       return NextResponse.json(
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
         { status: 429 }
       );
     }
-    recordFailedAttempt("payment_init", ip, 10, 600000);
+    await recordFailedAttempt("payment_init", ip, 10, 600000);
 
     const body = await req.json();
     const {

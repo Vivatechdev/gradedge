@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     const returnTo = searchParams.get("returnTo") || json.returnTo;
 
     // 1. Enforce login rate limiting (max 5 attempts per 15 minutes)
-    const rateLimit = checkLoginRateLimit(email);
+    const rateLimit = await checkLoginRateLimit(email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
       return NextResponse.json(
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     });
 
     if (authError || !authData?.user) {
-      recordFailedLoginAttempt(email);
+      await recordFailedLoginAttempt(email);
 
       if (authError?.message?.toLowerCase().includes("email not confirmed")) {
         return NextResponse.json(
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     const role = profile?.role || "student";
 
     // Reset rate limit on successful sign-in
-    resetLoginRateLimit(email);
+    await resetLoginRateLimit(email);
 
     const cookieStore = await cookies();
     const displayName =

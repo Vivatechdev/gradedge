@@ -163,13 +163,13 @@ async function runTests() {
   // Attempt 10 times
   let lastCheck = null;
   for (let i = 0; i < 10; i++) {
-    lastCheck = checkRateLimit("payment_init_test", testIp, 10, 600000);
-    recordFailedAttempt("payment_init_test", testIp, 10, 600000);
+    lastCheck = await checkRateLimit("payment_init_test", testIp, 10, 600000);
+    await recordFailedAttempt("payment_init_test", testIp, 10, 600000);
   }
   assert(lastCheck?.allowed === true, "Allows up to 10 attempts within window");
 
   // 11th attempt must be rejected
-  const blockedCheck = checkRateLimit("payment_init_test", testIp, 10, 600000);
+  const blockedCheck = await checkRateLimit("payment_init_test", testIp, 10, 600000);
   assert(blockedCheck.allowed === false, "Blocks 11th attempt when rate limit exceeded");
 
   // TEST 7: Refund Invariant

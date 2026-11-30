@@ -226,10 +226,10 @@ async function runTests() {
   const rlId = "ip_test_123";
   let allowedCount = 0;
   for (let i = 0; i < 7; i++) {
-    const res = checkRateLimit(rlKey, rlId, 5, 60000);
+    const res = await checkRateLimit(rlKey, rlId, 5, 60000);
     if (res.allowed) {
       allowedCount++;
-      recordFailedAttempt(rlKey, rlId, 5, 60000);
+      await recordFailedAttempt(rlKey, rlId, 5, 60000);
     }
   }
   assert(allowedCount === 5, `Strict rate limiting allows exactly 5 attempts within window (got ${allowedCount})`);

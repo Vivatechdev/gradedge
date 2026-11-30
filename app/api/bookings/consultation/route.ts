@@ -12,7 +12,7 @@ import {
   sendBookingAdminNotificationEmail,
 } from "@/lib/email";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { checkRateLimit } from "@/lib/auth/server";
+import { consumeRateLimit } from "@/lib/auth/server";
 
 export async function POST(request: NextRequest) {
   try {
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // Rate limiting (max 5 bookings per 15 minutes per IP/email)
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-    const rl = checkRateLimit("booking_consultation", `${ip}_${email.toLowerCase().trim()}`, 5, 15 * 60 * 1000);
+    const rl = await consumeRateLimit("booking_consultation", `${ip}_${email.toLowerCase().trim()}`, 5, 15 * 60 * 1000);
     if (!rl.allowed) {
       const minutes = Math.ceil((rl.retryAfterSeconds || 900) / 60);
       return NextResponse.json(
