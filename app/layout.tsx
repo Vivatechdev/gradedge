@@ -26,7 +26,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://getgradedge.com"),
   title: {
     template: "%s | GradEdge Academic Solutions",
     default: "GradEdge Academic Solutions | Graduate Research Coaching and Mentoring",

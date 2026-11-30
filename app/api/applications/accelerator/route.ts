@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     }
     const applicationId = crypto.randomUUID();
     const securePaymentToken = crypto.randomBytes(24).toString("hex");
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const paymentUrl = `${siteUrl}/checkout/accelerator?token=${securePaymentToken}`;
 
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {

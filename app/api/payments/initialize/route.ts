@@ -76,7 +76,7 @@ export async function POST(req: Request) {
 
     // 4. Generate unique, tamper-proof provider reference
     const reference = `GE_PAY_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const callbackUrl = `${siteUrl}/checkout/verify?reference=${reference}`;
 
     const relatedId =

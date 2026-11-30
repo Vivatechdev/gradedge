@@ -33,12 +33,12 @@ export async function POST(request: Request) {
 
     recordFailedAttempt("forgot-password", email);
 
-    const origin = new URL(request.url).origin;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const supabase = await createClient();
 
     // Call Supabase password reset flow
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${origin}/api/auth/callback?next=/reset-password`,
+      redirectTo: `${siteUrl}/api/auth/callback?next=/reset-password`,
     });
 
     if (error) {

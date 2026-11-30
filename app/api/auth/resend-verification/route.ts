@@ -34,13 +34,13 @@ export async function POST(request: Request) {
     recordFailedAttempt("resend-verification", email, 3, 15 * 60 * 1000);
 
     const supabase = await createClient();
-    const origin = new URL(request.url).origin;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
     const { error } = await supabase.auth.resend({
       type: "signup",
       email,
       options: {
-        emailRedirectTo: `${origin}/api/auth/callback?next=/student`,
+        emailRedirectTo: `${siteUrl}/api/auth/callback?next=/student`,
       },
     });
 

@@ -564,7 +564,7 @@ async function activatePurchasedItem({
       // Generate .ics calendar invite
       const startsDate = new Date(booking.starts_at);
       const endsDate = new Date(booking.ends_at);
-      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
       const manageUrl = `${siteUrl}/booking/manage/${booking.cancellation_token || booking.id}`;
 
       const ics = generateICSString({

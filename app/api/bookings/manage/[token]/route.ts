@@ -226,7 +226,7 @@ export async function POST(
 
       const newSlotInfo = formatSlotForTimezone(newStart, newEnd, targetTz);
       const dateStr = `${newSlotInfo.localDate} at ${newSlotInfo.localTime}`;
-      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
       const manageUrl = `${siteUrl}/booking/manage/${token}`;
 
       const icsContent = generateICSString({

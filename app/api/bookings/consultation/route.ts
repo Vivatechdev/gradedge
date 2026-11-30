@@ -143,7 +143,7 @@ export async function POST(request: NextRequest) {
     // Format local time display for email and confirmation
     const slotInfo = formatSlotForTimezone(startTime, endTime, timezone);
     const dateStr = `${slotInfo.localDate} at ${slotInfo.localTime}`;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const manageUrl = `${siteUrl}/booking/manage/${cancellationToken}`;
 
     // Generate .ics calendar attachment

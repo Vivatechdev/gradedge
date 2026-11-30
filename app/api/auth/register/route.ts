@@ -42,12 +42,14 @@ export async function POST(request: Request) {
     }
 
     const supabase = await createClient();
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
     // 2. Sign up user via Supabase Auth
     const { data: authData, error: authError } = await supabase.auth.signUp({
       email,
       password,
       options: {
+        emailRedirectTo: `${siteUrl}/api/auth/callback?next=/student`,
         data: {
           full_name,
           study_level,

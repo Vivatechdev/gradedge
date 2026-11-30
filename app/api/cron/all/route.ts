@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
 
 async function handleJob(request: NextRequest) {
   return executeCronJob("all_scheduled_jobs", request, async () => {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3005";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const cronSecret = process.env.CRON_SECRET || "";
     const headers: Record<string, string> = {};
     if (cronSecret) {
