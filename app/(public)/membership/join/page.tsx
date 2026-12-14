@@ -4,15 +4,18 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { PageBreadcrumb, PageHero } from "@/components/marketing/page-components";
 import { Button } from "@/components/ui/button";
-import { formatCurrency } from "@/lib/utils";
+import {
+  PPP_MEMBERSHIP_PLANS,
+  COMPLEXITY_ADJUSTMENT_NOTE,
+} from "@/lib/currency/ppp-pricing";
 
 interface PlanItem {
   id: string;
   slug: string;
   name: string;
   description: string;
-  price_monthly_minor: number;
-  currency: string;
+  price_ngn: number;
+  price_usd: number;
   features: string[];
 }
 
@@ -20,37 +23,9 @@ function PlanSelector() {
   const searchParams = useSearchParams();
   const preselected = searchParams.get("plan");
 
-  const [plans, setPlans] = useState<PlanItem[]>([
-    {
-      id: "plan-foundation",
-      slug: "foundation",
-      name: "Research Foundation",
-      description: "For scholars drafting literature reviews or early proposals.",
-      price_monthly_minor: 3500000,
-      currency: "NGN",
-      features: ["1 monthly written review cycle", "1 live 45-minute consultation", "Milestone dashboard"],
-    },
-    {
-      id: "plan-advanced",
-      slug: "advanced-scholar",
-      name: "Advanced Scholar",
-      description: "For active dissertation writers producing empirical chapters.",
-      price_monthly_minor: 6500000,
-      currency: "NGN",
-      features: ["2 monthly written review cycles", "2 live 45-minute consultations", "Statistical syntax review"],
-    },
-    {
-      id: "plan-intensive",
-      slug: "doctoral-completion",
-      name: "Doctoral Completion",
-      description: "For scholars within 6 months of defense requiring weekly revision audits.",
-      price_monthly_minor: 11000000,
-      currency: "NGN",
-      features: ["Weekly written review cycles", "4 consultations monthly", "mock defense simulation"],
-    },
-  ]);
+  const [plans, setPlans] = useState<PlanItem[]>(PPP_MEMBERSHIP_PLANS);
 
-  const [selectedSlug, setSelectedSlug] = useState<string>(preselected || "advanced-scholar");
+  const [selectedSlug, setSelectedSlug] = useState<string>(preselected || "foundation");
 
   useEffect(() => {
     async function loadPlans() {
@@ -59,11 +34,27 @@ function PlanSelector() {
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
-            setPlans(data);
+            setPlans(
+              PPP_MEMBERSHIP_PLANS.map((canonical) => {
+                const match = data.find((d: any) => d.slug === canonical.slug);
+                return {
+                  id: match?.id || canonical.id,
+                  slug: canonical.slug,
+                  name: match?.name || canonical.name,
+                  description: match?.description || canonical.description,
+                  price_ngn: canonical.price_ngn,
+                  price_usd: canonical.price_usd,
+                  features:
+                    Array.isArray(match?.perks) && match.perks.length > 0
+                      ? match.perks
+                      : canonical.features,
+                };
+              })
+            );
           }
         }
       } catch {
-        // Keep fallback
+        // Keep canonical PPP fallback
       }
     }
     loadPlans();
@@ -109,16 +100,22 @@ function PlanSelector() {
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="font-mono text-lg font-medium text-tone-heading">
-                    {formatCurrency(p.price_monthly_minor, p.currency)}
+                  <span className="font-mono text-base font-medium text-tone-heading block">
+                    ₦{p.price_ngn.toLocaleString()}/month
                   </span>
-                  <span className="text-xs text-tone-muted block">/ month</span>
+                  <span className="text-xs text-tone-muted font-mono block">
+                    ${p.price_usd}/month
+                  </span>
                 </div>
               </div>
             </label>
           );
         })}
       </div>
+
+      <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+        {COMPLEXITY_ADJUSTMENT_NOTE}
+      </p>
 
       <div className="pt-4 border-t border-tone-rule space-y-4">
         <Button

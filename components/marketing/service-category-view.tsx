@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, ShieldCheck } from "lucide-react";
 import type { ServiceContentItem } from "@/lib/data/services-content";
+import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
 import {
   ThesisArchitectureVisualizer,
   DataLabModelVisualizer,
@@ -160,7 +161,7 @@ export function ServiceCategoryView({
                     <span className="text-[11px] text-tone-muted block">From</span>
                     <span className="font-serif text-lg font-semibold text-tone-heading block">
                       ₦{service.starting_price_ngn.toLocaleString()}{" "}
-                      <span className="text-tone-muted text-xs font-normal">/ ${service.starting_price_usd}</span>
+                      <span className="text-tone-muted text-xs font-normal">| ${service.starting_price_usd}</span>
                     </span>
                   </div>
                   <Link
@@ -175,6 +176,9 @@ export function ServiceCategoryView({
               </div>
             ))}
           </div>
+          <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+            {COMPLEXITY_ADJUSTMENT_NOTE}
+          </p>
         </div>
 
         {/* ── "NOT SURE WHICH SERVICE YOU NEED?" PANEL ────────────────────── */}

@@ -12,6 +12,7 @@ import {
 } from "@/lib/currency/config";
 import { formatPrice } from "@/lib/currency/format";
 import { DEFAULT_CANONICAL_PRICES } from "@/lib/currency/service";
+import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
 import { useCurrency } from "@/components/currency/currency-context";
 
 interface CheckoutFormProps {
@@ -36,6 +37,7 @@ export function CheckoutForm({
   description,
   includes,
   priceUsdMinor,
+  priceNgnMinor,
   initialCurrency,
   serviceSlug,
   packageId,
@@ -113,10 +115,14 @@ export function CheckoutForm({
     }
   }, [isLoaded, contextCurrency, initialCurrency]);
 
-  // Resolve amount in selected currency with real-time precedence
-  let fullAmountMinor = liveAmountMinor ?? priceUsdMinor;
+  // Resolve amount in selected currency with explicit PPP precedence (no NGN<->USD exchange conversion)
+  let fullAmountMinor = liveAmountMinor ?? (activeCurrency === "NGN" && priceNgnMinor ? priceNgnMinor : priceUsdMinor);
   if (liveAmountMinor === null) {
-    if (packageId && DEFAULT_CANONICAL_PRICES[packageId]) {
+    if (activeCurrency === "NGN" && priceNgnMinor) {
+      fullAmountMinor = priceNgnMinor;
+    } else if (activeCurrency === "USD") {
+      fullAmountMinor = priceUsdMinor;
+    } else if (packageId && DEFAULT_CANONICAL_PRICES[packageId]) {
       const itemPrices = DEFAULT_CANONICAL_PRICES[packageId];
       fullAmountMinor = itemPrices[activeCurrency] ?? itemPrices.USD;
     } else if (purpose === "booking") {
@@ -253,6 +259,10 @@ export function CheckoutForm({
             </div>
           </div>
         )}
+
+        <p className="text-[11px] text-tone-muted leading-relaxed pt-1">
+          {COMPLEXITY_ADJUSTMENT_NOTE}
+        </p>
       </div>
 
       {/* Optional Installment Selector for Accelerator */}

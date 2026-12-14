@@ -21,9 +21,9 @@ interface ScopeTier {
 }
 
 const DEGREE_LEVELS = [
-  { id: "phd", label: "Doctoral / PhD Candidate", multiplier: 1.4 },
+  { id: "phd", label: "Doctoral / PhD Candidate (+35%)", multiplier: 1.35 },
   { id: "masters", label: "Masters / MPhil Researcher", multiplier: 1.0 },
-  { id: "undergrad", label: "Undergraduate Honors", multiplier: 0.75 },
+  { id: "undergrad", label: "Undergraduate Honors", multiplier: 1.0 },
 ];
 
 const RESEARCH_MILESTONES = [

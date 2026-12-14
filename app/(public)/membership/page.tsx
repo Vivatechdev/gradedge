@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
 import { createClient } from "@/lib/supabase/server";
-import { formatCurrency } from "@/lib/utils";
+import {
+  PPP_MEMBERSHIP_PLANS,
+  COMPLEXITY_ADJUSTMENT_NOTE,
+} from "@/lib/currency/ppp-pricing";
 import {
   PageHero,
   PageBreadcrumb,
@@ -26,14 +29,13 @@ interface Plan {
   slug: string;
   name: string;
   description: string;
-  price_monthly_minor: number;
-  price_annual_minor: number;
-  currency: string;
+  price_ngn: number;
+  price_usd: number;
   features: string[];
 }
 
 export default async function MembershipPage() {
-  let plans: Plan[] = [];
+  let dbPlans: any[] = [];
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
@@ -41,66 +43,25 @@ export default async function MembershipPage() {
       const { data } = await supabase
         .from("membership_plans")
         .select("*")
-        .eq("is_active", true)
-        .order("price_monthly_minor");
-      plans = (data ?? []) as Plan[];
+        .eq("is_active", true);
+      dbPlans = data ?? [];
     } catch {
-      plans = [];
+      dbPlans = [];
     }
   }
 
-  // Fallback plans if unseeded
-  if (plans.length === 0) {
-    plans = [
-      {
-        id: "plan-foundation",
-        slug: "foundation",
-        name: "Research Foundation",
-        description: "For scholars drafting literature reviews or early proposals needing monthly oversight.",
-        price_monthly_minor: 3500000,
-        price_annual_minor: 35000000,
-        currency: "NGN",
-        features: [
-          "1 formal written review cycle per month (up to 4,000 words)",
-          "1 live 45-minute advisory consultation",
-          "Private student dashboard milestone tracker",
-          "Email response within 48 business hours",
-        ],
-      },
-      {
-        id: "plan-accelerated",
-        slug: "advanced-scholar",
-        name: "Advanced Scholar",
-        description: "For active dissertation writers producing consistent empirical chapters.",
-        price_monthly_minor: 6500000,
-        price_annual_minor: 65000000,
-        currency: "NGN",
-        features: [
-          "2 formal written review cycles per month (up to 8,000 words total)",
-          "2 live 45-minute advisory consultations",
-          "Methodological and statistical syntax audit support",
-          "Priority email response within 24 business hours",
-          "Full access to premium proposal and defense templates",
-        ],
-      },
-      {
-        id: "plan-intensive",
-        slug: "doctoral-completion",
-        name: "Doctoral Completion",
-        description: "For scholars within 6 months of defense requiring weekly revision audits.",
-        price_monthly_minor: 11000000,
-        price_annual_minor: 110000000,
-        currency: "NGN",
-        features: [
-          "Weekly written review cycles (up to 15,000 words monthly)",
-          "4 live 45-minute advisory consultations per month",
-          "Pre-submission structural and referencing compliance checks",
-          "Dedicated Oral Defense simulation panel",
-          "Priority emergency review turnaround (48 hours)",
-        ],
-      },
-    ];
-  }
+  const plans: Plan[] = PPP_MEMBERSHIP_PLANS.map((canonical) => {
+    const dbMatch = dbPlans.find((d) => d.slug === canonical.slug);
+    return {
+      id: dbMatch?.id || canonical.id,
+      slug: canonical.slug,
+      name: dbMatch?.name || canonical.name,
+      description: dbMatch?.description || canonical.description,
+      price_ngn: canonical.price_ngn,
+      price_usd: canonical.price_usd,
+      features: Array.isArray(dbMatch?.perks) && dbMatch.perks.length > 0 ? dbMatch.perks : canonical.features,
+    };
+  });
 
   const membershipFaqs = [
     {
@@ -164,10 +125,10 @@ export default async function MembershipPage() {
                     {p.name}
                   </h3>
                   <div>
-                    <span className="font-mono text-2xl text-tone-heading font-medium">
-                      {formatCurrency(p.price_monthly_minor, p.currency)}
+                    <span className="font-mono text-xl text-tone-heading font-medium">
+                      ₦{p.price_ngn.toLocaleString()}/month{" "}
+                      <span className="text-tone-muted text-sm">| ${p.price_usd}/month</span>
                     </span>
-                    <span className="text-xs text-tone-muted"> / month</span>
                   </div>
                   <p className="text-xs text-tone-muted leading-relaxed border-b border-tone-rule pb-3">
                     {p.description}
@@ -196,6 +157,9 @@ export default async function MembershipPage() {
               </div>
             ))}
           </div>
+          <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+            {COMPLEXITY_ADJUSTMENT_NOTE}
+          </p>
         </section>
 
         {/* What membership includes */}

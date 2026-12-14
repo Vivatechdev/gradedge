@@ -10,7 +10,12 @@ import {
   SupportedCurrency,
   isSupportedCurrency,
 } from "@/lib/currency/config";
-import { getPriceForItem } from "@/lib/currency/service";
+import {
+  PPP_SERVICE_PRICES,
+  PPP_MEMBERSHIP_PLANS,
+  COMPLEXITY_ADJUSTMENT_NOTE,
+} from "@/lib/currency/ppp-pricing";
+import { getAllServices } from "@/lib/data/services-content";
 import {
   PageHero,
   PageBreadcrumb,
@@ -35,27 +40,19 @@ interface ServiceItem {
   slug: string;
   title: string;
   category: string;
-  price_from_minor: number;
-  currency: string;
+  price_ngn: number;
+  price_usd: number;
   delivery_mode: string;
 }
 
 interface PlanItem {
   slug: string;
   name: string;
-  price_monthly_minor: number;
-  price_annual_minor: number;
-  currency: string;
+  price_ngn: number;
+  price_usd: number;
 }
 
 export default async function PricingPage() {
-  const cookieStore = await cookies();
-  const rawCurrency = cookieStore.get(CURRENCY_COOKIE_NAME)?.value;
-  const currency: SupportedCurrency =
-    rawCurrency && isSupportedCurrency(rawCurrency)
-      ? (rawCurrency.toUpperCase() as SupportedCurrency)
-      : DEFAULT_CURRENCY;
-
   let services: ServiceItem[] = [];
   let plans: PlanItem[] = [];
 
@@ -65,58 +62,77 @@ export default async function PricingPage() {
       const [svcRes, planRes] = await Promise.all([
         supabase
           .from("services")
-          .select("id, slug, title, category, price_from_minor, currency, delivery_mode")
+          .select("id, slug, title, category, price_ngn, price_usd, delivery_mode")
           .eq("is_active", true)
           .order("sort_order"),
         supabase
           .from("membership_plans")
-          .select("slug, name, price_monthly_minor, price_annual_minor, currency")
+          .select("slug, name, price_ngn, price_usd")
           .eq("is_active", true)
-          .order("price_monthly_minor"),
+          .order("price_ngn"),
       ]);
-      services = (svcRes.data ?? []) as ServiceItem[];
-      plans = (planRes.data ?? []) as PlanItem[];
+      services = ((svcRes.data ?? []) as any[]).map((s) => ({
+        id: s.id,
+        slug: s.slug,
+        title: s.title,
+        category: s.category,
+        price_ngn: Number(s.price_ngn) || PPP_SERVICE_PRICES[s.slug]?.price_ngn || 0,
+        price_usd: Number(s.price_usd) || PPP_SERVICE_PRICES[s.slug]?.price_usd || 0,
+        delivery_mode: s.delivery_mode,
+      }));
+      plans = ((planRes.data ?? []) as any[])
+        .filter((p) => p.slug)
+        .map((p) => {
+          const fallback = PPP_MEMBERSHIP_PLANS.find((m) => m.slug === p.slug);
+          return {
+            slug: p.slug,
+            name: p.name,
+            price_ngn: Number(p.price_ngn) || fallback?.price_ngn || 0,
+            price_usd: Number(p.price_usd) || fallback?.price_usd || 0,
+          };
+        });
     } catch {
       // Keep fallback
     }
   }
 
-  // Fallbacks
+  // Canonical PPP fallback matching /services identically
   if (services.length === 0) {
-    services = [
-      { id: "1", slug: "dissertation-thesis-mentoring", title: "Dissertation and Thesis Mentoring", category: "Dissertation Support", price_from_minor: 4500000, currency: "NGN", delivery_mode: "project" },
-      { id: "2", slug: "topic-proposal-development", title: "Topic and Proposal Development", category: "Dissertation Support", price_from_minor: 3000000, currency: "NGN", delivery_mode: "project" },
-      { id: "3", slug: "literature-review-support", title: "Literature Review Support", category: "Dissertation Support", price_from_minor: 3500000, currency: "NGN", delivery_mode: "project" },
-      { id: "4", slug: "research-design-ethics", title: "Research Design and Ethics Support", category: "Dissertation Support", price_from_minor: 3000000, currency: "NGN", delivery_mode: "project" },
-      { id: "5", slug: "quantitative-data-analysis", title: "Quantitative Data Analysis", category: "Data Analysis", price_from_minor: 5000000, currency: "NGN", delivery_mode: "project" },
-      { id: "6", slug: "qualitative-data-analysis", title: "Qualitative Data Analysis", category: "Data Analysis", price_from_minor: 4500000, currency: "NGN", delivery_mode: "project" },
-      { id: "7", slug: "academic-editing-proofreading", title: "Academic Editing and Proofreading", category: "Editing and Writing Quality", price_from_minor: 2500000, currency: "NGN", delivery_mode: "session" },
-      { id: "8", slug: "referencing-formatting-compliance", title: "Referencing and Formatting Compliance", category: "Editing and Writing Quality", price_from_minor: 1500000, currency: "NGN", delivery_mode: "session" },
-      { id: "9", slug: "journal-article-conversion", title: "Journal Article Conversion", category: "Publishing and Career", price_from_minor: 6000000, currency: "NGN", delivery_mode: "project" },
-      { id: "10", slug: "defense-presentation-coaching", title: "Defense and Presentation Coaching", category: "Coaching and Training", price_from_minor: 3500000, currency: "NGN", delivery_mode: "session" },
-    ];
+    services = getAllServices().map((svc, idx) => ({
+      id: String(idx + 1),
+      slug: svc.slug,
+      title: svc.title,
+      category: svc.category,
+      price_ngn: svc.starting_price_ngn,
+      price_usd: svc.starting_price_usd,
+      delivery_mode: svc.format_text || "project",
+    }));
+  } else {
+    // Ensure explicit PPP values from canonical catalog are always in sync
+    services = services.map((svc) => ({
+      ...svc,
+      price_ngn: PPP_SERVICE_PRICES[svc.slug]?.price_ngn ?? svc.price_ngn,
+      price_usd: PPP_SERVICE_PRICES[svc.slug]?.price_usd ?? svc.price_usd,
+    }));
   }
 
   if (plans.length === 0) {
-    plans = [
-      { slug: "scholar", name: "Scholar Membership", price_monthly_minor: 4500000, price_annual_minor: 45000000, currency: "NGN" },
-      { slug: "fellow", name: "Fellow Tier", price_monthly_minor: 8500000, price_annual_minor: 85000000, currency: "NGN" },
-      { slug: "foundation", name: "Research Foundation", price_monthly_minor: 3500000, price_annual_minor: 35000000, currency: "NGN" },
-    ];
-  }
-
-  // Resolve explicit local currency price for each item (falling back to USD if unset)
-  for (const svc of services) {
-    const priceRes = await getPriceForItem(svc.slug, currency);
-    svc.price_from_minor = priceRes.amountMinor;
-    svc.currency = priceRes.currency;
-  }
-
-  for (const p of plans) {
-    const monthlyRes = await getPriceForItem(p.slug, currency);
-    p.price_monthly_minor = monthlyRes.amountMinor;
-    p.price_annual_minor = monthlyRes.amountMinor * 10; // Standard 2 months free for annual
-    p.currency = monthlyRes.currency;
+    plans = PPP_MEMBERSHIP_PLANS.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      price_ngn: p.price_ngn,
+      price_usd: p.price_usd,
+    }));
+  } else {
+    plans = PPP_MEMBERSHIP_PLANS.map((canonical) => {
+      const dbPlan = plans.find((p) => p.slug === canonical.slug);
+      return {
+        slug: canonical.slug,
+        name: dbPlan?.name || canonical.name,
+        price_ngn: canonical.price_ngn,
+        price_usd: canonical.price_usd,
+      };
+    });
   }
 
   return (
@@ -176,7 +192,7 @@ export default async function PricingPage() {
                         </span>
                       </td>
                       <td className="py-3 px-4 font-mono font-medium text-tone-body">
-                        {formatPrice(svc.price_from_minor, svc.currency)}
+                        ₦{svc.price_ngn.toLocaleString()} <span className="text-tone-muted">|</span> ${svc.price_usd}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <Link
@@ -193,11 +209,15 @@ export default async function PricingPage() {
               </table>
             </div>
           </div>
+
+          <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+            {COMPLEXITY_ADJUSTMENT_NOTE}
+          </p>
         </section>
 
         {/* Membership pricing */}
         <section className="space-y-4 pt-8 border-t border-tone-rule">
-          <SectionLabel label="Monthly and Annual Membership Tiers" />
+          <SectionLabel label="Monthly Membership Tiers" />
           <h2 className="type-h2 text-tone-heading">Ongoing membership tiers</h2>
 
           <div className="border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs">
@@ -206,8 +226,7 @@ export default async function PricingPage() {
                 <thead className="bg-paper font-serif text-tone-heading">
                   <tr>
                     <th className="py-3 px-4 font-semibold">Membership Tier</th>
-                    <th className="py-3 px-4 font-semibold">Monthly Rate</th>
-                    <th className="py-3 px-4 font-semibold">Annual Rate</th>
+                    <th className="py-3 px-4 font-semibold">Monthly Rate (NGN | USD)</th>
                     <th className="py-3 px-4 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
@@ -218,10 +237,7 @@ export default async function PricingPage() {
                         {p.name}
                       </td>
                       <td className="py-3 px-4 font-mono font-medium text-tone-body">
-                        {formatPrice(p.price_monthly_minor, p.currency)}
-                      </td>
-                      <td className="py-3 px-4 font-mono font-medium text-tone-body">
-                        {formatPrice(p.price_annual_minor, p.currency)}
+                        ₦{p.price_ngn.toLocaleString()}/month <span className="text-tone-muted">|</span> ${p.price_usd}/month
                       </td>
                       <td className="py-3 px-4 text-right">
                         <Link
@@ -238,6 +254,10 @@ export default async function PricingPage() {
               </table>
             </div>
           </div>
+
+          <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+            {COMPLEXITY_ADJUSTMENT_NOTE}
+          </p>
         </section>
 
         {/* Pricing variables and mechanics */}

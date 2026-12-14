@@ -5,6 +5,7 @@ import {
   isSupportedCurrency,
   CURRENCY_METADATA,
 } from "./config";
+import { PPP_SERVICE_PRICES, PPP_MEMBERSHIP_PLANS } from "./ppp-pricing";
 
 export interface ItemPriceRecord {
   itemId: string;
@@ -98,23 +99,41 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     KES: 5200000,     // KSh 52,000
   },
   scholar: {
-    USD: 9500,        // $95.00
-    NGN: 14250000,   // ₦142,500
-    GBP: 7500,        // £75.00
-    EUR: 8800,        // €88.00
-    GHS: 147000,      // GH₵1,470
-    ZAR: 175000,      // R1,750
-    KES: 1235000,     // KSh 12,350
+    USD: 5500,        // $55.00
+    NGN: 3500000,     // ₦35,000
+    GBP: 4400,
+    EUR: 5100,
+    GHS: 85000,
+    ZAR: 100000,
+    KES: 715000,
+  },
+  foundation: {
+    USD: 9000,        // $90.00
+    NGN: 6000000,     // ₦60,000
+    GBP: 7100,
+    EUR: 8300,
+    GHS: 140000,
+    ZAR: 164000,
+    KES: 1170000,
   },
   fellow: {
-    USD: 18000,       // $180.00
-    NGN: 27000000,   // ₦270,000
-    GBP: 14200,       // £142.00
-    EUR: 16500,       // €165.00
-    GHS: 279000,      // GH₵2,790
-    ZAR: 333000,      // R3,330
-    KES: 2340000,     // KSh 23,400
+    USD: 15000,       // $150.00
+    NGN: 10000000,    // ₦100,000
+    GBP: 11900,
+    EUR: 13800,
+    GHS: 233000,
+    ZAR: 273000,
+    KES: 1950000,
   },
+  ...Object.fromEntries(
+    Object.entries(PPP_SERVICE_PRICES).map(([slug, p]) => [
+      slug,
+      {
+        USD: p.price_usd * 100,
+        NGN: p.price_ngn * 100,
+      } as Record<SupportedCurrency, number>,
+    ])
+  ),
   "proposal-architecture": {
     USD: 45000,       // $450.00
     NGN: 67500000,   // ₦675,000
@@ -181,8 +200,8 @@ export async function getPriceForItem(
         };
       }
 
-      // If no explicit local price in DB, check base USD price in DB and convert in real time
-      if (normCurrency !== DEFAULT_CURRENCY) {
+      // Never derive NGN from USD (or USD from NGN) via exchange rates; PPP prices are explicit.
+      if (normCurrency !== DEFAULT_CURRENCY && normCurrency !== "NGN") {
         const { data: usdPrice } = await supabase
           .from("prices")
           .select("amount_minor, currency")
@@ -221,7 +240,7 @@ export async function getPriceForItem(
       };
     }
 
-    // Real-time conversion from base USD price in canonical dictionary
+    // Only approximate non-NGN/non-USD display currencies from USD
     const baseUsdMinor = fallbackDict[DEFAULT_CURRENCY] || 12000;
     const meta = CURRENCY_METADATA[normCurrency] || CURRENCY_METADATA.USD;
     const rate = meta.approximateExchangeFromUsd;
@@ -262,8 +281,9 @@ export async function getAllPricesGrouped(): Promise<
     "serv-defense": { label: "Mock Defense Coaching and Presentation (60m)", itemType: "session" },
     "accelerator-full": { label: "12-Week Doctoral Accelerator (Full Tuition)", itemType: "accelerator" },
     "accelerator-installment": { label: "12-Week Doctoral Accelerator (1 of 3 Installments)", itemType: "accelerator" },
-    scholar: { label: "Monthly Membership — Scholar Tier", itemType: "membership_plan" },
-    fellow: { label: "Monthly Membership — Fellow Tier", itemType: "membership_plan" },
+    scholar: { label: "Monthly Membership — Scholar Membership (Basic)", itemType: "membership_plan" },
+    foundation: { label: "Monthly Membership — Research Foundation Membership", itemType: "membership_plan" },
+    fellow: { label: "Monthly Membership — Fellow Membership (VIP)", itemType: "membership_plan" },
     "proposal-architecture": { label: "Package — Proposal Framing Suite", itemType: "service_package" },
     "doctoral-completion-suite": { label: "Package — Doctoral Completion Suite", itemType: "service_package" },
   };

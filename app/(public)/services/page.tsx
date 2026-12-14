@@ -16,6 +16,7 @@ import {
   CATEGORY_METADATA,
   type ServiceContentItem,
 } from "@/lib/data/services-content";
+import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
 
 export const revalidate = 3600;
 
@@ -131,7 +132,7 @@ export default function ServicesIndexPage() {
                           <span className="text-[10px] text-tone-muted block uppercase tracking-wider">From</span>
                           <span className="font-serif font-semibold text-tone-heading text-sm sm:text-base">
                             ₦{svc.starting_price_ngn.toLocaleString()}{" "}
-                            <span className="text-tone-muted font-normal text-xs">/ ${svc.starting_price_usd}</span>
+                            <span className="text-tone-muted font-normal text-xs">| ${svc.starting_price_usd}</span>
                           </span>
                         </div>
                         <Link
@@ -149,6 +150,9 @@ export default function ServicesIndexPage() {
             );
           })}
         </div>
+        <p className="text-xs text-tone-muted bg-cream/60 border border-tone-rule px-4 py-2.5 rounded-[2px]">
+          {COMPLEXITY_ADJUSTMENT_NOTE}
+        </p>
       </div>
 
       {/* ── FLAGSHIP ACCELERATOR BLOCK ───────────────────────────────────────── */}

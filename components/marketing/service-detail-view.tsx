@@ -15,6 +15,7 @@ import {
   SupportedCurrency,
 } from "@/lib/currency/config";
 import { DEFAULT_CANONICAL_PRICES } from "@/lib/currency/service";
+import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
 import {
   ThesisArchitectureVisualizer,
   DataLabModelVisualizer,
@@ -677,6 +678,9 @@ export function ServiceDetailView({
                       })}
                     </tbody>
                   </table>
+                </div>
+                <div className="px-4 sm:px-5 py-3 bg-cream/60 border-t border-tone-rule text-xs text-tone-muted">
+                  {COMPLEXITY_ADJUSTMENT_NOTE}
                 </div>
               </div>
             </section>
