@@ -6,6 +6,7 @@ import {
   CURRENCY_METADATA,
 } from "./config";
 import { PPP_SERVICE_PRICES, PPP_MEMBERSHIP_PLANS } from "./ppp-pricing";
+import { getAllServices } from "@/lib/data/services-content";
 
 export interface ItemPriceRecord {
   itemId: string;
@@ -133,6 +134,17 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
         NGN: p.price_ngn * 100,
       } as Record<SupportedCurrency, number>,
     ])
+  ),
+  ...Object.fromEntries(
+    getAllServices()
+      .flatMap((svc) => svc.packages)
+      .map((pkg) => [
+        pkg.id,
+        {
+          USD: pkg.price_usd * 100,
+          NGN: pkg.price_ngn * 100,
+        } as Record<SupportedCurrency, number>,
+      ])
   ),
   "proposal-architecture": {
     USD: 7000,        // $70.00
