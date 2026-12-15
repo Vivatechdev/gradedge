@@ -77,11 +77,11 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
   const minNoticeDate = new Date(now.getTime() + settings.minNoticeHours * 60 * 60 * 1000);
   const maxAdvanceDate = new Date(now.getTime() + settings.maxAdvanceDays * 24 * 60 * 60 * 1000);
 
-  // Default rules (Mon-Fri 09:00 - 17:00 UTC) if DB empty
+  // Default recurring advisor availability: Monday–Friday, 9:00 AM – 5:00 PM WAT (08:00 – 16:00 UTC)
   const defaultRules = [1, 2, 3, 4, 5].map((weekday) => ({
     weekday,
-    start_time: "09:00:00",
-    end_time: "17:00:00",
+    start_time: "08:00:00",
+    end_time: "16:00:00",
   }));
 
   let rules = defaultRules;

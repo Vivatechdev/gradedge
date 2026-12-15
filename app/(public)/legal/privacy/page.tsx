@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   PageHero,
   PageBreadcrumb,
-  DraftLegalBanner,
 } from "@/components/marketing/page-components";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,7 +14,6 @@ export const metadata: Metadata = buildMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <DraftLegalBanner />
       <PageBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
 
       <PageHero
@@ -57,7 +55,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="type-h3 text-tone-heading">5. Data Inquiries</h2>
           <p>
-            To exercise your data protection rights, request document erasure, or submit privacy inquiries, please contact our data compliance officer at: [DATA CONTACT TO BE CONFIRMED].
+            To exercise your data protection rights, request document erasure, or submit privacy inquiries, please contact our data compliance officer at: support@getgradedge.com.
           </p>
         </section>
       </div>

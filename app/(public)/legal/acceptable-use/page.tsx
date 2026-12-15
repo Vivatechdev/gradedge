@@ -3,7 +3,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   PageHero,
   PageBreadcrumb,
-  DraftLegalBanner,
 } from "@/components/marketing/page-components";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,7 +14,6 @@ export const metadata: Metadata = buildMetadata({
 export default function AcceptableUsePage() {
   return (
     <>
-      <DraftLegalBanner />
       <PageBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Acceptable Use Policy" }]} />
 
       <PageHero

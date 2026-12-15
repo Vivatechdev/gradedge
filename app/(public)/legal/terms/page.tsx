@@ -67,7 +67,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="type-h3 text-tone-heading">6. Governing Law</h2>
           <p>
-            [JURISDICTION TO BE CONFIRMED BY LEGAL REVIEW]. These Terms shall be construed and governed in accordance with applicable laws without regard to conflict of law principles.
+            This Agreement is governed by the laws of the Federal Republic of Nigeria (Abuja, FCT). These Terms shall be construed and governed in accordance with applicable laws without regard to conflict of law principles.
           </p>
         </section>
       </div>

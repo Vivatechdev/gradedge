@@ -30,42 +30,42 @@ const RESEARCH_MILESTONES = [
   {
     id: "full-thesis",
     label: "Full Manuscript Architecture (Ch 1–5)",
-    baseNgn: 450000,
-    baseUsd: 450,
+    baseNgn: 180000,
+    baseUsd: 280,
     turnaround: "8–12 weeks",
-    recommendedPackage: "Doctoral Completion Suite",
+    recommendedPackage: "Dissertation and Thesis Mentoring",
   },
   {
     id: "data-empirical",
     label: "Data Analysis, Syntax Audit and SEM Fit",
-    baseNgn: 180000,
-    baseUsd: 180,
+    baseNgn: 95000,
+    baseUsd: 150,
     turnaround: "2–3 weeks",
-    recommendedPackage: "Quantitative Empirical Workbench",
+    recommendedPackage: "Quantitative Data Analysis",
   },
   {
     id: "methodology",
     label: "Research Design, Sampling and Codebooks",
-    baseNgn: 140000,
-    baseUsd: 140,
+    baseNgn: 60000,
+    baseUsd: 95,
     turnaround: "10–14 days",
-    recommendedPackage: "Methodology Clearance Review",
+    recommendedPackage: "Research Design and Ethics Approval Support",
   },
   {
     id: "literature",
     label: "Literature Synthesis and Thematic Matrix",
-    baseNgn: 120000,
-    baseUsd: 120,
+    baseNgn: 60000,
+    baseUsd: 95,
     turnaround: "10–14 days",
-    recommendedPackage: "Literature Synthesis Sprint",
+    recommendedPackage: "Literature Review Support",
   },
   {
     id: "defense",
     label: "Oral Defense and Mock Committee Defense",
-    baseNgn: 95000,
-    baseUsd: 95,
+    baseNgn: 50000,
+    baseUsd: 85,
     turnaround: "1 week intensive",
-    recommendedPackage: "Oral Defense Defense Chamber",
+    recommendedPackage: "Presentation and Oral Defense Coaching",
   },
 ];
 
@@ -94,18 +94,16 @@ export function PricingScopeCalculator() {
   const totalMultiplier = selectedDegree.multiplier * selectedSpeed.multiplier;
   const meta = CURRENCY_METADATA[currency] || CURRENCY_METADATA.USD;
 
+  const activeCurr: "NGN" | "USD" = currency === "NGN" ? "NGN" : "USD";
   let calculatedMajor = 0;
-  if (currency === "USD") {
-    calculatedMajor = Math.round(selectedMilestone.baseUsd * totalMultiplier);
-  } else if (currency === "NGN") {
+  if (activeCurr === "NGN") {
     calculatedMajor = Math.round((selectedMilestone.baseNgn * totalMultiplier) / 1000) * 1000;
   } else {
-    const usdEquivalent = selectedMilestone.baseUsd * totalMultiplier;
-    calculatedMajor = Math.round(usdEquivalent * meta.approximateExchangeFromUsd);
+    calculatedMajor = Math.round(selectedMilestone.baseUsd * totalMultiplier);
   }
 
   const calculatedMinor = Math.round(calculatedMajor * 100);
-  const displayPrice = formatPrice(calculatedMinor, currency);
+  const displayPrice = formatPrice(calculatedMinor, activeCurr);
 
   const handleCurrencyChange = (c: SupportedCurrency) => {
     setLocalCurrency(c);

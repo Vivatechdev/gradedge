@@ -30,53 +30,53 @@ const RUNTIME_PRICE_OVERRIDES: Record<string, Record<string, number>> = {};
 export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, number>> = {
   // Baseline 60m session
   "session-60": {
-    USD: 12000,       // $120.00
-    NGN: 18000000,   // ₦180,000
-    GBP: 9500,        // £95.00
-    EUR: 11000,       // €110.00
-    GHS: 186000,      // GH₵1,860
-    ZAR: 222000,      // R2,220
-    KES: 1560000,     // KSh 15,600
+    USD: 7000,        // $70.00
+    NGN: 4000000,     // ₦40,000
+    GBP: 5500,
+    EUR: 6400,
+    GHS: 108000,
+    ZAR: 127000,
+    KES: 910000,
   },
   // 1-on-1 Research and Methodology Tutoring
   "serv-tutoring": {
-    USD: 12000,       // $120.00
-    NGN: 18000000,   // ₦180,000
-    GBP: 9500,        // £95.00
-    EUR: 11000,       // €110.00
-    GHS: 186000,      // GH₵1,860
-    ZAR: 222000,      // R2,220
-    KES: 1560000,     // KSh 15,600
+    USD: 7000,        // $70.00
+    NGN: 4000000,     // ₦40,000
+    GBP: 5500,
+    EUR: 6400,
+    GHS: 108000,
+    ZAR: 127000,
+    KES: 910000,
   },
   // Quantitative and Statistical Modeling Review
   "serv-data": {
-    USD: 16000,       // $160.00
-    NGN: 24000000,   // ₦240,000
-    GBP: 12600,       // £126.00
-    EUR: 14700,       // €147.00
-    GHS: 248000,      // GH₵2,480
-    ZAR: 296000,      // R2,960
-    KES: 2080000,     // KSh 20,800
+    USD: 15000,       // $150.00
+    NGN: 9500000,     // ₦95,000
+    GBP: 11900,
+    EUR: 13800,
+    GHS: 233000,
+    ZAR: 273000,
+    KES: 1950000,
   },
   // Developmental Editing and Chapter Critique
   "serv-editing": {
-    USD: 14000,       // $140.00
-    NGN: 21000000,   // ₦210,000
-    GBP: 11000,       // £110.00
-    EUR: 12900,       // €129.00
-    GHS: 217000,      // GH₵2,170
-    ZAR: 259000,      // R2,590
-    KES: 1820000,     // KSh 18,200
+    USD: 12000,       // $120.00
+    NGN: 8000000,     // ₦80,000
+    GBP: 9500,
+    EUR: 11000,
+    GHS: 186000,
+    ZAR: 218000,
+    KES: 1560000,
   },
-  // Mock Defense Presentation and Defense Coaching
+  // Mock Oral Defense Coaching
   "serv-defense": {
-    USD: 18000,       // $180.00
-    NGN: 27000000,   // ₦270,000
-    GBP: 14200,       // £142.00
-    EUR: 16500,       // €165.00
-    GHS: 279000,      // GH₵2,790
-    ZAR: 333000,      // R3,330
-    KES: 2340000,     // KSh 23,400
+    USD: 8500,        // $85.00
+    NGN: 5000000,     // ₦50,000
+    GBP: 6700,
+    EUR: 7800,
+    GHS: 132000,
+    ZAR: 155000,
+    KES: 1105000,
   },
   // 12-Week Doctoral Accelerator
   "accelerator-full": {
@@ -135,22 +135,22 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ])
   ),
   "proposal-architecture": {
-    USD: 45000,       // $450.00
-    NGN: 67500000,   // ₦675,000
-    GBP: 36000,       // £360.00
-    EUR: 42000,       // €420.00
-    GHS: 700000,      // GH₵7,000
-    ZAR: 820000,      // R8,200
-    KES: 5800000,     // KSh 58,000
+    USD: 7000,        // $70.00
+    NGN: 4000000,     // ₦40,000
+    GBP: 5500,
+    EUR: 6400,
+    GHS: 108000,
+    ZAR: 127000,
+    KES: 910000,
   },
   "doctoral-completion-suite": {
-    USD: 120000,      // $1,200.00
-    NGN: 180000000,  // ₦1,800,000
-    GBP: 95000,       // £950.00
-    EUR: 110000,      // €1,100.00
-    GHS: 1860000,     // GH₵18,600
-    ZAR: 2220000,     // R22,200
-    KES: 15600000,    // KSh 156,000
+    USD: 28000,       // $280.00
+    NGN: 18000000,    // ₦180,000
+    GBP: 22100,
+    EUR: 25800,
+    GHS: 434000,
+    ZAR: 510000,
+    KES: 3640000,
   },
 };
 
