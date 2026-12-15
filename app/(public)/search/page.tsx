@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { PageBreadcrumb, PageHero } from "@/components/marketing/page-components";
 
 interface SearchResults {
+  pages: { href: string; title: string; description: string }[];
   services: { slug: string; title: string; summary: string }[];
   subjects: { slug: string; title: string; summary: string }[];
   posts: { slug: string; title: string; standfirst: string | null }[];
@@ -13,6 +14,7 @@ interface SearchResults {
 }
 
 const EMPTY_RESULTS: SearchResults = {
+  pages: [],
   services: [],
   subjects: [],
   posts: [],
@@ -55,6 +57,7 @@ function SiteSearchContent() {
   const activeResults = isQueryValid ? results : EMPTY_RESULTS;
 
   const totalResults =
+    (activeResults.pages?.length || 0) +
     activeResults.services.length +
     activeResults.subjects.length +
     activeResults.posts.length +
@@ -82,18 +85,54 @@ function SiteSearchContent() {
       )}
 
       {!loading && query.trim().length >= 2 && totalResults === 0 && (
-        <div className="p-8 text-center border border-tone-rule bg-white rounded-[2px] space-y-2">
-          <p className="type-body text-tone-heading font-medium">
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-8 text-center border border-amber-200 bg-amber-50/70 rounded-[2px] space-y-3"
+        >
+          <p className="type-body text-tone-heading font-semibold">
             No matching results found for &ldquo;{query}&rdquo;.
           </p>
-          <p className="type-small text-tone-muted">
-            Try searching for broader terms like &ldquo;proposal&rdquo;, &ldquo;data analysis&rdquo;, &ldquo;dissertation&rdquo;, or &ldquo;pricing&rdquo;.
+          <p className="type-small text-tone-muted max-w-md mx-auto">
+            We could not find any page, service, discipline, article, or FAQ matching your search. Try broader terms like &ldquo;proposal&rdquo;, &ldquo;data analysis&rdquo;, &ldquo;pricing&rdquo;, or &ldquo;membership&rdquo;.
           </p>
+          <div className="pt-2 flex flex-wrap justify-center gap-3 text-xs">
+            <Link href="/services" className="text-navy underline font-medium hover:text-gold">
+              Browse all services
+            </Link>
+            <Link href="/pricing" className="text-navy underline font-medium hover:text-gold">
+              View pricing
+            </Link>
+            <Link href="/book" className="text-navy underline font-medium hover:text-gold">
+              Book a free consultation
+            </Link>
+          </div>
         </div>
       )}
 
       {totalResults > 0 && (
         <div className="space-y-12">
+          {/* Pages & Programs */}
+          {activeResults.pages?.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="type-micro text-gold">Pages and Programs ({activeResults.pages.length})</h3>
+              <div className="divide-y divide-tone-rule border-y border-tone-rule bg-white">
+                {activeResults.pages.map((page) => (
+                  <Link
+                    key={page.href}
+                    href={page.href}
+                    className="p-4 block group hover:bg-cream/30 transition-colors"
+                  >
+                    <h4 className="font-serif text-base font-semibold text-tone-heading group-hover:text-navy">
+                      {page.title}
+                    </h4>
+                    <p className="text-xs text-tone-muted line-clamp-2 mt-0.5">{page.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Services */}
           {activeResults.services.length > 0 && (
             <div className="space-y-3">

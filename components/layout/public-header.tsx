@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
+import { SiteSearchBar } from "./site-search-bar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -181,6 +182,7 @@ export function PublicHeader({
 
           {/* Right Action buttons */}
           <div className="hidden lg:flex items-center gap-4">
+            <SiteSearchBar className="w-48 xl:w-56" />
             {isLoggedIn ? (
               <Link
                 href={dashboardHref}
@@ -238,6 +240,10 @@ export function PublicHeader({
 
           {/* Navigation Links list */}
           <div className="px-6 py-6 flex-1 space-y-5">
+            <SiteSearchBar
+              className="w-full"
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
             <div>
               <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block mb-2">
                 Services and Focus Areas
