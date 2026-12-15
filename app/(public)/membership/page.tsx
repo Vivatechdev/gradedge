@@ -5,6 +5,7 @@ import {
   PPP_MEMBERSHIP_PLANS,
   COMPLEXITY_ADJUSTMENT_NOTE,
 } from "@/lib/currency/ppp-pricing";
+import { getServerDisplayCurrency } from "@/lib/currency/server-currency";
 import {
   PageHero,
   PageBreadcrumb,
@@ -35,6 +36,7 @@ interface Plan {
 }
 
 export default async function MembershipPage() {
+  const displayCurrency = await getServerDisplayCurrency();
   let dbPlans: any[] = [];
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
@@ -125,10 +127,12 @@ export default async function MembershipPage() {
                     {p.name}
                   </h3>
                   <div>
-                    <span className="font-mono text-xl text-tone-heading font-medium">
-                      ₦{p.price_ngn.toLocaleString()}/month{" "}
-                      <span className="text-tone-muted text-sm">| ${p.price_usd}/month</span>
+                    <span className="font-mono text-2xl text-tone-heading font-medium">
+                      {displayCurrency === "NGN"
+                        ? `₦${p.price_ngn.toLocaleString()}`
+                        : `$${p.price_usd}`}
                     </span>
+                    <span className="text-xs text-tone-muted"> / month</span>
                   </div>
                   <p className="text-xs text-tone-muted leading-relaxed border-b border-tone-rule pb-3">
                     {p.description}

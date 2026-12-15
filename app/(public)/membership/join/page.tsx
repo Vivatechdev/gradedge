@@ -8,6 +8,7 @@ import {
   PPP_MEMBERSHIP_PLANS,
   COMPLEXITY_ADJUSTMENT_NOTE,
 } from "@/lib/currency/ppp-pricing";
+import { useCurrency } from "@/components/currency/currency-context";
 
 interface PlanItem {
   id: string;
@@ -22,6 +23,7 @@ interface PlanItem {
 function PlanSelector() {
   const searchParams = useSearchParams();
   const preselected = searchParams.get("plan");
+  const { currency } = useCurrency();
 
   const [plans, setPlans] = useState<PlanItem[]>(PPP_MEMBERSHIP_PLANS);
 
@@ -100,12 +102,12 @@ function PlanSelector() {
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="font-mono text-base font-medium text-tone-heading block">
-                    ₦{p.price_ngn.toLocaleString()}/month
+                  <span className="font-mono text-lg font-medium text-tone-heading">
+                    {currency === "NGN"
+                      ? `₦${p.price_ngn.toLocaleString()}`
+                      : `$${p.price_usd}`}
                   </span>
-                  <span className="text-xs text-tone-muted font-mono block">
-                    ${p.price_usd}/month
-                  </span>
+                  <span className="text-xs text-tone-muted block">/ month</span>
                 </div>
               </div>
             </label>
@@ -122,7 +124,7 @@ function PlanSelector() {
           variant="accent"
           size="lg"
           className="w-full"
-          href={`/checkout/membership?plan=${selectedSlug}`}
+          href={`/checkout/membership?plan=${selectedSlug}&currency=${currency === "NGN" ? "NGN" : "USD"}`}
         >
           Continue to Milestone Confirmation
         </Button>

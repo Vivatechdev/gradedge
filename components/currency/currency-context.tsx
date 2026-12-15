@@ -4,13 +4,13 @@ import React, { createContext, useContext, useEffect, useState, useTransition } 
 import { useRouter } from "next/navigation";
 import {
   SupportedCurrency,
-  SUPPORTED_CURRENCIES,
   DEFAULT_CURRENCY,
   CURRENCY_COOKIE_NAME,
   CURRENCY_METADATA,
-  isSupportedCurrency,
 } from "@/lib/currency/config";
 import { formatPrice } from "@/lib/currency/format";
+
+const GEO_STORAGE_KEY = "gradedge_geo_currency";
 
 interface CurrencyContextType {
   currency: SupportedCurrency;
@@ -26,7 +26,7 @@ const CurrencyContext = createContext<CurrencyContextType>({
   setCurrency: () => {},
   format: (amountMinor) => formatPrice(amountMinor, DEFAULT_CURRENCY),
   isLoaded: false,
-  supportedCurrencies: SUPPORTED_CURRENCIES,
+  supportedCurrencies: ["USD", "NGN"],
   paystackDirectSupported: true,
 });
 
@@ -42,55 +42,22 @@ function setCookie(name: string, value: string, days: number = 365) {
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
 }
 
-/**
- * Automatically infers local currency using browser timezone and locale
- * when IP headers are not available (e.g. localhost, client-first mount).
- */
-function inferCurrencyFromClient(): SupportedCurrency | null {
-  if (typeof window === "undefined") return null;
+function normalizeTwoCurrency(val?: string | null): "NGN" | "USD" | null {
+  if (!val) return null;
+  const upper = val.trim().toUpperCase();
+  if (upper === "NGN") return "NGN";
+  if (upper === "USD") return "USD";
+  return null;
+}
+
+function fallbackTimezoneCurrency(): "NGN" | "USD" {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (tz.includes("Lagos") || tz.includes("Nigeria")) return "NGN";
-    if (tz.includes("London") || tz.includes("Belfast")) return "GBP";
-    if (tz.includes("Nairobi")) return "KES";
-    if (tz.includes("Accra")) return "GHS";
-    if (tz.includes("Johannesburg")) return "ZAR";
-    if (
-      tz.includes("Paris") ||
-      tz.includes("Berlin") ||
-      tz.includes("Dublin") ||
-      tz.includes("Amsterdam") ||
-      tz.includes("Madrid") ||
-      tz.includes("Rome") ||
-      tz.includes("Brussels") ||
-      tz.includes("Vienna") ||
-      tz.includes("Lisbon") ||
-      tz.includes("Helsinki") ||
-      tz.includes("Athens")
-    ) {
-      return "EUR";
-    }
-
-    const lang = (navigator.language || "").toLowerCase();
-    if (lang.endsWith("-ng")) return "NGN";
-    if (lang.endsWith("-gb")) return "GBP";
-    if (lang.endsWith("-ke")) return "KES";
-    if (lang.endsWith("-gh")) return "GHS";
-    if (lang.endsWith("-za")) return "ZAR";
-    if (
-      lang.startsWith("fr") ||
-      lang.startsWith("de") ||
-      lang.startsWith("es") ||
-      lang.startsWith("it") ||
-      lang.startsWith("nl") ||
-      lang.endsWith("-ie")
-    ) {
-      return "EUR";
-    }
+    if (tz === "Africa/Lagos") return "NGN";
   } catch {
-    // Graceful fallback
+    // Ignore Intl errors
   }
-  return null;
+  return "USD";
 }
 
 export function CurrencyProvider({
@@ -102,31 +69,96 @@ export function CurrencyProvider({
 }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
-  const [currency, setCurrencyState] = useState<SupportedCurrency>(initialCurrency || DEFAULT_CURRENCY);
+  const safeInitial: "NGN" | "USD" =
+    normalizeTwoCurrency(initialCurrency) || "USD";
+  const [currency, setCurrencyState] = useState<SupportedCurrency>(safeInitial);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    // 1. Read existing cookie if user previously set or received one
-    const saved = getCookie(CURRENCY_COOKIE_NAME);
-    if (saved && isSupportedCurrency(saved)) {
-      setCurrencyState(saved.toUpperCase() as SupportedCurrency);
-    } else {
-      // 2. Automatically detect based on user's device timezone and browser locale
-      const autoInferred = inferCurrencyFromClient();
-      if (autoInferred) {
-        setCurrencyState(autoInferred);
-        setCookie(CURRENCY_COOKIE_NAME, autoInferred);
+    let active = true;
+
+    async function detectCurrency() {
+      // 1. Check cookie or localStorage cache first
+      const cookieVal = normalizeTwoCurrency(getCookie(CURRENCY_COOKIE_NAME));
+      let storageVal: "NGN" | "USD" | null = null;
+      try {
+        storageVal = normalizeTwoCurrency(window.localStorage.getItem(GEO_STORAGE_KEY));
+      } catch {
+        // Ignore storage errors
+      }
+
+      const cached = cookieVal || storageVal;
+      if (cached) {
+        if (active) {
+          setCurrencyState(cached);
+          setCookie(CURRENCY_COOKIE_NAME, cached);
+          try {
+            window.localStorage.setItem(GEO_STORAGE_KEY, cached);
+          } catch {
+            // Ignore
+          }
+          setIsLoaded(true);
+          if (cached !== safeInitial) {
+            startTransition(() => router.refresh());
+          }
+        }
+        return;
+      }
+
+      // 2. Fallback to lightweight IP geolocation with 2s timeout
+      let detected: "NGN" | "USD" | null = null;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2000);
+
+      try {
+        const res = await fetch("https://ipapi.co/json/", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.country_code) {
+            detected = String(data.country_code).trim().toUpperCase() === "NG" ? "NGN" : "USD";
+          }
+        }
+      } catch {
+        // Timeout or network error -> fall back to timezone check below
+      } finally {
+        clearTimeout(timeoutId);
+      }
+
+      const finalCurrency = detected || fallbackTimezoneCurrency();
+      if (!active) return;
+
+      setCurrencyState(finalCurrency);
+      setCookie(CURRENCY_COOKIE_NAME, finalCurrency);
+      try {
+        window.localStorage.setItem(GEO_STORAGE_KEY, finalCurrency);
+      } catch {
+        // Ignore
+      }
+      setIsLoaded(true);
+
+      if (finalCurrency !== safeInitial) {
+        startTransition(() => router.refresh());
       }
     }
-    setIsLoaded(true);
-  }, []);
 
-  const setCurrency = (newCurrency: SupportedCurrency) => {
-    if (!isSupportedCurrency(newCurrency)) return;
-    setCurrencyState(newCurrency);
-    setCookie(CURRENCY_COOKIE_NAME, newCurrency);
-    
-    // Refresh server components to re-render in new currency
+    detectCurrency();
+    return () => {
+      active = false;
+    };
+  }, [router, safeInitial]);
+
+  const setCurrency = (c: SupportedCurrency) => {
+    const normalized = normalizeTwoCurrency(c) || "USD";
+    setCurrencyState(normalized);
+    setCookie(CURRENCY_COOKIE_NAME, normalized);
+    try {
+      window.localStorage.setItem(GEO_STORAGE_KEY, normalized);
+    } catch {
+      // Ignore
+    }
     startTransition(() => {
       router.refresh();
     });
@@ -136,7 +168,8 @@ export function CurrencyProvider({
     return formatPrice(amountMinor, customCurrency || currency);
   };
 
-  const paystackDirectSupported = CURRENCY_METADATA[currency]?.paystackDirectSupported ?? true;
+  const paystackDirectSupported =
+    CURRENCY_METADATA[currency]?.paystackDirectSupported ?? true;
 
   return (
     <CurrencyContext.Provider
@@ -145,7 +178,7 @@ export function CurrencyProvider({
         setCurrency,
         format,
         isLoaded,
-        supportedCurrencies: SUPPORTED_CURRENCIES,
+        supportedCurrencies: ["USD", "NGN"],
         paystackDirectSupported,
       }}
     >
@@ -157,4 +190,3 @@ export function CurrencyProvider({
 export function useCurrency() {
   return useContext(CurrencyContext);
 }
-

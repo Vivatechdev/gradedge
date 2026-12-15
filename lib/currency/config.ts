@@ -122,12 +122,13 @@ export const CURRENCY_METADATA: Record<SupportedCurrency, CurrencyMetadata> = {
 };
 
 /**
- * Resolve currency for a given country code string (with fallback to USD)
+ * Resolve currency for a given country code string:
+ * Nigeria ("NG") -> "NGN"; all other countries -> "USD".
  */
 export function resolveCurrencyFromCountry(countryCode?: string | null): SupportedCurrency {
   if (!countryCode) return DEFAULT_CURRENCY;
   const upper = countryCode.trim().toUpperCase();
-  return COUNTRY_TO_CURRENCY_MAP[upper] || DEFAULT_CURRENCY;
+  return upper === "NG" ? "NGN" : "USD";
 }
 
 /**

@@ -17,6 +17,7 @@ import {
   type ServiceContentItem,
 } from "@/lib/data/services-content";
 import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
+import { getServerDisplayCurrency } from "@/lib/currency/server-currency";
 
 export const revalidate = 3600;
 
@@ -27,7 +28,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/services",
 });
 
-export default function ServicesIndexPage() {
+export default async function ServicesIndexPage() {
+  const displayCurrency = await getServerDisplayCurrency();
   const allServices = getAllServices();
   const categoryKeys = Object.keys(CATEGORY_METADATA) as Array<ServiceContentItem["category"]>;
 
@@ -131,8 +133,9 @@ export default function ServicesIndexPage() {
                         <div>
                           <span className="text-[10px] text-tone-muted block uppercase tracking-wider">From</span>
                           <span className="font-serif font-semibold text-tone-heading text-sm sm:text-base">
-                            ₦{svc.starting_price_ngn.toLocaleString()}{" "}
-                            <span className="text-tone-muted font-normal text-xs">| ${svc.starting_price_usd}</span>
+                            {displayCurrency === "NGN"
+                              ? `₦${svc.starting_price_ngn.toLocaleString()}`
+                              : `$${svc.starting_price_usd}`}
                           </span>
                         </div>
                         <Link

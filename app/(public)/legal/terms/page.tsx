@@ -4,7 +4,6 @@ import { buildMetadata } from "@/lib/metadata";
 import {
   PageHero,
   PageBreadcrumb,
-  DraftLegalBanner,
 } from "@/components/marketing/page-components";
 
 export const metadata: Metadata = buildMetadata({
@@ -16,7 +15,6 @@ export const metadata: Metadata = buildMetadata({
 export default function TermsPage() {
   return (
     <>
-      <DraftLegalBanner />
       <PageBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]} />
 
       <PageHero

@@ -5,6 +5,7 @@ import { PageBreadcrumb } from "@/components/marketing/page-components";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { PaymentPurpose, Currency } from "@/lib/payments/types";
 import { getPriceForItem } from "@/lib/currency/service";
+import { getServerDisplayCurrency } from "@/lib/currency/server-currency";
 
 export const metadata: Metadata = buildMetadata({
   title: "Secure Academic Checkout — GradEdge",
@@ -25,8 +26,10 @@ export default async function CheckoutPage({
     applicationId?: string;
   }>;
 }) {
-  const { purpose, packageId, service: serviceSlug, currency = "USD", bookingId, applicationId } =
+  const { purpose, packageId, service: serviceSlug, currency: rawCurrency, bookingId, applicationId } =
     await searchParams;
+  const detectedCurrency = await getServerDisplayCurrency();
+  const currency = rawCurrency?.toUpperCase() === "NGN" ? "NGN" : rawCurrency?.toUpperCase() === "USD" ? "USD" : detectedCurrency;
 
   // If visiting /checkout without query parameters, redirect to pricing
   if (!purpose && !packageId && !bookingId && !applicationId) {

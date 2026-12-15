@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Sparkles, ShieldCheck } from "lucide-react";
 import type { ServiceContentItem } from "@/lib/data/services-content";
 import { COMPLEXITY_ADJUSTMENT_NOTE } from "@/lib/currency/ppp-pricing";
+import { useCurrency } from "@/components/currency/currency-context";
 import {
   ThesisArchitectureVisualizer,
   DataLabModelVisualizer,
@@ -43,6 +44,7 @@ export function ServiceCategoryView({
   services,
   faqs,
 }: ServiceCategoryViewProps) {
+  const { currency } = useCurrency();
   const renderSignatureVisualizer = () => {
     switch (categorySlug) {
       case "data-analysis":
@@ -160,8 +162,9 @@ export function ServiceCategoryView({
                   <div className="text-left md:text-right">
                     <span className="text-[11px] text-tone-muted block">From</span>
                     <span className="font-serif text-lg font-semibold text-tone-heading block">
-                      ₦{service.starting_price_ngn.toLocaleString()}{" "}
-                      <span className="text-tone-muted text-xs font-normal">| ${service.starting_price_usd}</span>
+                      {currency === "NGN"
+                        ? `₦${service.starting_price_ngn.toLocaleString()}`
+                        : `$${service.starting_price_usd}`}
                     </span>
                   </div>
                   <Link

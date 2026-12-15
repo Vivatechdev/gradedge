@@ -207,39 +207,15 @@ export function CheckoutForm({
         )}
       </div>
 
-      {/* Currency Selector (Rule 1 and 5) */}
+      {/* Auto-detected Billing Currency */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-tone-heading">
+        <div className="flex items-center justify-between p-3 bg-paper border border-tone-rule rounded-[2px]">
+          <span className="text-xs font-semibold text-tone-heading">
             Billing Currency
-          </label>
-          <span className="text-[10px] text-tone-muted font-mono uppercase">
-            Auto-detected or override
           </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {SUPPORTED_CURRENCIES.map((code) => {
-            const isSelected = code === activeCurrency;
-            const cMeta = CURRENCY_METADATA[code];
-            return (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setCurrency(code as Currency)}
-                className={`py-2 px-2.5 text-xs font-mono font-medium rounded-[2px] border transition-colors cursor-pointer flex items-center justify-between ${
-                  isSelected
-                    ? "border-navy bg-navy text-white"
-                    : "border-tone-rule bg-paper text-tone-heading hover:bg-tone-rule/20"
-                }`}
-              >
-                <span>{code}</span>
-                <span className={isSelected ? "text-gold" : "text-tone-muted"}>
-                  {cMeta.symbol}
-                </span>
-              </button>
-            );
-          })}
+          <span className="text-xs font-mono font-medium text-navy">
+            {activeCurrency === "NGN" ? "Nigerian Naira (₦ NGN)" : "US Dollar ($ USD)"}
+          </span>
         </div>
 
         {/* Currency Support Notice (Rule 5) */}

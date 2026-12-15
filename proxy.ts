@@ -12,27 +12,31 @@ function applyCurrencyHeaders(request: NextRequest, res: NextResponse): NextResp
   const existingCookie = request.cookies.get(CURRENCY_COOKIE_NAME)?.value;
   let resolvedCurrency: SupportedCurrency = DEFAULT_CURRENCY;
 
-  if (existingCookie && isSupportedCurrency(existingCookie)) {
+  if (existingCookie && (existingCookie.toUpperCase() === "NGN" || existingCookie.toUpperCase() === "USD")) {
     resolvedCurrency = existingCookie.toUpperCase() as SupportedCurrency;
   } else {
     const country =
       request.headers.get("x-vercel-ip-country") ||
       request.headers.get("cf-ipcountry") ||
       request.headers.get("x-country");
-    resolvedCurrency = resolveCurrencyFromCountry(country);
-    res.cookies.set({
-      name: CURRENCY_COOKIE_NAME,
-      value: resolvedCurrency,
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-      httpOnly: false,
-    });
+
+    if (country) {
+      resolvedCurrency = resolveCurrencyFromCountry(country);
+      res.cookies.set({
+        name: CURRENCY_COOKIE_NAME,
+        value: resolvedCurrency,
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+        httpOnly: false,
+      });
+    }
   }
 
   res.headers.set("x-gradedge-currency", resolvedCurrency);
   res.headers.append("Vary", "Cookie");
   res.headers.append("Vary", "x-vercel-ip-country");
+  res.headers.append("Vary", "cf-ipcountry");
   return res;
 }
 

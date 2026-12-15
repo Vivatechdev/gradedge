@@ -588,22 +588,6 @@ export function ServiceDetailView({
                     Transparent investment with no hidden charges. Choose the scope that matches your chapter milestone.
                   </p>
                 </div>
-
-                {/* Currency Toggle */}
-                <div className="flex items-center gap-1 bg-white border border-tone-rule p-1 rounded-[2px] text-xs shrink-0 overflow-x-auto max-w-full">
-                  {SUPPORTED_CURRENCIES.map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setCurrency(code)}
-                      className={`px-2.5 py-1 rounded-[1px] font-mono font-medium transition-colors cursor-pointer text-xs ${
-                        currency === code ? "bg-navy text-white" : "text-tone-muted hover:text-tone-heading"
-                      }`}
-                    >
-                      {code}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               {/* Comparison Table */}

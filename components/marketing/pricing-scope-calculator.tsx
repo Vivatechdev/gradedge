@@ -127,22 +127,6 @@ export function PricingScopeCalculator() {
             Estimate your investment based on your academic level, chapter milestone, and timeline.
           </p>
         </div>
-
-        {/* Currency Switcher */}
-        <div className="flex items-center gap-1 bg-cream border border-tone-rule p-1 rounded-[2px] text-xs self-start sm:self-auto overflow-x-auto max-w-full">
-          {SUPPORTED_CURRENCIES.map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => handleCurrencyChange(code)}
-              className={`px-2.5 py-1 rounded-[1px] font-mono font-medium transition-colors cursor-pointer text-xs ${
-                currency === code ? "bg-navy text-white" : "text-tone-muted hover:text-tone-heading"
-              }`}
-            >
-              {code}
-            </button>
-          ))}
-        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

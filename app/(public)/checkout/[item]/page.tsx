@@ -6,6 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { getServiceBySlug, SERVICES_CONTENT, ServicePackage } from "@/lib/data/services-content";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { Currency } from "@/lib/payments/types";
+import { getServerDisplayCurrency } from "@/lib/currency/server-currency";
+import { PPP_MEMBERSHIP_PLANS } from "@/lib/currency/ppp-pricing";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mentoring Scope and Secure Checkout — GradEdge",
@@ -19,11 +21,18 @@ export default async function CheckoutItemPage({
   searchParams,
 }: {
   params: Promise<{ item: string }>;
-  searchParams: Promise<{ service?: string; currency?: string }>;
+  searchParams: Promise<{ service?: string; currency?: string; plan?: string }>;
 }) {
   const { item } = await params;
-  const { service: serviceSlug, currency = "USD" } = await searchParams;
+  const { service: serviceSlug, currency: rawCurrency, plan: planSlug } = await searchParams;
+  const detectedCurrency = await getServerDisplayCurrency();
+  const currency = rawCurrency?.toUpperCase() === "NGN" ? "NGN" : rawCurrency?.toUpperCase() === "USD" ? "USD" : detectedCurrency;
   const decodedItem = decodeURIComponent(item);
+
+  const matchedMembership =
+    decodedItem === "membership"
+      ? PPP_MEMBERSHIP_PLANS.find((p) => p.slug === (planSlug || "foundation")) || PPP_MEMBERSHIP_PLANS[0]
+      : null;
 
   // Look up matching service and package
   const matchedService = serviceSlug ? getServiceBySlug(serviceSlug) : null;
@@ -43,19 +52,37 @@ export default async function CheckoutItemPage({
     }
   }
 
-  const title = matchedPackage ? matchedPackage.name : decodedItem;
-  const description = matchedPackage
+  const title = matchedMembership
+    ? matchedMembership.name
+    : matchedPackage
+    ? matchedPackage.name
+    : decodedItem;
+  const description = matchedMembership
+    ? matchedMembership.description
+    : matchedPackage
     ? matchedPackage.description
     : "Comprehensive academic mentoring package tailored to your thesis requirements.";
-  const includes = matchedPackage ? matchedPackage.includes : [
-    "One-on-one doctoral advisor review",
-    "Comprehensive written marginal commentary",
-    "Methodological and empirical validation",
-    "Turnaround with clear revision milestones",
-  ];
+  const includes = matchedMembership
+    ? matchedMembership.features
+    : matchedPackage
+    ? matchedPackage.includes
+    : [
+        "One-on-one doctoral advisor review",
+        "Comprehensive written marginal commentary",
+        "Methodological and empirical validation",
+        "Turnaround with clear revision milestones",
+      ];
 
-  const priceUsdMinor = matchedPackage ? matchedPackage.price_usd * 100 : 9500;
-  const priceNgnMinor = matchedPackage ? matchedPackage.price_ngn * 100 : 4500000;
+  const priceUsdMinor = matchedMembership
+    ? matchedMembership.price_usd * 100
+    : matchedPackage
+    ? matchedPackage.price_usd * 100
+    : 9500;
+  const priceNgnMinor = matchedMembership
+    ? matchedMembership.price_ngn * 100
+    : matchedPackage
+    ? matchedPackage.price_ngn * 100
+    : 6000000;
 
   return (
     <>
@@ -81,7 +108,7 @@ export default async function CheckoutItemPage({
         </div>
 
         <CheckoutForm
-          purpose="package"
+          purpose={matchedMembership ? "membership" : "package"}
           title={title}
           description={description}
           includes={includes}
@@ -89,7 +116,7 @@ export default async function CheckoutItemPage({
           priceNgnMinor={priceNgnMinor}
           initialCurrency={currency === "NGN" ? "NGN" : "USD"}
           serviceSlug={serviceSlug}
-          packageId={matchedPackage?.id || decodedItem}
+          packageId={matchedMembership?.slug || matchedPackage?.id || decodedItem}
         />
 
         <div>

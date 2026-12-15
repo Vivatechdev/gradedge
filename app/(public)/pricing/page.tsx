@@ -15,6 +15,7 @@ import {
   PPP_MEMBERSHIP_PLANS,
   COMPLEXITY_ADJUSTMENT_NOTE,
 } from "@/lib/currency/ppp-pricing";
+import { getServerDisplayCurrency } from "@/lib/currency/server-currency";
 import { getAllServices } from "@/lib/data/services-content";
 import {
   PageHero,
@@ -53,6 +54,7 @@ interface PlanItem {
 }
 
 export default async function PricingPage() {
+  const displayCurrency = await getServerDisplayCurrency();
   let services: ServiceItem[] = [];
   let plans: PlanItem[] = [];
 
@@ -192,7 +194,9 @@ export default async function PricingPage() {
                         </span>
                       </td>
                       <td className="py-3 px-4 font-mono font-medium text-tone-body">
-                        ₦{svc.price_ngn.toLocaleString()} <span className="text-tone-muted">|</span> ${svc.price_usd}
+                        {displayCurrency === "NGN"
+                          ? `₦${svc.price_ngn.toLocaleString()}`
+                          : `$${svc.price_usd}`}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <Link
@@ -226,7 +230,7 @@ export default async function PricingPage() {
                 <thead className="bg-paper font-serif text-tone-heading">
                   <tr>
                     <th className="py-3 px-4 font-semibold">Membership Tier</th>
-                    <th className="py-3 px-4 font-semibold">Monthly Rate (NGN | USD)</th>
+                    <th className="py-3 px-4 font-semibold">Monthly Rate</th>
                     <th className="py-3 px-4 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
@@ -237,7 +241,9 @@ export default async function PricingPage() {
                         {p.name}
                       </td>
                       <td className="py-3 px-4 font-mono font-medium text-tone-body">
-                        ₦{p.price_ngn.toLocaleString()}/month <span className="text-tone-muted">|</span> ${p.price_usd}/month
+                        {displayCurrency === "NGN"
+                          ? `₦${p.price_ngn.toLocaleString()}/month`
+                          : `$${p.price_usd}/month`}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <Link
