@@ -9,6 +9,7 @@ import {
   isSupportedCurrency,
 } from "@/lib/currency/config";
 import { CookieNotice } from "@/components/privacy/cookie-notice";
+import { NavigationProgress } from "@/components/layout/navigation-progress";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -68,6 +69,7 @@ export default async function RootLayout({
         )}
       </head>
       <body className="min-h-full flex flex-col bg-paper text-tone-body font-sans">
+        <NavigationProgress />
         <CurrencyProvider initialCurrency={initialCurrency}>
           {children}
           <CookieNotice />

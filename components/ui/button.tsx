@@ -1,7 +1,8 @@
 "use client";
 
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -23,24 +24,38 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       href,
       icon,
+      onClick,
+      type,
       ...props
     },
     ref
   ) => {
+    const pathname = usePathname();
+    const [pending, setPending] = useState(false);
+
+    // Reset internal pending state when route changes
+    useEffect(() => {
+      setPending(false);
+    }, [pathname]);
+
+    // Safety timeout so pending state never gets stuck
+    useEffect(() => {
+      if (!pending) return;
+      const timer = setTimeout(() => setPending(false), 5000);
+      return () => clearTimeout(timer);
+    }, [pending]);
+
+    const effectiveLoading = isLoading || pending;
+
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors duration-150 btn-focus rounded-[2px] cursor-pointer disabled:pointer-events-none select-none";
+      "inline-flex items-center justify-center font-medium transition-all duration-150 active:scale-[0.98] btn-focus rounded-[2px] cursor-pointer disabled:pointer-events-none disabled:opacity-70 select-none";
 
     const variantStyles = {
-      primary:
-        "btn-primary shadow-none",
-      accent:
-        "btn-accent shadow-none font-semibold",
-      secondary:
-        "btn-secondary shadow-none",
-      outline:
-        "btn-secondary shadow-none",
-      link:
-        "bg-transparent p-0 border-none rounded-none link-editorial inline-block",
+      primary: "btn-primary shadow-none",
+      accent: "btn-accent shadow-none font-semibold",
+      secondary: "btn-secondary shadow-none",
+      outline: "btn-secondary shadow-none",
+      link: "bg-transparent p-0 border-none rounded-none link-editorial inline-block",
     };
 
     const sizeStyles = {
@@ -51,9 +66,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const content = (
       <>
-        {isLoading && (
+        {effectiveLoading && (
           <svg
-            className="animate-spin -ml-0.5 mr-2 h-3.5 w-3.5 text-current"
+            className="animate-spin -ml-0.5 mr-1.5 h-3.5 w-3.5 text-current shrink-0"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -74,7 +89,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             />
           </svg>
         )}
-        {!isLoading && icon && <span className="shrink-0">{icon}</span>}
+        {!effectiveLoading && icon && <span className="shrink-0">{icon}</span>}
         <span>{children}</span>
       </>
     );
@@ -83,17 +98,51 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       return (
         <Link
           href={href}
-          className={cn(baseStyles, variantStyles[variant], sizeStyles[size], className)}
+          onClick={() => {
+            if (!href.startsWith("#") && href !== pathname) {
+              setPending(true);
+            }
+          }}
+          className={cn(
+            baseStyles,
+            variantStyles[variant],
+            sizeStyles[size],
+            effectiveLoading && "opacity-80 pointer-events-none",
+            className
+          )}
         >
           {content}
         </Link>
       );
     }
 
+    const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
+      if (disabled || effectiveLoading) return;
+
+      if (onClick) {
+        const result = onClick(e) as unknown;
+        if (result && typeof (result as Promise<unknown>).then === "function") {
+          setPending(true);
+          try {
+            await result;
+          } finally {
+            setPending(false);
+          }
+        }
+        return;
+      }
+
+      if (type === "submit" && e.currentTarget.form?.checkValidity()) {
+        setPending(true);
+      }
+    };
+
     return (
       <button
         ref={ref}
-        disabled={disabled || isLoading}
+        type={type}
+        disabled={disabled || effectiveLoading}
+        onClick={handleClick}
         className={cn(baseStyles, variantStyles[variant], sizeStyles[size], className)}
         {...props}
       >
@@ -104,4 +153,3 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = "Button";
-

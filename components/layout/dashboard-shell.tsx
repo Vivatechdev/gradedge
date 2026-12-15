@@ -258,10 +258,10 @@ export function DashboardShell({
         <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-6xl w-full mx-auto min-w-0">{children}</main>
       </div>
 
-      {/* Mobile Bottom Tab Bar (Student Dashboard) */}
+      {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 h-16 pb-[env(safe-area-inset-bottom)] bg-navy-deep border-t border-white/10 z-40 flex items-center justify-around px-2"
+        className="md:hidden fixed bottom-0 left-0 right-0 h-16 pb-[env(safe-area-inset-bottom)] bg-navy-deep border-t border-white/10 z-40 flex items-center justify-around px-1.5"
       >
         {navItems.slice(0, 4).map((item) => {
           const Icon = item.icon;
@@ -271,12 +271,12 @@ export function DashboardShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center text-[10px] font-medium py-1 px-2 transition-colors",
-                isActive ? "text-gold" : "text-white/60 hover:text-white"
+                "flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-2.5 rounded-[4px] min-w-[60px] transition-all active:scale-95",
+                isActive ? "bg-gold/15 text-gold font-semibold" : "text-white/65 hover:text-white"
               )}
             >
               <Icon className="h-4 w-4 mb-0.5" />
-              <span>{item.label}</span>
+              <span className="truncate max-w-[68px]">{item.label}</span>
             </Link>
           );
         })}
@@ -286,10 +286,10 @@ export function DashboardShell({
           type="button"
           onClick={() => setMobileMoreOpen(true)}
           className={cn(
-            "flex flex-col items-center justify-center text-[10px] font-medium py-1 px-2 transition-colors",
+            "flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-2.5 rounded-[4px] min-w-[60px] transition-all active:scale-95 cursor-pointer",
             navItems.slice(4).some((i) => pathname === i.href) || mobileMoreOpen
-              ? "text-gold"
-              : "text-white/60 hover:text-white"
+              ? "bg-gold/15 text-gold font-semibold"
+              : "text-white/65 hover:text-white"
           )}
           aria-label="More navigation options"
         >
@@ -308,24 +308,34 @@ export function DashboardShell({
           onClick={() => setMobileMoreOpen(false)}
         >
           <div
-            className="bg-navy-deep text-white border-t border-white/15 rounded-t-lg p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-4 max-h-[85vh] overflow-y-auto"
+            className="bg-navy-deep text-white border-t border-white/15 rounded-t-xl p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Drag Handle */}
+            <div className="w-10 h-1 bg-white/25 rounded-full mx-auto -mt-1 mb-2" aria-hidden="true" />
+
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="text-xs uppercase tracking-wider font-semibold text-gold">
-                Additional Tools and Settings
-              </span>
+              <div>
+                <span className="text-xs uppercase tracking-wider font-semibold text-gold block">
+                  Workspace Menu
+                </span>
+                {user.email && (
+                  <span className="text-[11px] text-white/60 block truncate max-w-[240px]">
+                    {user.email}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileMoreOpen(false)}
-                className="p-1 text-white/60 hover:text-white rounded-[2px]"
+                className="p-2 text-white/70 hover:text-white border border-white/15 rounded-[2px] active:scale-95 transition-all cursor-pointer"
                 aria-label="Close menu"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="space-y-1">
+            <div className="grid grid-cols-2 gap-2">
               {navItems.slice(4).map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -335,33 +345,47 @@ export function DashboardShell({
                     href={item.href}
                     onClick={() => setMobileMoreOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-[2px] transition-colors",
+                      "flex items-center gap-2.5 px-3 py-3 text-xs font-medium rounded-[3px] border transition-all active:scale-[0.98]",
                       isActive
-                        ? "bg-white/10 text-gold font-semibold"
-                        : "text-white/80 hover:bg-white/5 hover:text-white"
+                        ? "bg-gold/15 border-gold/50 text-gold font-semibold"
+                        : "bg-white/5 border-white/10 text-white/85 hover:bg-white/10 hover:text-white"
                     )}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-white/70" />
-                    <span>{item.label}</span>
+                    <Icon className="h-4 w-4 shrink-0 text-current" />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
             </div>
 
-            <div className="pt-3 border-t border-white/10 space-y-2">
+            <div className="pt-3 border-t border-white/10 space-y-2.5">
               <div className="p-3 bg-white/5 border border-white/10 rounded-[2px] text-xs text-white/70">
                 <span className="font-semibold text-gold block mb-0.5">Integrity reminder</span>
                 Mentors provide coaching only; all manuscript authorship remains strictly yours.
               </div>
 
-              <Link
-                href="/"
-                onClick={() => setMobileMoreOpen(false)}
-                className="flex items-center gap-3 px-3 py-2 text-xs text-white/70 hover:text-white transition-colors"
-              >
-                <GraduationCap className="h-4 w-4" />
-                <span>Return to Public Site</span>
-              </Link>
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <Link
+                  href="/"
+                  onClick={() => setMobileMoreOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 text-xs text-white/75 hover:text-white transition-colors"
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  <span>Public Site</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await fetch("/api/auth/signout", { method: "POST" });
+                    window.location.href = "/login?message=signed_out";
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs text-red-300 hover:text-red-200 border border-red-400/30 rounded-[2px] active:scale-95 transition-all cursor-pointer"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span>Sign out</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
