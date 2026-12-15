@@ -1,31 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 export async function GET() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gradedge.com";
-
-  let items = [
-    {
-      title: "Structuring an Audit-Proof Methodology Chapter",
-      slug: "structuring-audit-proof-methodology-chapter",
-      description: "How to articulate research paradigms and defend sampling strategies during committee review.",
-      published_at: "2026-10-20T10:00:00Z",
-    },
-    {
-      title: "Common Pitfalls in Thematic Analysis",
-      slug: "common-pitfalls-in-thematic-analysis",
-      description: "Avoiding purely descriptive code structures and maintaining reflexive rigor.",
-      published_at: "2026-10-15T10:00:00Z",
-    },
-    {
-      title: "Navigating Conflicting Supervisor Feedback",
-      slug: "navigating-conflicting-supervisor-feedback",
-      description: "Techniques for managing diverging committee recommendations without destabilizing your thesis.",
-      published_at: "2026-10-10T10:00:00Z",
-    },
-  ];
+  let items: { title: string; slug: string; description: string; published_at: string }[] = [];
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
@@ -36,16 +16,15 @@ export async function GET() {
         .eq("status", "published")
         .order("published_at", { ascending: false })
         .limit(25);
-      if (data && data.length > 0) {
-        items = data.map((d: any) => ({
-          title: d.title,
-          slug: d.slug,
-          description: d.standfirst ?? d.title,
-          published_at: d.published_at ?? new Date().toISOString(),
-        }));
-      }
+
+      items = (data ?? []).map((d: any) => ({
+        title: d.title,
+        slug: d.slug,
+        description: d.standfirst ?? d.title,
+        published_at: d.published_at ?? new Date().toISOString(),
+      }));
     } catch {
-      // Keep fallback
+      items = [];
     }
   }
 
@@ -76,8 +55,7 @@ export async function GET() {
   return new NextResponse(rssFeed, {
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": "s-maxage=3600, stale-while-revalidate",
+      "Cache-Control": "s-maxage=600, stale-while-revalidate",
     },
   });
 }
-

@@ -3,22 +3,18 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { createClient } from "@/lib/supabase/server";
 import {
-  PageHero,
   PageBreadcrumb,
   PublicEmptyState,
-  ArrowRight,
 } from "@/components/marketing/page-components";
+import { Photo } from "@/components/ui/photo";
+import {
+  normalizeBlogPost,
+  formatPostDate,
+  type NormalizedBlogPost,
+} from "@/lib/blog/helpers";
 
-export const revalidate = 600;
+export const revalidate = 120;
 export const dynamicParams = true;
-
-interface PostItem {
-  id: string;
-  slug: string;
-  title: string;
-  standfirst: string | null;
-  reading_time_minutes: number | null;
-}
 
 export async function generateStaticParams() {
   return [];
@@ -46,18 +42,36 @@ export default async function BlogTagPage({
   const { tag } = await params;
   const decodedTag = decodeURIComponent(tag);
 
-  let posts: PostItem[] = [];
+  let tagName = decodedTag.replace(/-/g, " ");
+  let posts: NormalizedBlogPost[] = [];
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
       const supabase = await createClient();
-      const { data } = await supabase
-        .from("blog_posts")
-        .select("id, slug, title, standfirst, reading_time_minutes")
-        .contains("tags", [decodedTag])
-        .eq("status", "published")
-        .order("published_at", { ascending: false });
-      posts = (data ?? []) as PostItem[];
+      const { data: tagRow } = await supabase
+        .from("blog_tags")
+        .select("id, name, slug")
+        .eq("slug", decodedTag)
+        .maybeSingle();
+
+      if (tagRow?.id) {
+        tagName = tagRow.name;
+        const { data: ptRows } = await supabase
+          .from("blog_post_tags")
+          .select("post_id")
+          .eq("tag_id", tagRow.id);
+
+        const postIds = (ptRows ?? []).map((r: { post_id: string }) => r.post_id);
+        if (postIds.length > 0) {
+          const { data: pData } = await supabase
+            .from("blog_posts")
+            .select("*, category:blog_categories(id, name, slug)")
+            .in("id", postIds)
+            .eq("status", "published")
+            .order("published_at", { ascending: false });
+          posts = (pData ?? []).map(normalizeBlogPost);
+        }
+      }
     } catch {
       posts = [];
     }
@@ -69,52 +83,62 @@ export default async function BlogTagPage({
         items={[
           { label: "Home", href: "/" },
           { label: "Blog", href: "/blog" },
-          { label: `#${decodedTag}` },
+          { label: `#${tagName}` },
         ]}
       />
 
-      <PageHero
-        sectionNumber={1}
-        sectionLabel="Tag Archive"
-        headline={`Articles tagged with #${decodedTag}`}
-        standfirst={`Explore all published articles, research methods guides, and tutorials indexed under #${decodedTag}.`}
-      />
+      <section className="border-b border-tone-rule bg-paper">
+        <div className="site-container max-w-5xl py-10 md:py-14 space-y-3">
+          <span className="type-micro text-gold uppercase tracking-widest">Topic Tag</span>
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-tone-heading">
+            Articles tagged #{tagName}
+          </h1>
+          <p className="text-sm text-tone-muted max-w-2xl">
+            Published articles and research methods guides indexed under #{tagName}.
+          </p>
+        </div>
+      </section>
 
-      <div className="site-container py-12 md:py-16 max-w-4xl space-y-12">
+      <div className="site-container max-w-5xl py-10 md:py-14">
         {posts.length > 0 ? (
-          <ul className="divide-y divide-tone-rule border-y border-tone-rule">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="py-6 px-2 -mx-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-cream/40 transition-colors"
-                >
-                  <div className="space-y-1.5 max-w-xl">
-                    <h3 className="font-serif text-xl text-tone-heading font-medium group-hover:text-navy transition-colors">
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col bg-white border border-tone-rule rounded-[4px] overflow-hidden hover:border-navy transition-colors"
+              >
+                <Photo
+                  src={post.featured_image_url || "/images/blog/header.jpg"}
+                  alt={post.featured_image_alt}
+                  aspectRatio="16:9"
+                />
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <span className="type-micro text-gold">
+                      {post.category?.name ?? "Research Methods"}
+                    </span>
+                    <h2 className="font-serif text-lg font-medium text-tone-heading group-hover:text-navy transition-colors leading-snug">
                       {post.title}
-                    </h3>
+                    </h2>
                     {post.standfirst && (
-                      <p className="text-sm text-tone-muted line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-tone-muted line-clamp-3 leading-relaxed">
                         {post.standfirst}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center gap-4 shrink-0 text-xs text-tone-muted">
-                    <span>By GradEdge Team</span>
-                    <span>&bull;</span>
-                    <span>{post.reading_time_minutes ?? 4} min read</span>
-                    <span className="text-rule group-hover:text-gold transition-colors">
-                      <ArrowRight />
-                    </span>
+                  <div className="pt-3 border-t border-tone-rule/60 flex items-center justify-between text-[11px] text-tone-muted">
+                    <span>{post.published_at ? formatPostDate(post.published_at) : post.author_name}</span>
+                    <span>{post.reading_time_minutes} min read</span>
                   </div>
-                </Link>
-              </li>
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         ) : (
           <PublicEmptyState
-            heading={`No articles currently tagged with #${decodedTag}`}
-            body="Check back soon as we index more tutorials or browse the full blog directory."
+            heading={`No articles currently tagged with #${tagName}`}
+            body="Check back soon as we publish more guides or browse the full GradEdge Journal."
             cta={{ label: "View all articles", href: "/blog" }}
           />
         )}
@@ -122,4 +146,3 @@ export default async function BlogTagPage({
     </>
   );
 }
-

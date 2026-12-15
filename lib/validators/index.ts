@@ -122,15 +122,24 @@ export const WorkshopRequestSchema = z.object({
 export type WorkshopRequestInput = z.infer<typeof WorkshopRequestSchema>;
 
 export const BlogPostSchema = z.object({
-  title: z.string().min(5, "Title must be at least 5 characters"),
-  slug: z.string().min(3, "Slug is required"),
-  standfirst: z.string().min(10, "Standfirst must be at least 10 characters"),
-  body_markdown: z.string().min(50, "Body content is required"),
-  category_id: z.string().uuid("Invalid category").optional(),
+  title: z.string().min(5, "Title must be at least 5 characters").max(200),
+  slug: z.string().min(3, "Slug is required").max(180),
+  standfirst: z.string().min(10, "Standfirst must be at least 10 characters").max(500),
+  body_markdown: z.string().min(30, "Body content must be at least 30 characters"),
+  category_id: z.string().uuid("Please select a valid category").nullable().optional(),
   featured_image: z.string().min(1, "Featured image URL or path is required"),
   featured_image_alt: z.string().min(5, "Descriptive alt text is required for accessibility"),
-  reading_time_minutes: z.number().int().positive(),
-  status: z.enum(["draft", "published", "archived"]),
+  featured_image_caption: z.string().max(300).optional().default(""),
+  author_name: z.string().min(2).max(120).optional().default("GradEdge Team"),
+  author_role: z.string().max(120).optional().default("GradEdge Editorial Team"),
+  reading_time_minutes: z.number().int().positive().max(180),
+  status: z.enum(["draft", "scheduled", "published", "archived"]),
+  published_at: z.string().nullable().optional(),
+  is_featured: z.boolean().optional().default(false),
+  tags: z.array(z.string()).optional().default([]),
+  seo_title: z.string().max(160).nullable().optional(),
+  seo_description: z.string().max(320).nullable().optional(),
+  canonical_url: z.string().max(500).nullable().optional(),
 });
 
 export type BlogPostInput = z.infer<typeof BlogPostSchema>;

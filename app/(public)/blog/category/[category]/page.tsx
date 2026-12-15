@@ -3,29 +3,26 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { createClient } from "@/lib/supabase/server";
 import {
-  PageHero,
   PageBreadcrumb,
   PublicEmptyState,
-  ArrowRight,
 } from "@/components/marketing/page-components";
+import { Photo } from "@/components/ui/photo";
+import {
+  normalizeBlogPost,
+  formatPostDate,
+  type NormalizedBlogPost,
+  type BlogCategoryRecord,
+} from "@/lib/blog/helpers";
 
-export const revalidate = 600;
+export const revalidate = 120;
 export const dynamicParams = true;
-
-interface PostItem {
-  id: string;
-  slug: string;
-  title: string;
-  standfirst: string | null;
-  reading_time_minutes: number | null;
-}
 
 export async function generateStaticParams() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return [];
   try {
     const supabase = await createClient();
     const { data } = await supabase.from("blog_categories").select("slug");
-    return (data ?? []).map((c: any) => ({ category: c.slug }));
+    return (data ?? []).map((c: { slug: string }) => ({ category: c.slug }));
   } catch {
     return [];
   }
@@ -53,26 +50,39 @@ export default async function BlogCategoryPage({
   const { category } = await params;
 
   let categoryName = category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-  let posts: PostItem[] = [];
+  let categoryDescription = `Explore our methodological insights, structural critiques, and academic advice categorized under ${categoryName.toLowerCase()}.`;
+  let posts: NormalizedBlogPost[] = [];
+  let allCategories: BlogCategoryRecord[] = [];
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
       const supabase = await createClient();
-      const { data: catData } = await supabase
-        .from("blog_categories")
-        .select("id, name")
-        .eq("slug", category)
-        .single();
+      const [catRes, allCatsRes] = await Promise.all([
+        supabase
+          .from("blog_categories")
+          .select("id, name, description")
+          .eq("slug", category)
+          .single(),
+        supabase
+          .from("blog_categories")
+          .select("id, slug, name, sort_order")
+          .order("sort_order", { ascending: true }),
+      ]);
 
-      if (catData) {
-        categoryName = catData.name;
+      allCategories = (allCatsRes.data ?? []) as BlogCategoryRecord[];
+
+      if (catRes.data) {
+        categoryName = catRes.data.name;
+        if (catRes.data.description) categoryDescription = catRes.data.description;
+
         const { data: pData } = await supabase
           .from("blog_posts")
-          .select("id, slug, title, standfirst, reading_time_minutes")
-          .eq("category_id", catData.id)
+          .select("*, category:blog_categories(id, name, slug)")
+          .eq("category_id", catRes.data.id)
           .eq("status", "published")
           .order("published_at", { ascending: false });
-        posts = (pData ?? []) as PostItem[];
+
+        posts = (pData ?? []).map(normalizeBlogPost);
       }
     } catch {
       posts = [];
@@ -89,44 +99,76 @@ export default async function BlogCategoryPage({
         ]}
       />
 
-      <PageHero
-        sectionNumber={1}
-        sectionLabel="Category Archive"
-        headline={`${categoryName} Articles`}
-        standfirst={`Explore our methodological insights, structural critiques, and academic advice categorized under ${categoryName.toLowerCase()}.`}
-      />
+      <section className="border-b border-tone-rule bg-paper">
+        <div className="site-container max-w-5xl py-10 md:py-14 space-y-5">
+          <span className="type-micro text-gold uppercase tracking-widest">Category Archive</span>
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-tone-heading">
+            {categoryName}
+          </h1>
+          <p className="text-sm sm:text-base text-tone-muted max-w-2xl leading-relaxed">
+            {categoryDescription}
+          </p>
 
-      <div className="site-container py-12 md:py-16 max-w-4xl space-y-12">
-        {posts.length > 0 ? (
-          <ul className="divide-y divide-tone-rule border-y border-tone-rule">
-            {posts.map((post) => (
-              <li key={post.slug}>
+          {allCategories.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              <Link
+                href="/blog"
+                className="text-xs px-3 py-1.5 bg-white border border-tone-rule hover:border-navy text-tone-muted hover:text-navy rounded-[2px]"
+              >
+                All Articles
+              </Link>
+              {allCategories.map((c) => (
                 <Link
-                  href={`/blog/${post.slug}`}
-                  className="py-6 px-2 -mx-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-cream/40 transition-colors"
+                  key={c.slug}
+                  href={`/blog/category/${c.slug}`}
+                  className={`text-xs px-3 py-1.5 rounded-[2px] transition-colors ${
+                    c.slug === category
+                      ? "bg-navy text-white font-medium"
+                      : "bg-white border border-tone-rule hover:border-navy text-tone-muted hover:text-navy"
+                  }`}
                 >
-                  <div className="space-y-1.5 max-w-xl">
-                    <h3 className="font-serif text-xl text-tone-heading font-medium group-hover:text-navy transition-colors">
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <div className="site-container max-w-5xl py-10 md:py-14">
+        {posts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col bg-white border border-tone-rule rounded-[4px] overflow-hidden hover:border-navy transition-colors"
+              >
+                <Photo
+                  src={post.featured_image_url || "/images/blog/header.jpg"}
+                  alt={post.featured_image_alt}
+                  aspectRatio="16:9"
+                />
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <span className="type-micro text-gold">{categoryName}</span>
+                    <h2 className="font-serif text-lg font-medium text-tone-heading group-hover:text-navy transition-colors leading-snug">
                       {post.title}
-                    </h3>
+                    </h2>
                     {post.standfirst && (
-                      <p className="text-sm text-tone-muted line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-tone-muted line-clamp-3 leading-relaxed">
                         {post.standfirst}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center gap-4 shrink-0 text-xs text-tone-muted">
-                    <span>By GradEdge Team</span>
-                    <span>&bull;</span>
-                    <span>{post.reading_time_minutes ?? 4} min read</span>
-                    <span className="text-rule group-hover:text-gold transition-colors">
-                      <ArrowRight />
-                    </span>
+                  <div className="pt-3 border-t border-tone-rule/60 flex items-center justify-between text-[11px] text-tone-muted">
+                    <span>{post.published_at ? formatPostDate(post.published_at) : post.author_name}</span>
+                    <span>{post.reading_time_minutes} min read</span>
                   </div>
-                </Link>
-              </li>
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         ) : (
           <PublicEmptyState
             heading={`No articles currently in ${categoryName}`}
@@ -138,4 +180,3 @@ export default async function BlogCategoryPage({
     </>
   );
 }
-
