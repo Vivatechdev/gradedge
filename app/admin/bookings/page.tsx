@@ -194,7 +194,46 @@ export default function AdminBookingsPage() {
               </span>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {filteredBookings.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No consultation bookings found.
+                </div>
+              ) : (
+                filteredBookings.map((b) => (
+                  <div key={b.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-mono text-[10px] text-gold font-semibold">{b.id}</div>
+                        <div className="font-serif text-sm font-semibold text-navy mt-0.5">{b.serviceTitle}</div>
+                      </div>
+                      <Badge variant={b.status === "confirmed" ? "success" : "warning"}>
+                        {b.status === "confirmed" ? "Confirmed" : "Payment Pending"}
+                      </Badge>
+                    </div>
+                    <div className="text-xs text-tone-heading font-medium">{b.candidateName}</div>
+                    <div className="text-[11px] text-stone-400 break-all">{b.candidateEmail}</div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-tone-rule/60 text-xs">
+                      <div className="flex items-center gap-1 text-tone-muted">
+                        <Clock className="w-3.5 h-3.5 text-stone-400" />
+                        <span>{b.scheduledTime}</span>
+                      </div>
+                      <a
+                        href={b.meetingUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-navy hover:text-gold transition-colors px-2.5 py-1 bg-paper border border-tone-rule rounded-[2px]"
+                      >
+                        <Video className="w-3.5 h-3.5 text-gold" />
+                        <span>Google Meet</span>
+                      </a>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs font-sans">
                 <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
                   <tr>
@@ -260,7 +299,46 @@ export default function AdminBookingsPage() {
         {/* Tab 2: Faculty Mentor Pool */}
         {activeTab === "mentors" && (
           <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
-            <div className="overflow-x-auto">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {MENTOR_POOL.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No faculty mentors registered yet.
+                </div>
+              ) : (
+                MENTOR_POOL.map((m) => (
+                  <div key={m.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-semibold text-sm text-tone-heading">{m.name}</div>
+                        <div className="font-mono text-[10px] text-stone-400">{m.id}</div>
+                      </div>
+                      <Badge variant={m.status === "Available" ? "success" : "warning"}>
+                        {m.status}
+                      </Badge>
+                    </div>
+                    <div className="text-xs text-tone-body font-medium">{m.discipline}</div>
+                    <div className="flex items-center justify-between pt-2 border-t border-tone-rule/60 text-xs">
+                      <div className="flex items-center gap-3">
+                        <span>
+                          <strong className="text-navy">{m.activeMentees}</strong>
+                          <span className="text-stone-400"> / {m.capacity} max</span>
+                        </span>
+                        <span className="font-semibold text-gold">★ {m.rating}</span>
+                      </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => alert(`Profile for ${m.name}: Available for new doctoral assignments.`)}
+                      >
+                        View Profile
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs font-sans">
                 <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
                   <tr>

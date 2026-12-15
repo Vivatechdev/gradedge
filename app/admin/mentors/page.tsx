@@ -178,8 +178,52 @@ export default function AdminMentorsPage() {
             </div>
           </CardHeader>
 
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full min-w-[700px] text-xs font-sans text-left">
+          <CardContent className="p-0">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {filteredMentors.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No faculty mentors found.
+                </div>
+              ) : (
+                filteredMentors.map((m) => (
+                  <div key={m.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-semibold text-tone-heading font-serif text-sm">{m.name}</div>
+                        <div className="text-[11px] text-stone-500">{m.institution} &bull; {m.title}</div>
+                      </div>
+                      <span className="font-bold text-stone-800 text-xs shrink-0">★ {m.averageRating}</span>
+                    </div>
+                    <div className="text-xs text-stone-700">{m.specialization}</div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-navy">{m.activeMentees} / {m.maxCapacity} mentees</span>
+                        {m.status === "at_capacity" && (
+                          <Badge variant="gold" className="text-[9px]">At Capacity</Badge>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-3 font-serif font-bold">
+                        <span className="text-stone-900">£{m.lifetimeHonorariumGbp.toLocaleString()}</span>
+                        <span className="text-amber-700">Pending £{m.pendingHonorariumGbp}</span>
+                      </div>
+                    </div>
+                    <div className="pt-2 border-t border-tone-rule/60">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full"
+                        onClick={() => showToast(`Opening caseload allocation drawer for ${m.name}`, "info")}
+                      >
+                        Caseload
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs font-sans text-left">
               <thead className="bg-paper border-b border-tone-rule text-stone-500 uppercase tracking-wide text-[10px]">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Faculty Scholar</th>
@@ -237,6 +281,7 @@ export default function AdminMentorsPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </CardContent>
         </Card>
       </div>

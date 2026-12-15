@@ -201,7 +201,73 @@ export default function AdminProjectsPage() {
 
         {/* Project Briefs Table */}
         <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
-          <div className="overflow-x-auto">
+          <div className="md:hidden divide-y divide-tone-rule">
+            {filtered.length === 0 ? (
+              <div className="py-8 px-4 text-center text-xs text-stone-500">
+                No project briefs match the current filter.
+              </div>
+            ) : (
+              filtered.map((b) => (
+                <div key={b.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-mono text-[10px] text-gold font-semibold">{b.id}</div>
+                      <Link
+                        href={`/admin/projects/${b.id}`}
+                        className="font-serif text-sm font-medium text-navy hover:text-gold transition-colors block mt-0.5"
+                      >
+                        {b.projectTitle}
+                      </Link>
+                    </div>
+                    <Badge
+                      variant={
+                        b.status === "active"
+                          ? "success"
+                          : b.status === "needs_assignment"
+                          ? "error"
+                          : b.status === "in_scoping"
+                          ? "warning"
+                          : "default"
+                      }
+                    >
+                      {b.status === "active"
+                        ? "Active"
+                        : b.status === "needs_assignment"
+                        ? "Needs Mentor"
+                        : b.status === "in_scoping"
+                        ? "In Scoping"
+                        : "Completed"}
+                    </Badge>
+                  </div>
+                  <div className="text-xs text-tone-heading font-semibold">
+                    {b.candidateName} <span className="font-normal text-stone-500">&bull; {b.institution}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+                    <span>{b.serviceCategory} (${(b.budgetMinor / 100).toFixed(0)} {b.currency})</span>
+                    <span>{b.turnaroundTarget}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-tone-rule/60 text-xs">
+                    {b.assignedMentor ? (
+                      <span className="font-medium text-tone-heading">{b.assignedMentor}</span>
+                    ) : (
+                      <span className="text-amber-700 font-semibold inline-flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        Unallocated
+                      </span>
+                    )}
+                    <Link
+                      href={`/admin/projects/${b.id}`}
+                      className="text-xs font-medium text-navy hover:text-gold underline"
+                    >
+                      View Brief
+                    </Link>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
                 <tr>

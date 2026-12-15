@@ -175,8 +175,61 @@ export default function AdminInstitutionsPage() {
             </div>
           </CardHeader>
 
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full min-w-[650px] text-xs font-sans text-left">
+          <CardContent className="p-0">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {filteredInstitutions.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No institutional partnerships found.
+                </div>
+              ) : (
+                filteredInstitutions.map((inst) => (
+                  <div key={inst.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-semibold text-tone-heading font-serif text-sm">
+                          {inst.institutionName}
+                        </div>
+                        <div className="text-[11px] text-stone-500">{inst.department}</div>
+                      </div>
+                      <span className="font-serif font-bold text-stone-900 text-sm shrink-0">
+                        £{inst.annualValueGbp.toLocaleString()}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+                      <span>Seats: <strong className="text-navy">{inst.activeSeats} / {inst.allocatedSeats}</strong></span>
+                      <span>Renewal: {inst.renewalDate}</span>
+                    </div>
+                    <div className="text-xs text-stone-700">
+                      <span>{inst.liaisonName}</span>
+                      <span className="text-[10px] text-stone-400 block break-all">{inst.liaisonEmail}</span>
+                    </div>
+                    <div className="flex items-center gap-2 pt-2 border-t border-tone-rule/60">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => handleGenerateVouchers(inst.institutionName)}
+                      >
+                        <Key className="w-3.5 h-3.5 mr-1" />
+                        Keys
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => handleDownloadAgreement(inst.institutionName)}
+                      >
+                        <Download className="w-3.5 h-3.5 mr-1" />
+                        SLA
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs font-sans text-left">
               <thead className="bg-paper border-b border-tone-rule text-stone-500 uppercase tracking-wide text-[10px]">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Institution and Department</th>
@@ -237,6 +290,7 @@ export default function AdminInstitutionsPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </CardContent>
         </Card>
       </div>

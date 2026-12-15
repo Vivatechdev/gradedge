@@ -276,8 +276,57 @@ export default function AdminPricesPage() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+            <>
+              <div className="md:hidden divide-y divide-tone-rule">
+                {items.map((item) => (
+                  <div key={item.itemId} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="font-serif font-medium text-tone-heading block text-sm">
+                          {item.label}
+                        </span>
+                        <span className="font-mono text-[10px] text-stone-400">
+                          {item.itemId}
+                        </span>
+                      </div>
+                      <Badge variant="outline" className="text-[10px] uppercase font-mono shrink-0">
+                        {item.itemType.replace("_", " ")}
+                      </Badge>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {SUPPORTED_CURRENCIES.map((curr) => {
+                        const amountMinor = item.prices[curr] || 0;
+                        const majorValue = amountMinor / 100;
+                        return (
+                          <div key={curr}>
+                            <label className="block font-mono text-[10px] text-tone-muted uppercase mb-1">
+                              {curr} ({CURRENCY_METADATA[curr].symbol})
+                            </label>
+                            <div className="relative">
+                              <span className="absolute left-2 top-2 text-stone-400 font-mono text-[11px] pointer-events-none">
+                                {CURRENCY_METADATA[curr].symbol}
+                              </span>
+                              <input
+                                type="number"
+                                step="any"
+                                value={majorValue === 0 ? "" : majorValue}
+                                placeholder="0"
+                                onChange={(e) =>
+                                  handlePriceChange(item.itemId, curr, e.target.value)
+                                }
+                                className="w-full pl-6 pr-2 py-1.5 text-xs font-mono border border-tone-rule rounded-[2px] bg-white focus:outline-none focus:border-navy text-tone-heading"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-tone-rule bg-paper/80 font-mono text-[10px] text-tone-muted uppercase">
                     <th className="py-2.5 px-3 min-w-[200px]">Item and Scope</th>
@@ -334,6 +383,7 @@ export default function AdminPricesPage() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
 

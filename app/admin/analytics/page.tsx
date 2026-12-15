@@ -166,25 +166,32 @@ export default function AdminAnalyticsPage() {
               Reconciled across Stripe, Paystack, and international institutional wires.
             </p>
           </CardHeader>
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full min-w-[600px] text-xs font-sans text-left">
-              <thead className="bg-paper border-b border-tone-rule text-stone-500 uppercase tracking-wide text-[10px]">
-                <tr>
-                  <th className="py-3 px-4 font-semibold">Currency</th>
-                  <th className="py-3 px-4 font-semibold">Gateway / Channel</th>
-                  <th className="py-3 px-4 font-semibold text-right">Transactions</th>
-                  <th className="py-3 px-4 font-semibold text-right">Gross Volume</th>
-                  <th className="py-3 px-4 font-semibold text-right">GBP Equivalent</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-tone-rule">
-                <tr>
-                  <td colSpan={5} className="py-8 px-4 text-center text-stone-500">
-                    No reconciled payment transactions yet.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <CardContent className="p-0">
+            <div className="md:hidden divide-y divide-tone-rule">
+              <div className="py-8 px-4 text-center text-xs text-stone-500">
+                No reconciled payment transactions yet.
+              </div>
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs font-sans text-left">
+                <thead className="bg-paper border-b border-tone-rule text-stone-500 uppercase tracking-wide text-[10px]">
+                  <tr>
+                    <th className="py-3 px-4 font-semibold">Currency</th>
+                    <th className="py-3 px-4 font-semibold">Gateway / Channel</th>
+                    <th className="py-3 px-4 font-semibold text-right">Transactions</th>
+                    <th className="py-3 px-4 font-semibold text-right">Gross Volume</th>
+                    <th className="py-3 px-4 font-semibold text-right">GBP Equivalent</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-tone-rule">
+                  <tr>
+                    <td colSpan={5} className="py-8 px-4 text-center text-stone-500">
+                      No reconciled payment transactions yet.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </CardContent>
         </Card>
 

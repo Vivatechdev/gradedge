@@ -189,8 +189,42 @@ export default function MentorEarningsPage() {
             </div>
           </CardHeader>
 
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full min-w-[600px] text-xs font-sans text-left">
+          <CardContent className="p-0">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {TRANSACTIONS.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No honorarium disbursements yet.
+                </div>
+              ) : (
+                TRANSACTIONS.map((tx) => (
+                  <div key={tx.id} className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-medium text-xs text-stone-800">{tx.date}</div>
+                        <div className="text-[10px] text-stone-400">{tx.referenceId}</div>
+                      </div>
+                      {tx.status === "cleared" ? (
+                        <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-300 bg-emerald-50">
+                          Cleared
+                        </Badge>
+                      ) : (
+                        <Badge variant="gold" className="text-[10px]">
+                          Clearing
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="font-medium text-xs text-navy">{tx.candidateName}</div>
+                    <div className="text-xs text-stone-700">{tx.milestoneTitle}</div>
+                    <div className="text-right font-serif font-bold text-sm text-stone-900 pt-1 border-t border-tone-rule/60">
+                      {convertAmount(tx.amount)}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs font-sans text-left">
               <thead className="bg-paper border-b border-tone-rule text-stone-500 uppercase tracking-wide text-[10px]">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Date and Ref</th>
@@ -231,6 +265,7 @@ export default function MentorEarningsPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </CardContent>
         </Card>
 

@@ -189,7 +189,38 @@ export default function AdminIntegrityPage() {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="md:hidden divide-y divide-tone-rule">
+            {filteredLogs.length === 0 ? (
+              <div className="py-8 px-4 text-center text-xs text-stone-500">
+                No audit log entries found.
+              </div>
+            ) : (
+              filteredLogs.map((log) => (
+                <div key={log.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-mono text-[10px] text-gold font-semibold">{log.id}</div>
+                      <div className="text-[11px] text-stone-400">{log.timestamp}</div>
+                    </div>
+                    <Badge variant="success">Verified Clean</Badge>
+                  </div>
+                  <div className="text-xs font-medium text-tone-heading">{log.action}</div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                      <span className="font-semibold text-navy">{log.actor}</span>
+                      <span className="text-[10px] text-stone-400 ml-1.5">({log.role})</span>
+                    </div>
+                    <span className="text-stone-600">{log.targetCandidate}</span>
+                  </div>
+                  <div className="font-mono text-[10px] text-stone-400 break-all pt-1 border-t border-tone-rule/60">
+                    Hash: {log.verificationHash}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
                 <tr>
