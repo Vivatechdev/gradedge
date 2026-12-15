@@ -137,15 +137,17 @@ export default async function BlogIndexPage() {
               href={`/blog/${featuredPost.slug}`}
               className="group grid grid-cols-1 md:grid-cols-12 bg-white border border-tone-rule rounded-[4px] overflow-hidden hover:border-navy transition-colors shadow-2xs"
             >
-              <div className="md:col-span-6 bg-paper">
-                <Photo
-                  src={featuredPost.featured_image_url || "/images/blog/header.jpg"}
-                  alt={featuredPost.featured_image_alt}
-                  aspectRatio="16:9"
-                  className="h-full"
-                />
-              </div>
-              <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+              {featuredPost.featured_image_url && (
+                <div className="md:col-span-6 bg-paper">
+                  <Photo
+                    src={featuredPost.featured_image_url}
+                    alt={featuredPost.featured_image_alt}
+                    aspectRatio="16:9"
+                    className="h-full"
+                  />
+                </div>
+              )}
+              <div className={`${featuredPost.featured_image_url ? "md:col-span-6" : "md:col-span-12"} p-6 sm:p-8 flex flex-col justify-between space-y-4`}>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gold">
                     <span>Featured</span>
@@ -198,11 +200,13 @@ export default async function BlogIndexPage() {
                   href={`/blog/${post.slug}`}
                   className="group flex flex-col bg-white border border-tone-rule rounded-[4px] overflow-hidden hover:border-navy transition-colors"
                 >
-                  <Photo
-                    src={post.featured_image_url || "/images/blog/header.jpg"}
-                    alt={post.featured_image_alt}
-                    aspectRatio="16:9"
-                  />
+                  {post.featured_image_url && (
+                    <Photo
+                      src={post.featured_image_url}
+                      alt={post.featured_image_alt}
+                      aspectRatio="16:9"
+                    />
+                  )}
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <span className="type-micro text-gold">

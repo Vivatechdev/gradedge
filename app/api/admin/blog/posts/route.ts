@@ -100,7 +100,7 @@ export async function POST(req: Request) {
         title: data.title.trim(),
         standfirst: data.standfirst.trim(),
         body: bodyPayload,
-        featured_image_url: data.featured_image.trim(),
+        featured_image_url: data.featured_image?.trim() || null,
         category_id: data.category_id || null,
         status: data.status,
         published_at: publishedAt,

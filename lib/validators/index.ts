@@ -127,8 +127,8 @@ export const BlogPostSchema = z.object({
   standfirst: z.string().min(10, "Standfirst must be at least 10 characters").max(500),
   body_markdown: z.string().min(30, "Body content must be at least 30 characters"),
   category_id: z.string().uuid("Please select a valid category").nullable().optional(),
-  featured_image: z.string().min(1, "Featured image URL or path is required"),
-  featured_image_alt: z.string().min(5, "Descriptive alt text is required for accessibility"),
+  featured_image: z.string().optional().default(""),
+  featured_image_alt: z.string().optional().default(""),
   featured_image_caption: z.string().max(300).optional().default(""),
   author_name: z.string().min(2).max(120).optional().default("GradEdge Team"),
   author_role: z.string().max(120).optional().default("GradEdge Editorial Team"),
@@ -140,7 +140,13 @@ export const BlogPostSchema = z.object({
   seo_title: z.string().max(160).nullable().optional(),
   seo_description: z.string().max(320).nullable().optional(),
   canonical_url: z.string().max(500).nullable().optional(),
-});
+}).refine(
+  (data) => !data.featured_image?.trim() || (data.featured_image_alt?.trim().length ?? 0) >= 5,
+  {
+    message: "Screen-reader alt text (at least 5 characters) is required when a cover image is set",
+    path: ["featured_image_alt"],
+  }
+);
 
 export type BlogPostInput = z.infer<typeof BlogPostSchema>;
 

@@ -144,11 +144,13 @@ export default async function BlogCategoryPage({
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col bg-white border border-tone-rule rounded-[4px] overflow-hidden hover:border-navy transition-colors"
               >
-                <Photo
-                  src={post.featured_image_url || "/images/blog/header.jpg"}
-                  alt={post.featured_image_alt}
-                  aspectRatio="16:9"
-                />
+                {post.featured_image_url && (
+                  <Photo
+                    src={post.featured_image_url}
+                    alt={post.featured_image_alt}
+                    aspectRatio="16:9"
+                  />
+                )}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <span className="type-micro text-gold">{categoryName}</span>

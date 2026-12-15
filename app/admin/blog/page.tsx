@@ -41,13 +41,6 @@ interface CategoryWithCount {
   post_count?: number;
 }
 
-const PRESET_IMAGES = [
-  { label: "Editorial Desk", url: "/images/blog/header.jpg" },
-  { label: "Research Notes", url: "/images/blog/post-1.jpg" },
-  { label: "Data & Methods", url: "/images/blog/post-2.jpg" },
-  { label: "Academic Archive", url: "/images/blog/post-3.jpg" },
-];
-
 type WorkspaceView = "posts" | "editor" | "categories";
 
 export default function AdminBlogCmsPage() {
@@ -79,10 +72,8 @@ export default function AdminBlogCmsPage() {
   const [authorName, setAuthorName] = useState("GradEdge Team");
   const [authorRole, setAuthorRole] = useState("GradEdge Editorial Team");
   const [readingTime, setReadingTime] = useState(5);
-  const [featuredImage, setFeaturedImage] = useState("/images/blog/header.jpg");
-  const [featuredImageAlt, setFeaturedImageAlt] = useState(
-    "Academic research drafts, notebooks, and reference materials on desk"
-  );
+  const [featuredImage, setFeaturedImage] = useState("");
+  const [featuredImageAlt, setFeaturedImageAlt] = useState("");
   const [featuredImageCaption, setFeaturedImageCaption] = useState("");
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
@@ -139,8 +130,8 @@ export default function AdminBlogCmsPage() {
     setAuthorName("GradEdge Team");
     setAuthorRole("GradEdge Editorial Team");
     setReadingTime(5);
-    setFeaturedImage("/images/blog/header.jpg");
-    setFeaturedImageAlt("Academic research drafts, notebooks, and reference materials on desk");
+    setFeaturedImage("");
+    setFeaturedImageAlt("");
     setFeaturedImageCaption("");
     setSeoTitle("");
     setSeoDescription("");
@@ -170,8 +161,8 @@ export default function AdminBlogCmsPage() {
     setAuthorName(post.author_name);
     setAuthorRole(post.author_role);
     setReadingTime(post.reading_time_minutes);
-    setFeaturedImage(post.featured_image_url || "/images/blog/header.jpg");
-    setFeaturedImageAlt(post.featured_image_alt || post.title);
+    setFeaturedImage(post.featured_image_url || "");
+    setFeaturedImageAlt(post.featured_image_alt || "");
     setFeaturedImageCaption(post.featured_image_caption || "");
     setSeoTitle(post.seo_title || "");
     setSeoDescription(post.seo_description || "");
@@ -1070,46 +1061,26 @@ export default function AdminBlogCmsPage() {
                     </div>
 
                     <div>
-                      <span className="block text-[11px] font-medium text-tone-muted mb-1.5">
-                        Or choose a library cover:
-                      </span>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {PRESET_IMAGES.map((img) => (
-                          <button
-                            key={img.url}
-                            type="button"
-                            onClick={() => setFeaturedImage(img.url)}
-                            className={`px-2 py-1.5 text-[11px] rounded-[2px] border text-left truncate cursor-pointer ${
-                              featuredImage === img.url
-                                ? "border-gold bg-cream text-navy font-medium"
-                                : "border-tone-rule bg-paper text-tone-muted hover:text-navy"
-                            }`}
-                          >
-                            {img.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
                       <label className="block font-medium text-tone-heading mb-1">
-                        Image URL / Path *
+                        Image URL (optional)
                       </label>
                       <input
                         value={featuredImage}
                         onChange={(e) => setFeaturedImage(e.target.value)}
+                        placeholder="Uploaded automatically or paste image URL..."
                         className="w-full px-3 py-2 border border-tone-rule rounded-[2px] bg-paper font-mono"
                       />
                     </div>
 
                     <div>
                       <label className="block font-medium text-tone-heading mb-1">
-                        Screen-Reader Alt Text *
+                        Screen-Reader Alt Text {featuredImage ? "*" : "(optional)"}
                       </label>
                       <textarea
                         rows={2}
                         value={featuredImageAlt}
                         onChange={(e) => setFeaturedImageAlt(e.target.value)}
+                        placeholder="Describe the uploaded image for accessibility and SEO..."
                         className="w-full px-3 py-2 border border-tone-rule rounded-[2px] bg-paper"
                       />
                     </div>
@@ -1126,14 +1097,20 @@ export default function AdminBlogCmsPage() {
                       />
                     </div>
 
-                    <div className="border border-tone-rule rounded-[2px] overflow-hidden bg-paper">
-                      <Photo
-                        src={featuredImage || "/images/blog/header.jpg"}
-                        alt={featuredImageAlt || "Article preview"}
-                        aspectRatio="16:9"
-                        caption={featuredImageCaption || undefined}
-                      />
-                    </div>
+                    {featuredImage ? (
+                      <div className="border border-tone-rule rounded-[2px] overflow-hidden bg-paper">
+                        <Photo
+                          src={featuredImage}
+                          alt={featuredImageAlt || "Article preview"}
+                          aspectRatio="16:9"
+                          caption={featuredImageCaption || undefined}
+                        />
+                      </div>
+                    ) : (
+                      <div className="border border-dashed border-tone-rule rounded-[2px] bg-paper/60 p-6 text-center text-[11px] text-tone-muted">
+                        Upload a cover image above to preview it here.
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </div>
