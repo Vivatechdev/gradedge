@@ -46,8 +46,8 @@ export default async function FullFaqPage() {
     {
       id: "5",
       category: "Pricing and payment",
-      question: "How are your prices structured and what currencies are supported?",
-      answer: "All services feature transparent, fixed milestone pricing listed in Nigerian Naira (NGN) and US Dollars (USD). The price quoted for your chapter or package is the exact total you pay, with zero hidden administrative fees, surprise surcharges, or billable hourly overruns.",
+      question: "How are your prices structured?",
+      answer: "All services feature transparent, fixed milestone pricing. The price quoted for your chapter or package is the exact total you pay, with zero hidden administrative fees, surprise surcharges, or billable hourly overruns.",
     },
     {
       id: "6",

@@ -41,11 +41,6 @@ export function PriceDisplay({
   return (
     <span className={className}>
       <span>{formatted}</span>
-      {showApproxLabel && !isDirect && (
-        <span className="text-[10px] font-sans font-normal text-tone-muted ml-1 italic">
-          (approx. only)
-        </span>
-      )}
     </span>
   );
 }

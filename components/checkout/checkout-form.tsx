@@ -207,39 +207,9 @@ export function CheckoutForm({
         )}
       </div>
 
-      {/* Auto-detected Billing Currency */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between p-3 bg-paper border border-tone-rule rounded-[2px]">
-          <span className="text-xs font-semibold text-tone-heading">
-            Billing Currency
-          </span>
-          <span className="text-xs font-mono font-medium text-navy">
-            {activeCurrency === "NGN" ? "Nigerian Naira (₦ NGN)" : "US Dollar ($ USD)"}
-          </span>
-        </div>
-
-        {/* Currency Support Notice (Rule 5) */}
-        {!isDirect && (
-          <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-start gap-2 text-[11px] text-tone-muted leading-relaxed">
-            <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-tone-heading block font-sans">
-                Payment Processed in USD
-              </strong>
-              <span>
-                Our Paystack merchant gateway bills this transaction directly in USD as{" "}
-                <strong className="text-navy font-mono">{formattedUsdAmount}</strong>. The figure{" "}
-                <strong className="font-mono">{formattedDisplayAmount}</strong> is an{" "}
-                <em className="text-tone-heading font-medium">approx. only</em> local conversion.
-              </span>
-            </div>
-          </div>
-        )}
-
-        <p className="text-[11px] text-tone-muted leading-relaxed pt-1">
-          {COMPLEXITY_ADJUSTMENT_NOTE}
-        </p>
-      </div>
+      <p className="text-[11px] text-tone-muted leading-relaxed pt-1">
+        {COMPLEXITY_ADJUSTMENT_NOTE}
+      </p>
 
       {/* Optional Installment Selector for Accelerator */}
       {allowInstallments && (

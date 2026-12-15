@@ -32,7 +32,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Transparent Pricing — Services, Packages and Membership Plans",
   description:
-    "Transparent pricing for every GradEdge service. Sessions, project packages and monthly membership plans. Pay securely in NGN or USD.",
+    "Transparent pricing for every GradEdge service. Sessions, project packages and monthly membership plans.",
   path: "/pricing",
 });
 
@@ -267,7 +267,7 @@ export default async function PricingPage() {
         </section>
 
         {/* Pricing variables and mechanics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-tone-rule">
+        <div className="pt-8 border-t border-tone-rule">
           <section className="space-y-3">
             <SectionLabel label="Pricing Factors and Scoping" />
             <h3 className="type-h3 text-tone-heading">What affects the final price</h3>
@@ -289,22 +289,6 @@ export default async function PricingPage() {
                 <span><strong>Pacing and Turnaround:</strong> Standard 5-day feedback cycles vs. expedited committee review requirements.</span>
               </li>
             </ul>
-          </section>
-
-          <section className="space-y-3">
-            <SectionLabel label="Transparent Pricing and Currency" />
-            <h3 className="type-h3 text-tone-heading">Currencies and Invoicing</h3>
-            <div className="type-body text-tone-body space-y-3 leading-relaxed text-sm text-tone-muted">
-              <p>
-                All services feature clear, upfront milestone pricing in Nigerian Naira (NGN) and US Dollars (USD). The price listed is the exact total you pay.
-              </p>
-              <p>
-                International researchers may request quotes and invoices in US Dollars (USD) or Nigerian Naira (NGN). We provide transparent quotes before you confirm any engagement.
-              </p>
-              <p>
-                Every engagement generates an official, downloadable invoice available directly inside your student dashboard.
-              </p>
-            </div>
           </section>
         </div>
 
