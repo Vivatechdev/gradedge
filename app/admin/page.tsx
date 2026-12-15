@@ -156,7 +156,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Filter Toggle */}
-            <div className="flex items-center gap-1 bg-white border border-tone-rule p-1 rounded-[2px] text-xs">
+            <div className="flex flex-wrap items-center gap-1 bg-white border border-tone-rule p-1 rounded-[2px] text-xs w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setFilterStatus("all")}

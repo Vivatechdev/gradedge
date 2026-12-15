@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { LoginSchema } from "@/lib/validators";
 import {
   checkLoginRateLimit,
@@ -72,7 +73,8 @@ export async function POST(request: Request) {
     }
 
     const authUser = authData.user;
-    const { data: profile } = await supabase
+    const adminSupabase = createServiceRoleClient();
+    const { data: profile } = await adminSupabase
       .from("profiles")
       .select("role, status, full_name")
       .eq("id", authUser.id)
@@ -115,11 +117,11 @@ export async function POST(request: Request) {
       target = "/mentor";
     }
 
-    // If a valid safe internal returnTo was requested, honor it only if role permits
+    // If a valid safe internal returnTo was requested, honor it only when it matches the user's portal
     if (returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")) {
       const isAllowedReturn =
-        (role === "admin") ||
-        (role === "mentor" && !returnTo.startsWith("/admin")) ||
+        (role === "admin" && returnTo.startsWith("/admin")) ||
+        (role === "mentor" && returnTo.startsWith("/mentor")) ||
         (role === "student" && !returnTo.startsWith("/admin") && !returnTo.startsWith("/mentor"));
 
       if (isAllowedReturn) {

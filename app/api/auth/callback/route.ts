@@ -116,9 +116,16 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(`${baseUrl}/complete-profile?returnTo=${encodeURIComponent(targetNext)}`);
       }
 
-      // If explicit 'next' parameter is provided (e.g. for /reset-password)
+      // If explicit 'next' parameter is provided (e.g. for /reset-password or same-role destination)
       if (next && next.startsWith("/") && !next.startsWith("//")) {
-        return NextResponse.redirect(`${baseUrl}${next}`);
+        const allowNext =
+          next.startsWith("/reset-password") ||
+          (userRole === "admin" && next.startsWith("/admin")) ||
+          (userRole === "mentor" && next.startsWith("/mentor")) ||
+          (userRole === "student" && !next.startsWith("/admin") && !next.startsWith("/mentor"));
+        if (allowNext) {
+          return NextResponse.redirect(`${baseUrl}${next}`);
+        }
       }
 
       // Otherwise redirect based on role

@@ -118,7 +118,7 @@ export function DashboardShell({
   const homeHref = role === "admin" ? "/admin" : role === "mentor" ? "/mentor" : "/student";
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col md:flex-row text-tone-body">
+    <div className="min-h-screen bg-paper flex flex-col md:flex-row text-tone-body overflow-x-hidden max-w-full">
       {/* Left Sidebar (Desktop / Tablet) */}
       <aside
         data-tone="navy-deep"
@@ -194,15 +194,28 @@ export function DashboardShell({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0 overflow-x-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
         {/* Top Header Bar */}
-        <header className="h-16 bg-white border-b border-tone-rule px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
-          <div className="flex items-center gap-3 min-w-0">
-            <h1 className="font-serif text-lg sm:text-xl font-medium text-tone-heading truncate">{title}</h1>
+        <header className="h-14 sm:h-16 bg-white border-b border-tone-rule px-3.5 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-20">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMoreOpen(true)}
+              aria-label="Open workspace navigation"
+              className="md:hidden p-1.5 border border-tone-rule rounded-[2px] text-navy hover:bg-cream active:scale-95 transition-all shrink-0 cursor-pointer"
+            >
+              <MoreHorizontal className="h-4 w-4" />
+            </button>
+            <span className="md:hidden text-[9px] uppercase tracking-wider font-mono font-semibold px-1.5 py-0.5 bg-navy-deep text-gold rounded-[2px] shrink-0">
+              {role}
+            </span>
+            <h1 className="font-serif text-base sm:text-xl font-medium text-tone-heading truncate">
+              {title}
+            </h1>
           </div>
 
           {/* Right Header items: Notifications and Profile Dropdown */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Realtime Notification Bell */}
             <NotificationBell userId={user.id} role={role} />
 
@@ -255,13 +268,15 @@ export function DashboardShell({
         </header>
 
         {/* Page Content Body */}
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-6xl w-full mx-auto min-w-0">{children}</main>
+        <main className="flex-1 p-3.5 sm:p-6 md:p-8 pb-24 md:pb-8 max-w-6xl w-full mx-auto min-w-0">
+          {children}
+        </main>
       </div>
 
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 h-16 pb-[env(safe-area-inset-bottom)] bg-navy-deep border-t border-white/10 z-40 flex items-center justify-around px-1.5"
+        className="md:hidden fixed bottom-0 left-0 right-0 h-16 pb-[env(safe-area-inset-bottom)] bg-navy-deep border-t border-white/10 z-40 flex items-center justify-around px-1"
       >
         {navItems.slice(0, 4).map((item) => {
           const Icon = item.icon;
@@ -271,12 +286,12 @@ export function DashboardShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-2.5 rounded-[4px] min-w-[60px] transition-all active:scale-95",
+                "flex-1 min-w-0 flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-1 rounded-[4px] transition-all active:scale-95",
                 isActive ? "bg-gold/15 text-gold font-semibold" : "text-white/65 hover:text-white"
               )}
             >
-              <Icon className="h-4 w-4 mb-0.5" />
-              <span className="truncate max-w-[68px]">{item.label}</span>
+              <Icon className="h-4 w-4 mb-0.5 shrink-0" />
+              <span className="truncate max-w-full">{item.label}</span>
             </Link>
           );
         })}
@@ -286,14 +301,14 @@ export function DashboardShell({
           type="button"
           onClick={() => setMobileMoreOpen(true)}
           className={cn(
-            "flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-2.5 rounded-[4px] min-w-[60px] transition-all active:scale-95 cursor-pointer",
+            "flex-1 min-w-0 flex flex-col items-center justify-center text-[10px] font-medium py-1.5 px-1 rounded-[4px] transition-all active:scale-95 cursor-pointer",
             navItems.slice(4).some((i) => pathname === i.href) || mobileMoreOpen
               ? "bg-gold/15 text-gold font-semibold"
               : "text-white/65 hover:text-white"
           )}
           aria-label="More navigation options"
         >
-          <MoreHorizontal className="h-4 w-4 mb-0.5" />
+          <MoreHorizontal className="h-4 w-4 mb-0.5 shrink-0" />
           <span>More</span>
         </button>
       </nav>

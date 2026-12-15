@@ -244,7 +244,68 @@ export default function StudentBillingPage() {
               No payment transactions registered to your account yet.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              {/* Mobile Payment Cards */}
+              <div className="md:hidden space-y-3">
+                {data.payments.map((p) => {
+                  const statusVariant =
+                    p.status === "succeeded"
+                      ? "default"
+                      : p.status === "refunded"
+                      ? "muted"
+                      : "gold";
+                  return (
+                    <div
+                      key={p.id}
+                      className="p-3.5 border border-tone-rule rounded-[2px] bg-paper/40 space-y-2.5 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="font-medium text-tone-heading capitalize block">
+                            {p.purpose.replace("_", " ")}
+                          </span>
+                          <span className="font-mono text-[11px] text-tone-muted">
+                            {new Date(p.paidAt).toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </span>
+                        </div>
+                        <Badge variant={statusVariant as any} className="text-[10px] capitalize">
+                          {p.status}
+                        </Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-tone-rule pt-2">
+                        <div>
+                          <span className="font-serif font-semibold text-sm text-tone-heading block">
+                            {formatMoney(p.amountMinor, p.currency)}
+                          </span>
+                          <span className="font-mono text-[10px] text-navy">
+                            {p.invoiceNumber || "Pending invoice"}
+                          </span>
+                        </div>
+                        {p.invoiceDownloadUrl ? (
+                          <a
+                            href={p.invoiceDownloadUrl}
+                            download={`${p.invoiceNumber || "invoice"}.pdf`}
+                            className="inline-flex items-center btn-secondary text-[11px] py-1.5 px-3 rounded-[2px]"
+                          >
+                            <Download className="w-3 h-3 mr-1 text-gold" />
+                            <span>PDF</span>
+                          </a>
+                        ) : (
+                          <span className="text-[11px] text-stone-400">Available soon</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-tone-rule bg-paper/60 text-tone-muted font-mono uppercase text-[10px]">
@@ -308,6 +369,7 @@ export default function StudentBillingPage() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
 

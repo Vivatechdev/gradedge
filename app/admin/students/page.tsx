@@ -223,8 +223,74 @@ export default function AdminStudentsPage() {
           </div>
         </div>
 
-        {/* Scholars Directory Table */}
-        <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
+        {/* Mobile Card View */}
+        <div className="md:hidden space-y-3">
+          {loading ? (
+            <div className="bg-white border border-tone-rule rounded-[4px] p-6 text-center text-xs text-stone-500">
+              Loading registered researchers...
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="bg-white border border-tone-rule rounded-[4px] p-6 text-center text-xs text-stone-500">
+              No registered researchers found yet.
+            </div>
+          ) : (
+            filtered.map((s) => (
+              <div
+                key={s.id}
+                className="bg-white border border-tone-rule rounded-[4px] p-4 space-y-3 shadow-2xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-sm text-tone-heading truncate">
+                      {s.name}
+                    </div>
+                    <div className="text-[11px] text-stone-400 truncate">{s.email}</div>
+                  </div>
+                  <Badge variant={s.status === "active" ? "success" : "warning"}>
+                    {s.status === "active" ? "Active" : s.status}
+                  </Badge>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs border-t border-tone-rule pt-2.5">
+                  <div>
+                    <span className="text-[10px] text-stone-400 block">Institution</span>
+                    <span className="font-medium text-tone-body block truncate">
+                      {s.institution || "Not provided"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-stone-400 block">Study Level</span>
+                    <span className="font-medium text-navy capitalize block truncate">
+                      {s.level || "Not set"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-stone-400 block">Research Stage</span>
+                    <span className="text-stone-600 block truncate">
+                      {formatValue(s.onboarding.research_stage)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-stone-400 block">Registered</span>
+                    <span className="text-stone-500 block">{s.enrolledAt}</span>
+                  </div>
+                </div>
+
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => setSelectedStudent(s)}
+                >
+                  View Full Profile
+                </Button>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Scholars Directory Table */}
+        <div className="hidden md:block bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
@@ -311,26 +377,26 @@ export default function AdminStudentsPage() {
       {/* Onboarding Details Modal */}
       {selectedStudent && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-tone-rule rounded-[4px] max-w-lg w-full shadow-lg overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-tone-rule bg-cream flex items-center justify-between">
-              <div>
-                <h2 className="font-serif text-lg font-medium text-tone-heading">
+          <div className="bg-white border border-tone-rule rounded-[4px] max-w-lg w-full max-h-[85vh] flex flex-col shadow-lg overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-tone-rule bg-cream flex items-center justify-between shrink-0">
+              <div className="min-w-0 pr-2">
+                <h2 className="font-serif text-lg font-medium text-tone-heading truncate">
                   {selectedStudent.name}
                 </h2>
-                <p className="text-xs text-stone-500 font-sans">{selectedStudent.email}</p>
+                <p className="text-xs text-stone-500 font-sans truncate">{selectedStudent.email}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="p-1 text-stone-500 hover:text-navy cursor-pointer"
+                className="p-1.5 text-stone-500 hover:text-navy cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 space-y-3 text-xs font-sans">
-              <div className="grid grid-cols-2 gap-3">
+            <div className="p-5 space-y-3 text-xs font-sans overflow-y-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <span className="text-stone-400 block">Institution</span>
                   <span className="font-medium text-tone-heading">
