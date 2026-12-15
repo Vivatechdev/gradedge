@@ -72,8 +72,8 @@ export default function AdminProjectsPage() {
       role="admin"
       title="Support Requests and Project Briefs"
       user={{
-        name: "Freedom Sola",
-        email: "admin@gradedge.com",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "Academic Operations Hub",
       }}
     >

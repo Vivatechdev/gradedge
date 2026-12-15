@@ -220,7 +220,7 @@ export default function AdminSettingsPage() {
     <DashboardShell
       role="admin"
       title="Platform Settings"
-      user={{ name: "System Administrator", email: "admin@gradedge.com" }}
+      user={{ name: "Platform Administrator", email: "support@getgradedge.com" }}
     >
       <div className="space-y-6">
         {/* Header */}

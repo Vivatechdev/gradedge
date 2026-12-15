@@ -57,8 +57,8 @@ export default function AdminIntegrityPage() {
       role="admin"
       title="Academic Integrity Hub"
       user={{
-        name: "Freedom Sola",
-        email: "admin@gradedge.com",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "Academic Operations Hub",
       }}
     >

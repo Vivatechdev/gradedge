@@ -60,8 +60,8 @@ export default function AdminBookingsPage() {
       role="admin"
       title="Bookings and Faculty Mentor Pool"
       user={{
-        name: "Freedom Sola",
-        email: "admin@gradedge.com",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "Academic Operations Hub",
       }}
     >

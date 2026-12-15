@@ -62,8 +62,8 @@ export default function AdminInstitutionsPage() {
       title="Institutional B2B"
       user={{
         id: "admin-1",
-        name: "System Administrator",
-        email: "admin@gradedge.org",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "GradEdge Operations",
       }}
     >

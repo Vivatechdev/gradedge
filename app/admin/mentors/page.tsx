@@ -65,8 +65,8 @@ export default function AdminMentorsPage() {
       title="Faculty Management"
       user={{
         id: "admin-1",
-        name: "System Administrator",
-        email: "admin@gradedge.org",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "GradEdge Operations",
       }}
     >

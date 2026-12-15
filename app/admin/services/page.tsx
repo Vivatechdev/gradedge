@@ -16,7 +16,7 @@ export default function AdminServicesListPage() {
       role="admin"
       title="Services and Editorial Catalog"
       user={{
-        name: "Freedom Sola",
+        name: "Platform Administrator",
         email: "freedom.sola@gradedge.internal",
         institution: "Academic Administration",
       }}

@@ -36,7 +36,7 @@ export default function AdminServiceEditorPage({
       role="admin"
       title={`Edit Service: ${service.title}`}
       user={{
-        name: "Freedom Sola",
+        name: "Platform Administrator",
         email: "freedom.sola@gradedge.internal",
         institution: "Academic Administration",
       }}

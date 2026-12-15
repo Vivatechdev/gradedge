@@ -192,7 +192,7 @@ export default function AdminPricesPage() {
       role="admin"
       title="Currency and Regional Pricing"
       user={{
-        name: "Freedom Sola",
+        name: "Platform Administrator",
         email: "freedom.sola@gradedge.internal",
         institution: "Academic Administration",
       }}

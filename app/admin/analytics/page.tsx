@@ -32,9 +32,9 @@ export default function AdminAnalyticsPage() {
       role="admin"
       title="Operations Analytics"
       user={{
-        id: "admin-1",
-        name: "System Administrator",
-        email: "admin@gradedge.org",
+        id: "admin",
+        name: "Platform Administrator",
+        email: "support@getgradedge.com",
         institution: "GradEdge Operations",
       }}
     >
@@ -78,22 +78,22 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* 4 Top KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-1">
               <span className="type-micro uppercase text-tone-muted tracking-wider">
-                Total Platform GMV (GBP Eq.)
+                Total Platform Revenue
               </span>
               <div className="flex items-center justify-between pt-1">
-                <span className="font-serif text-2xl font-bold text-tone-heading">
-                  £148,250
+                <span className="font-serif text-xl sm:text-2xl font-bold text-tone-heading">
+                  ₦0 / $0
                 </span>
                 <TrendingUp className="w-5 h-5 text-gold" />
               </div>
             </CardHeader>
             <CardContent>
-              <span className="text-[11px] text-emerald-700 font-sans font-medium">
-                +24.6% vs previous period
+              <span className="text-[11px] text-stone-500 font-sans">
+                No completed payments yet
               </span>
             </CardContent>
           </Card>
@@ -104,15 +104,15 @@ export default function AdminAnalyticsPage() {
                 Faculty SLA Turnaround Rate
               </span>
               <div className="flex items-center justify-between pt-1">
-                <span className="font-serif text-2xl font-bold text-emerald-700">
-                  98.4%
+                <span className="font-serif text-xl sm:text-2xl font-bold text-emerald-700">
+                  &mdash;
                 </span>
                 <Clock className="w-5 h-5 text-emerald-600" />
               </div>
             </CardHeader>
             <CardContent>
               <span className="text-[11px] text-stone-500 font-sans">
-                Avg: 36.8 hours (Target: 48h SLA)
+                Calculated after completed reviews
               </span>
             </CardContent>
           </Card>
@@ -123,8 +123,8 @@ export default function AdminAnalyticsPage() {
                 Active Doctoral Scholars
               </span>
               <div className="flex items-center justify-between pt-1">
-                <span className="font-serif text-2xl font-bold text-tone-heading">
-                  48 Candidates
+                <span className="font-serif text-xl sm:text-2xl font-bold text-tone-heading">
+                  0 Candidates
                 </span>
                 <Users className="w-5 h-5 text-navy" />
               </div>
@@ -178,21 +178,11 @@ export default function AdminAnalyticsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-tone-rule">
-                {[
-                  { code: "GBP (£)", channel: "Stripe UK / B2B Wires", count: 84, gross: "£78,400", gbp: "£78,400" },
-                  { code: "USD ($)", channel: "Stripe US / International", count: 52, gross: "$56,200", gbp: "£44,600" },
-                  { code: "EUR (€)", channel: "SEPA / Stripe EU", count: 18, gross: "€14,800", gbp: "£12,700" },
-                  { code: "NGN (₦)", channel: "Paystack Nigeria", count: 32, gross: "₦14,800,000", gbp: "£8,450" },
-                  { code: "KES (KSh)", channel: "Paystack East Africa", count: 12, gross: "KSh 680,000", gbp: "£4,100" },
-                ].map((row) => (
-                  <tr key={row.code} className="hover:bg-paper/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold text-navy">{row.code}</td>
-                    <td className="py-3 px-4 text-stone-600">{row.channel}</td>
-                    <td className="py-3 px-4 text-right text-stone-800">{row.count}</td>
-                    <td className="py-3 px-4 text-right font-mono font-medium text-stone-900">{row.gross}</td>
-                    <td className="py-3 px-4 text-right font-serif font-bold text-stone-900">{row.gbp}</td>
-                  </tr>
-                ))}
+                <tr>
+                  <td colSpan={5} className="py-8 px-4 text-center text-stone-500">
+                    No reconciled payment transactions yet.
+                  </td>
+                </tr>
               </tbody>
             </table>
           </CardContent>
@@ -207,21 +197,9 @@ export default function AdminAnalyticsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 font-sans text-xs">
-              {[
-                { discipline: "Quantitative Econometrics and Biostatistics", avg: "34.2 hrs", compliance: "99.1%" },
-                { discipline: "Qualitative Phenomenology and Education", avg: "38.5 hrs", compliance: "97.8%" },
-                { discipline: "Corporate Governance and Legal Theory", avg: "36.0 hrs", compliance: "98.5%" },
-              ].map((d) => (
-                <div key={d.discipline} className="flex items-center justify-between p-2.5 bg-white border border-tone-rule rounded-[2px]">
-                  <div>
-                    <span className="font-medium text-stone-800 block">{d.discipline}</span>
-                    <span className="text-[11px] text-stone-500">Average Turnaround: {d.avg}</span>
-                  </div>
-                  <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-300 bg-emerald-50">
-                    {d.compliance} SLA
-                  </Badge>
-                </div>
-              ))}
+              <div className="p-4 bg-white border border-tone-rule rounded-[2px] text-center text-stone-500">
+                No completed reviews to calculate discipline turnaround SLAs yet.
+              </div>
             </CardContent>
           </Card>
 

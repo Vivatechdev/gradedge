@@ -47,7 +47,7 @@ export default function AdminBlogManagementPage() {
       role="admin"
       title="Content and Blog Publishing"
       user={{
-        name: "Freedom Sola",
+        name: "Platform Administrator",
         email: "freedom.sola@gradedge.internal",
         institution: "Academic Administration",
       }}
