@@ -67,12 +67,6 @@ export default function MentorEarningsPage() {
     <DashboardShell
       role="mentor"
       title="Honorarium and Payouts"
-      user={{
-        id: "mentor-101",
-        name: "Dr. Eleanor Vance",
-        email: "e.vance@gradedge.org",
-        institution: "Senior Faculty Mentor",
-      }}
     >
       <div className="space-y-6">
         {/* Header */}
@@ -277,10 +271,10 @@ export default function MentorEarningsPage() {
                 Disbursement Account Details
               </span>
               <p className="text-stone-600">
-                Primary Account: <strong className="text-stone-800">Barclays UK Current Account (ending in 8912)</strong>
+                Primary Account: <strong className="text-stone-800">Not configured yet</strong>
               </p>
               <p className="text-stone-500 text-[11px]">
-                IBAN: GB82 BARC 2000 0089 1234 56 &bull; Automatic payouts scheduled weekly on Friday mornings.
+                Add your verified payout account details in Faculty Settings to receive milestone disbursements.
               </p>
             </CardContent>
           </Card>
@@ -291,10 +285,10 @@ export default function MentorEarningsPage() {
                 Tax and Compliance Withholding
               </span>
               <p className="text-stone-600">
-                Classification: <strong className="text-stone-800">Independent Academic Consultant (HMRC Self-Employed)</strong>
+                Classification: <strong className="text-stone-800">Independent Academic Consultant</strong>
               </p>
               <p className="text-stone-500 text-[11px]">
-                Annual P60 / Statement of Honorarium issued automatically in April.
+                Annual Statement of Honorarium is generated automatically from verified payouts.
               </p>
             </CardContent>
           </Card>

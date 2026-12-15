@@ -36,32 +36,7 @@ export default function SupervisorPortalPage() {
   const [concurrenceGiven, setConcurrenceGiven] = useState(false);
   const [departmentNote, setDepartmentNote] = useState("");
 
-  const [milestones, setMilestones] = useState<MilestoneReview[]>([
-    {
-      chapter: "Chapter 1: Problem Statement and Epidemiological Hypotheses",
-      wordCount: 10250,
-      similarity: "3% (Compliant)",
-      mentorSignOff: "Approved by Dr. Eleanor Vance (Oct 28, 2026)",
-      status: "approved",
-      supervisorConcurrence: true,
-    },
-    {
-      chapter: "Chapter 2: Literature Review and Conceptual Synthesis Matrix",
-      wordCount: 18450,
-      similarity: "5% (Compliant)",
-      mentorSignOff: "Approved by Dr. Eleanor Vance (Nov 02, 2026)",
-      status: "approved",
-      supervisorConcurrence: true,
-    },
-    {
-      chapter: "Chapter 3: Research Methodology and Propensity Score Matching Protocol",
-      wordCount: 14320,
-      similarity: "4% (Compliant)",
-      mentorSignOff: "Active Review by Dr. Eleanor Vance (Nov 20, 2026)",
-      status: "in_review",
-      supervisorConcurrence: false,
-    },
-  ]);
+  const [milestones, setMilestones] = useState<MilestoneReview[]>([]);
 
   const handleConcur = () => {
     setConcurrenceGiven(true);
@@ -129,13 +104,10 @@ export default function SupervisorPortalPage() {
                 Doctoral Candidate Dossier &bull; Supervisory Concurrence
               </span>
               <h1 className="font-serif text-2xl sm:text-3xl font-medium text-tone-heading">
-                Freedom Sola
+                No Active Candidate Dossier Selected
               </h1>
               <p className="text-xs text-stone-500 font-sans">
-                PhD in Public Health and Epidemiology &bull; Cambridge Institute of Public Health
-              </p>
-              <p className="font-serif text-sm text-stone-800 pt-1 leading-snug">
-                Thesis: &ldquo;Epidemiological Analysis of Maternal Health Access in Sub-Saharan Rural Districts&rdquo;
+                Open a valid supervisor concurrence link from an active candidate project to review milestones.
               </p>
             </div>
 
@@ -145,10 +117,7 @@ export default function SupervisorPortalPage() {
                   Assigned GradEdge Mentor
                 </span>
                 <span className="font-serif font-bold text-sm text-navy">
-                  Dr. Eleanor Vance
-                </span>
-                <span className="text-[10px] text-stone-500 block">
-                  Methodology and Biostatistics
+                  Pending Assignment
                 </span>
               </div>
               <Button

@@ -357,33 +357,18 @@ export default function AdminProjectsPage() {
                         {b.status === "needs_assignment" ? (
                           <div className="relative">
                             {assigningId === b.id ? (
-                              <div className="absolute right-0 top-0 z-30 bg-white border border-tone-rule shadow-lg rounded-[2px] p-2 w-48 text-left space-y-1">
-                                <div className="text-[10px] font-semibold text-tone-muted uppercase tracking-wider px-2 py-1">
-                                  Assign Mentor:
+                              <div className="absolute right-0 top-0 z-30 bg-white border border-tone-rule shadow-lg rounded-[2px] p-2.5 w-52 text-left space-y-1.5">
+                                <div className="text-[10px] font-semibold text-tone-muted uppercase tracking-wider px-1 py-0.5">
+                                  Assign Mentor
                                 </div>
-                                <button
-                                  onClick={() => handleAssignMentor(b.id, "Dr. Eleanor Vance")}
-                                  className="w-full text-left px-2 py-1 hover:bg-paper rounded-[2px] text-xs text-tone-heading hover:text-navy cursor-pointer"
-                                >
-                                  Dr. Eleanor Vance (Methodology)
-                                </button>
-                                <button
-                                  onClick={() => handleAssignMentor(b.id, "Dr. Alex Taylor")}
-                                  className="w-full text-left px-2 py-1 hover:bg-paper rounded-[2px] text-xs text-tone-heading hover:text-navy cursor-pointer"
-                                >
-                                  Dr. Alex Taylor (Econometrics)
-                                </button>
-                                <button
-                                  onClick={() => handleAssignMentor(b.id, "Dr. Heather Wright")}
-                                  className="w-full text-left px-2 py-1 hover:bg-paper rounded-[2px] text-xs text-tone-heading hover:text-navy cursor-pointer"
-                                >
-                                  Dr. Heather Wright (Literature)
-                                </button>
+                                <p className="text-[11px] text-stone-500 px-1">
+                                  No active faculty mentors available yet. Add mentors in Faculty &amp; Mentors first.
+                                </p>
                                 <button
                                   onClick={() => setAssigningId(null)}
-                                  className="w-full text-left px-2 py-1 text-[11px] text-stone-400 hover:text-stone-600 border-t border-tone-rule pt-1 mt-1 cursor-pointer"
+                                  className="w-full text-left px-1 py-1 text-[11px] text-stone-400 hover:text-stone-600 border-t border-tone-rule pt-1 mt-1 cursor-pointer"
                                 >
-                                  Cancel
+                                  Close
                                 </button>
                               </div>
                             ) : (

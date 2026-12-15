@@ -54,7 +54,7 @@ const SAMPLE_PARAGRAPHS: RedlineParagraph[] = [
       },
     ],
     mentorComment: {
-      author: "Dr. Eleanor Vance",
+      author: "Faculty Reviewer",
       note: "defense examiners will question a 0.2 raw score vs 0.2 SD of the logit. Austin (2011) provides empirical justification for the standard deviation specification.",
       severity: "citation",
     },
@@ -91,7 +91,7 @@ const SAMPLE_PARAGRAPHS: RedlineParagraph[] = [
       },
     ],
     mentorComment: {
-      author: "Dr. Eleanor Vance",
+      author: "Faculty Reviewer",
       note: "Critical methodology addition: Never state you 'assumed no unobserved variables' without computing Rosenbaum sensitivity bounds. This guarantees examiner sign-off.",
       severity: "critical",
     },

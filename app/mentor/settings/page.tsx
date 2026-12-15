@@ -19,18 +19,12 @@ import {
 
 export default function MentorSettingsPage() {
   const { showToast } = useToast();
-  const [fullName, setFullName] = useState("Dr. Eleanor Vance");
-  const [academicTitle, setAcademicTitle] = useState("Associate Professor of Quantitative Methodology");
-  const [institution, setInstitution] = useState("Faculty of Social Sciences and Public Health");
-  const [orcid, setOrcid] = useState("0000-0002-1825-0097");
+  const [fullName, setFullName] = useState("");
+  const [academicTitle, setAcademicTitle] = useState("");
+  const [institution, setInstitution] = useState("");
+  const [orcid, setOrcid] = useState("");
   const [maxCaseload, setMaxCaseload] = useState(4);
-  const [specializations, setSpecializations] = useState([
-    "Propensity Score Matching",
-    "Panel Econometrics",
-    "Stata and R Programming",
-    "Survival Analysis",
-    "Oral Defense Interrogation",
-  ]);
+  const [specializations, setSpecializations] = useState<string[]>([]);
   const [notifySubmissions, setNotifySubmissions] = useState(true);
   const [notifySessions, setNotifySessions] = useState(true);
 
@@ -43,12 +37,6 @@ export default function MentorSettingsPage() {
     <DashboardShell
       role="mentor"
       title="Faculty Settings"
-      user={{
-        id: "mentor-101",
-        name: fullName,
-        email: "e.vance@gradedge.org",
-        institution: "Senior Faculty Mentor",
-      }}
     >
       <form onSubmit={handleSave} className="space-y-6">
         {/* Header */}

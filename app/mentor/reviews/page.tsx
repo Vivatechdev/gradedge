@@ -70,12 +70,6 @@ export default function MentorReviewsPage() {
     <DashboardShell
       role="mentor"
       title="Manuscript Reviews"
-      user={{
-        id: "mentor-101",
-        name: "Dr. Eleanor Vance",
-        email: "e.vance@gradedge.org",
-        institution: "Senior Faculty Mentor",
-      }}
     >
       <div className="space-y-6">
         {/* Header */}

@@ -33,12 +33,6 @@ export default function MentorIntegrityPage() {
     <DashboardShell
       role="mentor"
       title="Academic Integrity"
-      user={{
-        id: "mentor-101",
-        name: "Dr. Eleanor Vance",
-        email: "e.vance@gradedge.org",
-        institution: "Senior Faculty Mentor",
-      }}
     >
       <div className="space-y-6">
         {/* Header */}
@@ -65,10 +59,10 @@ export default function MentorIntegrityPage() {
             <Award className="w-5 h-5 text-gold shrink-0 mt-0.5" />
             <div>
               <span className="font-serif font-bold text-sm text-tone-heading block">
-                2026 Faculty Honor Certification &bull; Validated
+                Faculty Honor Certification &bull; Active
               </span>
               <p className="text-xs text-stone-600 font-sans">
-                Digitally confirmed by Dr. Eleanor Vance on October 12, 2026. Audit token: <code className="text-navy bg-white px-1.5 py-0.5 rounded-[2px] border border-tone-rule text-[11px]">ETH-9921-VCE</code>
+                Re-affirm your annual academic integrity pledge below to record a timestamped verification in the audit ledger.
               </p>
             </div>
           </div>

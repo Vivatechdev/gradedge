@@ -54,12 +54,6 @@ export default function MentorSchedulePage() {
     <DashboardShell
       role="mentor"
       title="Consultation Schedule"
-      user={{
-        id: "mentor-101",
-        name: "Dr. Eleanor Vance",
-        email: "e.vance@gradedge.org",
-        institution: "Senior Faculty Mentor",
-      }}
     >
       <div className="space-y-6">
         {/* Header */}
