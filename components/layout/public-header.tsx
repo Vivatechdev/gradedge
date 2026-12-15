@@ -7,6 +7,7 @@ import { Logo } from "./logo";
 import { SiteSearchBar } from "./site-search-bar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Search, X, ChevronRight } from "lucide-react";
 
 export const SERVICE_CATEGORIES = [
   {
@@ -46,13 +47,14 @@ export function PublicHeader({
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
+    setSearchOpen(false);
     setServicesDropdownOpen(false);
   }
 
@@ -183,7 +185,16 @@ export function PublicHeader({
 
           {/* Right Action buttons */}
           <div className="hidden lg:flex items-center gap-4">
-            <SiteSearchBar className="w-48 xl:w-56" />
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search site"
+              aria-expanded={searchOpen}
+              className="p-2 text-navy hover:text-gold border border-tone-rule rounded-[2px] bg-white hover:bg-cream active:scale-95 transition-all cursor-pointer"
+              title="Search GradEdge"
+            >
+              {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+            </button>
             {isLoggedIn ? (
               <Link
                 href={dashboardHref}
@@ -205,166 +216,160 @@ export function PublicHeader({
             </Button>
           </div>
 
-          {/* Mobile Menu trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open Navigation Menu"
-            className="lg:hidden inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-navy border border-tone-rule px-3 py-1.5 rounded-[2px] bg-white hover:bg-cream"
-          >
-            <span>Menu</span>
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+          {/* Mobile Search Lens + Menu trigger */}
+          <div className="lg:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search site"
+              aria-expanded={searchOpen}
+              className="p-2 text-navy hover:text-gold border border-tone-rule rounded-[2px] bg-white hover:bg-cream active:scale-95 transition-all cursor-pointer"
+            >
+              {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open Navigation Menu"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-navy border border-tone-rule px-3 py-1.5 rounded-[2px] bg-white hover:bg-cream active:scale-95 transition-all cursor-pointer"
+            >
+              <span>Menu</span>
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {/* Expandable Search Bar below Header */}
+        {searchOpen && (
+          <div className="border-t border-tone-rule bg-paper/95 py-3 px-4">
+            <div className="max-w-2xl mx-auto flex items-center gap-2">
+              <SiteSearchBar
+                className="flex-1"
+                onNavigate={() => setSearchOpen(false)}
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+                className="text-xs text-tone-muted hover:text-navy px-2 py-1.5 cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Remodeled Slide-Over Mobile Menu */}
+      {/* Clean Full-Screen Mobile Menu Sheet */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end"
+          className="lg:hidden fixed inset-0 z-50 bg-paper flex flex-col justify-between overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          onClick={() => setMobileMenuOpen(false)}
         >
-          <div
-            className="w-full max-w-sm bg-paper h-full flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-tone-rule"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Drawer Header */}
-            <div className="bg-white px-5 py-4 flex items-center justify-between border-b border-tone-rule">
-              <div onClick={() => setMobileMenuOpen(false)}>
-                <Logo variant="full" href="/" />
-              </div>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close Menu"
-                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-navy hover:text-gold border border-tone-rule px-3 py-1.5 rounded-[2px] bg-paper active:scale-95 transition-all cursor-pointer"
-              >
-                <span>Close</span>
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+          {/* Header inside mobile menu */}
+          <div className="border-b border-tone-rule py-4 px-6 flex items-center justify-between bg-white sticky top-0 z-10">
+            <div onClick={() => setMobileMenuOpen(false)}>
+              <Logo variant="full" href="/" />
             </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close Menu"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-navy hover:text-gold border border-tone-rule px-3 py-1.5 rounded-[2px] bg-paper active:scale-95 transition-all cursor-pointer"
+            >
+              <span>Close</span>
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
-            {/* Scrollable Body */}
-            <div className="p-5 flex-1 space-y-6">
-              {/* Live Site Search */}
-              <div className="space-y-1.5">
-                <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
-                  Search Platform
+          {/* Organized Editorial Navigation List */}
+          <div className="px-6 py-6 flex-1 space-y-7 max-w-xl w-full mx-auto">
+            {/* Section 1: Services and Focus Areas */}
+            <section className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-widest text-gold font-semibold">
+                  Services and Focus Areas
                 </span>
-                <SiteSearchBar
-                  className="w-full"
-                  onNavigate={() => setMobileMenuOpen(false)}
-                />
-              </div>
-
-              {/* Collapsible Services Accordion */}
-              <div className="border border-tone-rule bg-white rounded-[2px] overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setMobileServicesOpen((prev) => !prev)}
-                  className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-cream/50 active:bg-cream transition-colors cursor-pointer"
-                  aria-expanded={mobileServicesOpen}
+                <Link
+                  href="/services"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-[11px] font-medium text-navy hover:text-gold underline underline-offset-2"
                 >
-                  <div>
-                    <span className="text-[10px] uppercase tracking-widest text-gold font-semibold block">
-                      Service Catalog
-                    </span>
-                    <span className="font-serif text-base font-medium text-tone-heading">
-                      Services and Focus Areas
-                    </span>
-                  </div>
-                  <svg
-                    className={cn(
-                      "h-4 w-4 text-navy transition-transform duration-200",
-                      mobileServicesOpen && "rotate-180"
-                    )}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-
-                {mobileServicesOpen && (
-                  <div className="border-t border-tone-rule divide-y divide-tone-rule bg-paper/60">
-                    {SERVICE_CATEGORIES.map((cat) => {
-                      const isActive = pathname === cat.href;
-                      return (
-                        <Link
-                          key={cat.name}
-                          href={cat.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={cn(
-                            "block px-4 py-3 transition-colors active:bg-cream",
-                            isActive ? "bg-gold/10 border-l-2 border-l-gold" : "hover:bg-cream/60"
-                          )}
-                        >
-                          <span className="text-sm font-medium text-tone-heading block">
-                            {cat.name}
-                          </span>
-                          <span className="text-[11px] text-tone-muted line-clamp-1">
-                            {cat.summary}
-                          </span>
-                        </Link>
-                      );
-                    })}
-                    <Link
-                      href="/services"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block px-4 py-2.5 text-xs font-semibold text-navy hover:text-gold bg-cream/40"
-                    >
-                      View all 20 services &rarr;
-                    </Link>
-                  </div>
-                )}
+                  View all 20
+                </Link>
               </div>
+              <div className="bg-white border border-tone-rule rounded-[2px] divide-y divide-tone-rule">
+                {SERVICE_CATEGORIES.map((cat) => {
+                  const isActive = pathname === cat.href;
+                  return (
+                    <Link
+                      key={cat.name}
+                      href={cat.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-cream",
+                        isActive ? "bg-gold/10 border-l-2 border-l-gold" : "hover:bg-cream/40"
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <span className="text-sm font-medium text-tone-heading block">
+                          {cat.name}
+                        </span>
+                        <span className="text-[11px] text-tone-muted block truncate">
+                          {cat.summary}
+                        </span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-tone-muted shrink-0" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
 
-              {/* 2-Column Navigation Grid */}
-              <div className="space-y-2.5">
-                <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
-                  Explore GradEdge
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  {navLinks.map((link) => {
-                    const isActive =
-                      pathname === link.href || pathname.startsWith(`${link.href}/`);
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
+            {/* Section 2: Explore GradEdge */}
+            <section className="space-y-3">
+              <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
+                Explore GradEdge
+              </span>
+              <div className="bg-white border border-tone-rule rounded-[2px] divide-y divide-tone-rule">
+                {navLinks.map((link) => {
+                  const isActive =
+                    pathname === link.href || pathname.startsWith(`${link.href}/`);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between px-4 py-3 transition-colors active:bg-cream",
+                        isActive ? "bg-gold/10 border-l-2 border-l-gold" : "hover:bg-cream/40"
+                      )}
+                    >
+                      <span
                         className={cn(
-                          "min-h-[44px] px-3.5 py-2.5 rounded-[2px] border text-sm font-medium flex items-center justify-between transition-all active:scale-[0.98]",
-                          isActive
-                            ? "border-gold bg-gold/10 text-navy font-semibold"
-                            : "border-tone-rule bg-white text-tone-heading hover:border-navy/40 hover:bg-cream/40"
+                          "font-serif text-base",
+                          isActive ? "text-navy font-semibold" : "text-tone-heading"
                         )}
                       >
-                        <span className="truncate">{link.label}</span>
-                        {isActive && <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />}
-                      </Link>
-                    );
-                  })}
-                </div>
+                        {link.label}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-tone-muted shrink-0" />
+                    </Link>
+                  );
+                })}
               </div>
-            </div>
+            </section>
 
-            {/* Pinned Bottom Actions */}
-            <div className="p-5 border-t border-tone-rule bg-cream space-y-3">
-              <div onClick={() => setMobileMenuOpen(false)}>
-                <Button href="/booking" variant="accent" size="lg" className="w-full text-center">
-                  Book a free 20-minute call
-                </Button>
-              </div>
-
+            {/* Section 3: Account Access */}
+            <section className="space-y-2.5">
+              <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
+                Account
+              </span>
               {isLoggedIn ? (
                 <div onClick={() => setMobileMenuOpen(false)}>
                   <Button href={dashboardHref} variant="secondary" size="md" className="w-full">
@@ -372,21 +377,31 @@ export function PublicHeader({
                   </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-3">
                   <div onClick={() => setMobileMenuOpen(false)}>
-                    <Button href="/login" variant="secondary" size="sm" className="w-full">
+                    <Button href="/login" variant="secondary" size="md" className="w-full">
                       Log in
                     </Button>
                   </div>
                   <div onClick={() => setMobileMenuOpen(false)}>
-                    <Button href="/register" variant="primary" size="sm" className="w-full">
+                    <Button href="/register" variant="primary" size="md" className="w-full">
                       Create Account
                     </Button>
                   </div>
                 </div>
               )}
+            </section>
+          </div>
 
-              <p className="text-[11px] text-tone-muted text-center">
+          {/* Bottom pinned booking button */}
+          <div className="p-6 border-t border-tone-rule bg-cream sticky bottom-0">
+            <div className="max-w-xl mx-auto">
+              <div onClick={() => setMobileMenuOpen(false)}>
+                <Button href="/booking" variant="accent" size="lg" className="w-full text-center">
+                  Book a free 20-minute call
+                </Button>
+              </div>
+              <p className="text-[11px] text-tone-muted text-center mt-2.5">
                 Zero obligation. Strictly confidential academic advisory.
               </p>
             </div>
