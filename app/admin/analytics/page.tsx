@@ -213,16 +213,16 @@ export default function AdminAnalyticsPage() {
           <Card className="bg-paper border-tone-rule">
             <CardHeader className="pb-2">
               <CardTitle className="font-serif text-sm text-tone-heading">
-                Academic Integrity and Turnitin Zero-Breach Record
+                Compliance and Audit Summary
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 space-y-2 text-xs font-sans text-stone-600 leading-relaxed">
               <p>
-                Zero ghostwriting violations reported across 142 total milestone reviews in 2026. All manuscripts scored beneath the 8% similarity threshold (citations and standard formulas excluded).
+                No completed milestone compliance audits recorded yet.
               </p>
               <div className="pt-2">
                 <a href="/admin/integrity" className="text-gold font-medium hover:underline text-[11px]">
-                  Audit Full Integrity Registry &rarr;
+                  View Audit Registry &rarr;
                 </a>
               </div>
             </CardContent>

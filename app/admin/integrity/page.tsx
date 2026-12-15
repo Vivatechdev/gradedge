@@ -68,14 +68,12 @@ export default function AdminIntegrityPage() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="type-micro text-gold">Compliance and Governance</span>
-              <span className="text-tone-rule">&bull;</span>
-              <span className="text-xs text-tone-muted font-mono">Zero-Ghostwriting Certified</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif text-tone-heading font-medium">
               Academic Integrity and Audit Logs
             </h1>
             <p className="text-xs sm:text-sm text-tone-muted mt-1 max-w-xl leading-relaxed">
-              Verify compliance with institutional ethics, supervise mentor coaching logs, and ensure no ghostwriting occurs.
+              Monitor institutional ethics, supervise mentor coaching logs, and review session audit trails.
             </p>
           </div>
 
@@ -114,7 +112,7 @@ export default function AdminIntegrityPage() {
           <Card background="white" className="border-tone-rule shadow-2xs">
             <CardHeader className="pb-2">
               <span className="text-[10px] font-mono uppercase tracking-wider text-tone-muted">
-                Ghostwriting Violations
+                Policy Violations
               </span>
               <CardTitle className="text-2xl font-serif text-emerald-700">0 Reported</CardTitle>
             </CardHeader>
@@ -158,17 +156,6 @@ export default function AdminIntegrityPage() {
               <p className="text-[11px] text-stone-500">SHA-256 hashed records</p>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Zero Ghostwriting Policy Mandate */}
-        <div className="p-5 bg-navy-deep text-white rounded-[4px] border border-tone-rule space-y-3">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-gold" />
-            <h3 className="font-serif text-base font-semibold">GradEdge Academic Integrity Standard</h3>
-          </div>
-          <p className="text-xs text-stone-300 leading-relaxed font-sans max-w-3xl">
-            GradEdge guarantees that no ghostwriting, automated manuscript generation, or unauthorized text substitution occurs. All advisory feedback must be delivered as margin redlines, methodology coaching, and pedagogical instruction. Authorship remains 100% with the doctoral researcher.
-          </p>
         </div>
 
         {/* Audit Log Table */}

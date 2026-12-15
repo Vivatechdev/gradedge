@@ -820,11 +820,6 @@ export function ServiceDetailView({
               </div>
             </div>
 
-            {/* Integrity Micro Badge */}
-            <div className="p-4 bg-paper border border-tone-rule rounded-[2px] text-xs text-tone-muted space-y-1 text-center">
-              <strong className="text-tone-heading block font-serif">GradEdge Integrity Standard</strong>
-              <p className="text-[11px]">No ghostwriting. All analysis and writing remains 100% authored by you.</p>
-            </div>
           </aside>
         </div>
       </div>
