@@ -147,15 +147,15 @@ async function runTests() {
       },
     ],
     businessDetails: {
-      legalName: "GradEdge Academic Solutions Ltd",
-      taxId: "TIN-GE-2026-9481",
+      legalName: "Gradedge Edu Consult Services",
+      financeEmail: "support@getgradedge.com",
     },
   });
 
   assert(Buffer.isBuffer(invoicePdf), "Outputs a standard Node.js Buffer");
   assert(invoicePdf.subarray(0, 5).toString() === "%PDF-", "Buffer contains valid %PDF- header");
-  assert(invoicePdf.toString("utf-8").includes("GE-2026-0001"), "Embeds correct sequential invoice number");
-  assert(invoicePdf.toString("utf-8").includes("GradEdge Academic Solutions Ltd"), "Embeds legal entity name from settings");
+  assert(invoicePdf.toString("latin1").includes("GE-2026-0001"), "Embeds receipt number");
+  assert(invoicePdf.toString("latin1").includes("Gradedge Edu Consult Services"), "Embeds legal entity name");
 
   // TEST 6: Rate Limiting Enforcement
   console.log("\n6. Checkout Rate Limiting Security:");

@@ -316,41 +316,49 @@ export async function buildPaymentReceiptEmail({
 
   const bodyHtml = `
     <p>Dear ${escapeHtml(firstName)},</p>
-    <p>Thank you for your payment. This email serves as your official receipt of payment for academic advisory services.</p>
-    <div style="background-color: #FAF8F4; border: 1px solid #E4DFD5; padding: 18px 22px; margin: 20px 0; border-radius: 2px;">
-      <table style="width: 100%; font-size: 14px; line-height: 1.8;">
+    <p>Thank you for your payment. This email confirms your payment to <strong>Gradedge Edu Consult Services</strong>.</p>
+    <div style="background-color: #FAF8F4; border: 1px solid #E4DFD5; padding: 20px 22px; margin: 20px 0; border-radius: 2px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.8;">
         <tr>
-          <td style="color: #555555; width: 140px;"><strong>Invoice Number:</strong></td>
-          <td style="color: #14263F; font-weight: 600;">${escapeHtml(invoiceNumber)}</td>
+          <td style="color: #555555; width: 150px; padding: 4px 0;"><strong>Receipt ID:</strong></td>
+          <td style="color: #14263F; font-weight: 600; font-family: monospace; padding: 4px 0;">${escapeHtml(invoiceNumber)}</td>
         </tr>
         <tr>
-          <td style="color: #555555;"><strong>Service / Scope:</strong></td>
-          <td style="color: #2B2B2B;">${escapeHtml(serviceName)}</td>
+          <td style="color: #555555; padding: 4px 0;"><strong>Status:</strong></td>
+          <td style="padding: 4px 0;"><span style="display: inline-block; background-color: #E8F7EE; color: #166534; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 2px;">Payment Successful</span></td>
         </tr>
         <tr>
-          <td style="color: #555555;"><strong>Amount Paid:</strong></td>
-          <td style="color: #14263F; font-size: 16px; font-weight: bold;">${escapeHtml(formattedAmount)} (${escapeHtml(currency)})</td>
+          <td style="color: #555555; padding: 4px 0;"><strong>Service / Scope:</strong></td>
+          <td style="color: #2B2B2B; padding: 4px 0;">${escapeHtml(serviceName)}</td>
         </tr>
         <tr>
-          <td style="color: #555555;"><strong>Reference:</strong></td>
-          <td style="font-family: monospace; font-size: 12px; color: #555555;">${escapeHtml(paymentReference)}</td>
+          <td style="color: #555555; padding: 4px 0;"><strong>Amount Paid:</strong></td>
+          <td style="color: #14263F; font-size: 16px; font-weight: bold; padding: 4px 0;">${escapeHtml(formattedAmount)} (${escapeHtml(currency)})</td>
         </tr>
         <tr>
-          <td style="color: #555555;"><strong>Date Settled:</strong></td>
-          <td style="color: #2B2B2B;">${escapeHtml(paidAt)}</td>
+          <td style="color: #555555; padding: 4px 0;"><strong>Reference:</strong></td>
+          <td style="font-family: monospace; font-size: 12px; color: #555555; padding: 4px 0;">${escapeHtml(paymentReference)}</td>
+        </tr>
+        <tr>
+          <td style="color: #555555; padding: 4px 0;"><strong>Date Settled:</strong></td>
+          <td style="color: #2B2B2B; padding: 4px 0;">${escapeHtml(paidAt)}</td>
+        </tr>
+        <tr>
+          <td style="color: #555555; padding: 4px 0;"><strong>Issued By:</strong></td>
+          <td style="color: #2B2B2B; padding: 4px 0;">Gradedge Edu Consult Services (<a href="mailto:support@getgradedge.com" style="color: #14263F;">support@getgradedge.com</a>)</td>
         </tr>
       </table>
     </div>
-    <p style="font-size: 14px;">An official PDF invoice receipt is attached to this transmission. You can also review your full transaction record inside the <a href="${SITE_URL}/student/billing" style="color: #14263F; text-decoration: underline;">Billing and Invoices</a> section of your dashboard.</p>
+    <p style="font-size: 14px;">Your official PDF receipt is attached to this email. You can also view your billing history in the <a href="${SITE_URL}/student/billing" style="color: #14263F; text-decoration: underline;">Billing and Receipts</a> section of your dashboard.</p>
   `;
 
   return {
-    subject: `${config.subject} (${invoiceNumber})`,
+    subject: `Payment Receipt #${invoiceNumber} — Gradedge Edu Consult Services`,
     ...renderBrandedLayout({
-      title: `Payment Receipt: ${invoiceNumber}`,
+      title: `Payment Receipt #${invoiceNumber}`,
       customIntro: config.intro,
       bodyHtml,
-      reason: "You completed a transaction with GradEdge Academic Solutions.",
+      reason: "You completed a payment with Gradedge Edu Consult Services.",
     }),
   };
 }

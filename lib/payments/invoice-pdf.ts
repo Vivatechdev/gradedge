@@ -8,10 +8,7 @@ export interface InvoiceItem {
 
 export interface BusinessDetails {
   legalName?: string;
-  address?: string;
-  taxId?: string;
   financeEmail?: string;
-  phone?: string;
   refundPolicyUrl?: string;
 }
 
@@ -40,92 +37,169 @@ function escapePdfText(str: string): string {
     .replace(/\)/g, "\\)");
 }
 
+function wrapText(text: string, maxChars: number): string[] {
+  const words = text.trim().split(/\s+/);
+  const out: string[] = [];
+  let current = "";
+  for (const w of words) {
+    if (!current) {
+      current = w;
+    } else if (current.length + 1 + w.length <= maxChars) {
+      current += " " + w;
+    } else {
+      out.push(current);
+      current = w;
+    }
+  }
+  if (current) out.push(current);
+  return out.length > 0 ? out : [text];
+}
+
 /**
- * Builds a clean, standard PDF 1.4 buffer matching GradEdge brand specifications:
- * Deep Navy (#14263F), Gold (#C8963E), and Paper tones.
+ * Builds a clean, executive PDF 1.4 Payment Receipt buffer for
+ * Gradedge Edu Consult Services (Deep Navy #14263F, Gold #C8963E, Paper #FAF8F4).
  */
 export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
   const business = {
-    legalName: params.businessDetails?.legalName || "GradEdge Academic Solutions Ltd",
-    address: params.businessDetails?.address || "Level 4, Academic Innovation Hub, Lagos and Oxford Desk",
-    taxId: params.businessDetails?.taxId || "TIN-GE-2026-9481",
-    financeEmail: params.businessDetails?.financeEmail || "finance@gradedge.com",
-    phone: params.businessDetails?.phone || "+234 1 800 GRADEDGE",
-    refundPolicyUrl: params.businessDetails?.refundPolicyUrl || "https://gradedge.com/legal/terms#refunds",
+    legalName: "Gradedge Edu Consult Services",
+    financeEmail: params.businessDetails?.financeEmail || "support@getgradedge.com",
+    refundPolicyUrl:
+      params.businessDetails?.refundPolicyUrl || "https://getgradedge.com/legal/terms#refunds",
   };
 
   const issuedDateStr =
     typeof params.issuedAt === "string"
-      ? new Date(params.issuedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-      : params.issuedAt.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      ? new Date(params.issuedAt).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      : params.issuedAt.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
 
   const totalFormatted = formatMoney(params.amountMinor, params.currency);
 
   const lines: string[] = [];
 
-  // 1. Navy Top Header Banner (RGB 0.078, 0.149, 0.247)
-  lines.push("0.078 0.149 0.247 rg 0 760 595.28 81.89 re f");
+  // Page background subtle top tint
+  lines.push("1 1 1 rg 0 0 595.28 841.89 re f");
 
-  // 2. Gold Accent Rule (RGB 0.784, 0.588, 0.243)
-  lines.push("0.784 0.588 0.243 rg 0 756 595.28 4 re f");
+  // 1. Deep Navy Header Banner (RGB 0.078, 0.149, 0.247)
+  lines.push("0.078 0.149 0.247 rg 0 748 595.28 93.89 re f");
 
-  // 3. Header Text
-  lines.push("BT /F1 18 Tf 1 1 1 rg 40 795 Td (GRADEDGE) Tj ET");
-  lines.push("BT /F2 9 Tf 1 1 1 rg 40 780 Td (Academic Research Mentoring and Defense Preparation) Tj ET");
-  lines.push("BT /F1 13 Tf 1 1 1 rg 400 795 Td (OFFICIAL INVOICE) Tj ET");
-  lines.push(`BT /F2 9 Tf 1 1 1 rg 400 780 Td (${escapePdfText(params.invoiceNumber)}) Tj ET`);
+  // 2. Gold Accent Bar (RGB 0.784, 0.588, 0.243)
+  lines.push("0.784 0.588 0.243 rg 0 744 595.28 4 re f");
 
-  // 4. Issue Date and Paid Status Badge
-  lines.push(`BT /F2 9 Tf 0.294 0.333 0.388 rg 40 725 Td (Issued: ${escapePdfText(issuedDateStr)}) Tj ET`);
-  lines.push("BT /F1 10 Tf 0.078 0.149 0.247 rg 400 725 Td (STATUS: PAID IN FULL) Tj ET");
+  // 3. Header Typography
+  lines.push("BT /F1 19 Tf 1 1 1 rg 42 798 Td (GRADEDGE) Tj ET");
+  lines.push(
+    `BT /F2 9 Tf 0.85 0.88 0.92 rg 42 781 Td (${escapePdfText(business.legalName)}) Tj ET`
+  );
+  lines.push("BT /F1 12 Tf 0.784 0.588 0.243 rg 415 798 Td (PAYMENT RECEIPT) Tj ET");
+  lines.push(
+    `BT /F2 9.5 Tf 1 1 1 rg 415 781 Td (Receipt ID: ${escapePdfText(params.invoiceNumber)}) Tj ET`
+  );
 
-  // Divider line
-  lines.push("0.894 0.875 0.835 RG 1 w 40 710 m 555 710 l S");
+  // 4. Meta Strip: Date Issued & Payment Status Pill
+  lines.push("0.98 0.973 0.957 rg 42 696 511.28 32 re f");
+  lines.push("0.894 0.875 0.835 RG 0.75 w 42 696 511.28 32 re S");
+  lines.push(
+    `BT /F2 9 Tf 0.294 0.333 0.388 rg 54 709 Td (Date Issued: ${escapePdfText(issuedDateStr)}) Tj ET`
+  );
 
-  // 5. Issued By and Billed To Blocks
-  lines.push("BT /F1 9 Tf 0.078 0.149 0.247 rg 40 688 Td (ISSUED BY:) Tj ET");
-  lines.push(`BT /F2 9 Tf 0.294 0.333 0.388 rg 40 673 Td (${escapePdfText(business.legalName)}) Tj ET`);
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 40 659 Td (${escapePdfText(business.address)}) Tj ET`);
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 40 645 Td (Tax ID / Reg: ${escapePdfText(business.taxId)}) Tj ET`);
+  // Status pill (emerald background)
+  lines.push("0.91 0.969 0.933 rg 402 702 139 20 re f");
+  lines.push("0.18 0.52 0.34 RG 0.75 w 402 702 139 20 re S");
+  lines.push("BT /F1 8.5 Tf 0.09 0.42 0.25 rg 414 709 Td (PAYMENT SUCCESSFUL) Tj ET");
 
-  lines.push("BT /F1 9 Tf 0.078 0.149 0.247 rg 340 688 Td (BILLED TO:) Tj ET");
-  lines.push(`BT /F2 9 Tf 0.294 0.333 0.388 rg 340 673 Td (${escapePdfText(params.customerName)}) Tj ET`);
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 340 659 Td (${escapePdfText(params.customerEmail)}) Tj ET`);
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 340 645 Td (Reference: ${escapePdfText(params.paymentReference)}) Tj ET`);
+  // 5. Two-Column Party Details (No street address, no Tax ID)
+  lines.push("BT /F1 8.5 Tf 0.784 0.588 0.243 rg 42 668 Td (ISSUED BY) Tj ET");
+  lines.push(
+    `BT /F1 10 Tf 0.078 0.149 0.247 rg 42 652 Td (${escapePdfText(business.legalName)}) Tj ET`
+  );
+  lines.push(
+    `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 42 637 Td (Contact Email: ${escapePdfText(business.financeEmail)}) Tj ET`
+  );
+
+  lines.push("BT /F1 8.5 Tf 0.784 0.588 0.243 rg 325 668 Td (BILLED TO) Tj ET");
+  lines.push(
+    `BT /F1 10 Tf 0.078 0.149 0.247 rg 325 652 Td (${escapePdfText(params.customerName)}) Tj ET`
+  );
+  lines.push(
+    `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 325 637 Td (${escapePdfText(params.customerEmail)}) Tj ET`
+  );
+  lines.push(
+    `BT /F2 8 Tf 0.42 0.45 0.50 rg 325 623 Td (Ref: ${escapePdfText(params.paymentReference)}) Tj ET`
+  );
+
+  // Divider
+  lines.push("0.894 0.875 0.835 RG 0.75 w 42 604 m 553.28 604 l S");
 
   // 6. Items Table Header
-  lines.push("0.078 0.149 0.247 rg 40 600 515 22 re f");
-  lines.push("BT /F1 8.5 Tf 1 1 1 rg 50 607 Td (DELIVERABLE / MILESTONE DESCRIPTION) Tj ET");
-  lines.push("BT /F1 8.5 Tf 1 1 1 rg 390 607 Td (QTY) Tj ET");
-  lines.push("BT /F1 8.5 Tf 1 1 1 rg 460 607 Td (AMOUNT) Tj ET");
+  lines.push("0.078 0.149 0.247 rg 42 570 511.28 24 re f");
+  lines.push("BT /F1 8.5 Tf 1 1 1 rg 54 579 Td (SERVICE / ITEM DESCRIPTION) Tj ET");
+  lines.push("BT /F1 8.5 Tf 1 1 1 rg 390 579 Td (QTY) Tj ET");
+  lines.push("BT /F1 8.5 Tf 1 1 1 rg 462 579 Td (AMOUNT) Tj ET");
 
-  // 7. Table Rows
-  let y = 575;
-  const items = params.items.length > 0 ? params.items : [
-    { description: "Academic Mentoring Scope", quantity: 1, amountMinor: params.amountMinor }
-  ];
+  // 7. Table Rows with clean wrapping
+  let y = 550;
+  const items =
+    params.items.length > 0
+      ? params.items
+      : [{ description: "Academic Advisory Service", quantity: 1, amountMinor: params.amountMinor }];
 
   for (const item of items) {
-    lines.push(`0.894 0.875 0.835 RG 0.5 w 40 ${y - 6} m 555 ${y - 6} l S`);
-    lines.push(`BT /F1 8.5 Tf 0.078 0.149 0.247 rg 50 ${y} Td (${escapePdfText(item.description)}) Tj ET`);
-    lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 395 ${y} Td (${item.quantity}) Tj ET`);
-    lines.push(`BT /F1 8.5 Tf 0.078 0.149 0.247 rg 460 ${y} Td (${escapePdfText(formatMoney(item.amountMinor, params.currency))}) Tj ET`);
-    y -= 28;
+    const descLines = wrapText(item.description, 56);
+    const rowHeight = Math.max(28, descLines.length * 13 + 14);
+
+    // Subtle row border
+    lines.push(`0.894 0.875 0.835 RG 0.5 w 42 ${y - rowHeight + 12} m 553.28 ${y - rowHeight + 12} l S`);
+
+    descLines.forEach((lineText, idx) => {
+      lines.push(
+        `BT /F1 9 Tf 0.078 0.149 0.247 rg 54 ${y - idx * 13} Td (${escapePdfText(lineText)}) Tj ET`
+      );
+    });
+
+    lines.push(
+      `BT /F2 9 Tf 0.294 0.333 0.388 rg 396 ${y} Td (${item.quantity}) Tj ET`
+    );
+    lines.push(
+      `BT /F1 9 Tf 0.078 0.149 0.247 rg 462 ${y} Td (${escapePdfText(formatMoney(item.amountMinor, params.currency))}) Tj ET`
+    );
+
+    y -= rowHeight;
   }
 
   // 8. Total Summary Card
-  lines.push(`0.98 0.973 0.957 rg 340 ${y - 36} 215 32 re f`);
-  lines.push(`0.784 0.588 0.243 RG 1.5 w 340 ${y - 36} 215 32 re S`);
-  lines.push(`BT /F1 11 Tf 0.078 0.149 0.247 rg 355 ${y - 22} Td (TOTAL PAID: ${escapePdfText(totalFormatted)}) Tj ET`);
+  const boxTop = y - 16;
+  lines.push(`0.98 0.973 0.957 rg 325 ${boxTop - 38} 228.28 38 re f`);
+  lines.push(`0.784 0.588 0.243 RG 1.25 w 325 ${boxTop - 38} 228.28 38 re S`);
+  lines.push(`BT /F2 8.5 Tf 0.42 0.45 0.50 rg 340 ${boxTop - 15} Td (TOTAL AMOUNT PAID) Tj ET`);
+  lines.push(
+    `BT /F1 12 Tf 0.078 0.149 0.247 rg 340 ${boxTop - 30} Td (${escapePdfText(totalFormatted)} (${escapePdfText(params.currency)})) Tj ET`
+  );
 
-  // 9. Payment Guarantee Note
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 40 ${y - 80} Td (Payment Method: Authorized electronic card/bank payment via Paystack) Tj ET`);
-  lines.push(`BT /F2 8.5 Tf 0.294 0.333 0.388 rg 40 ${y - 95} Td (Payment Status: Settled. Intellectual property and research authorship remain 100% with the candidate.) Tj ET`);
+  // 9. Confirmation Note
+  const noteY = boxTop - 72;
+  lines.push(
+    `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 42 ${noteY} Td (Payment Method: Electronic Card / Bank Transfer via Paystack) Tj ET`
+  );
+  lines.push(
+    `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 42 ${noteY - 14} Td (This receipt confirms your payment has been received by ${escapePdfText(business.legalName)}.) Tj ET`
+  );
 
-  // 10. Footer Section
-  lines.push("0.894 0.875 0.835 RG 1 w 40 75 m 555 75 l S");
-  lines.push(`BT /F2 7.5 Tf 0.294 0.333 0.388 rg 40 60 Td (${escapePdfText(business.legalName)} | All mentoring adheres to university integrity guidelines.) Tj ET`);
-  lines.push(`BT /F2 7.5 Tf 0.294 0.333 0.388 rg 40 48 Td (Refund Policy: ${escapePdfText(business.refundPolicyUrl)} | Finance: ${escapePdfText(business.financeEmail)}) Tj ET`);
+  // 10. Footer
+  lines.push("0.894 0.875 0.835 RG 0.75 w 42 74 m 553.28 74 l S");
+  lines.push(
+    `BT /F1 8 Tf 0.078 0.149 0.247 rg 42 58 Td (${escapePdfText(business.legalName)}) Tj ET`
+  );
+  lines.push(
+    `BT /F2 7.5 Tf 0.42 0.45 0.50 rg 42 46 Td (Support: ${escapePdfText(business.financeEmail)}  |  Refund Policy: ${escapePdfText(business.refundPolicyUrl)}) Tj ET`
+  );
 
   const streamContent = lines.join("\n");
   const streamLength = Buffer.byteLength(streamContent, "latin1");
@@ -156,4 +230,3 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
 
   return Buffer.from(out, "latin1");
 }
-

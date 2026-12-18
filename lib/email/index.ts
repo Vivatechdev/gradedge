@@ -355,7 +355,7 @@ export async function sendPaymentReceiptEmail({
   const attachments: EmailAttachment[] = [];
   if (pdfBuffer) {
     attachments.push({
-      filename: `GradEdge-Invoice-${invoiceNumber}.pdf`,
+      filename: `GradEdge-Receipt-${invoiceNumber}.pdf`,
       content: Buffer.from(pdfBuffer).toString("base64"),
       isBase64: true,
     });
