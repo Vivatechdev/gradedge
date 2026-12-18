@@ -30,6 +30,11 @@ export interface InvoicePdfParams {
 function escapePdfText(str: string): string {
   if (!str) return "";
   return str
+    .replace(/\u20A6/g, "NGN ")
+    .replace(/[\u2014\u2013]/g, "-")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[^\x20-\x7E]/g, " ")
     .replace(/\\/g, "\\\\")
     .replace(/\(/g, "\\(")
     .replace(/\)/g, "\\)");
@@ -123,13 +128,13 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
   lines.push(`BT /F2 7.5 Tf 0.294 0.333 0.388 rg 40 48 Td (Refund Policy: ${escapePdfText(business.refundPolicyUrl)} | Finance: ${escapePdfText(business.financeEmail)}) Tj ET`);
 
   const streamContent = lines.join("\n");
-  const streamLength = Buffer.byteLength(streamContent);
+  const streamLength = Buffer.byteLength(streamContent, "latin1");
 
   let out = "%PDF-1.4\n";
   const offsets: number[] = [];
 
   function addObj(str: string) {
-    offsets.push(Buffer.byteLength(out));
+    offsets.push(Buffer.byteLength(out, "latin1"));
     out += str + "\n";
   }
 
@@ -142,13 +147,13 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
   addObj("5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj");
   addObj("6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj");
 
-  const xrefOffset = Buffer.byteLength(out);
+  const xrefOffset = Buffer.byteLength(out, "latin1");
   out += `xref\n0 ${offsets.length + 1}\n0000000000 65535 f \n`;
   for (const off of offsets) {
     out += `${off.toString().padStart(10, "0")} 00000 n \n`;
   }
-  out += `trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+  out += `trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
 
-  return Buffer.from(out, "utf-8");
+  return Buffer.from(out, "latin1");
 }
 

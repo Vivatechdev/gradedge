@@ -26,6 +26,7 @@ export type { EmailTemplateKey, TemplateConfig };
 export interface EmailAttachment {
   filename: string;
   content: string; // base64 or utf8 string
+  isBase64?: boolean;
 }
 
 export interface SendEmailOptions {
@@ -83,10 +84,19 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailRes
     };
 
     if (options.attachments && options.attachments.length > 0) {
-      payload.attachments = options.attachments.map((att) => ({
-        filename: att.filename,
-        content: att.content.startsWith("data:") ? att.content : Buffer.from(att.content).toString("base64"),
-      }));
+      payload.attachments = options.attachments.map((att) => {
+        let base64Content = att.content;
+        if (att.content.startsWith("data:")) {
+          const commaIdx = att.content.indexOf(",");
+          base64Content = commaIdx >= 0 ? att.content.slice(commaIdx + 1) : att.content;
+        } else if (!att.isBase64) {
+          base64Content = Buffer.from(att.content).toString("base64");
+        }
+        return {
+          filename: att.filename,
+          content: base64Content,
+        };
+      });
     }
 
     const res = await fetch("https://api.resend.com/emails", {
@@ -180,6 +190,7 @@ export async function sendBookingConfirmationEmail({
     attachments.push({
       filename: "gradedge-consultation.ics",
       content: Buffer.from(icsContent).toString("base64"),
+      isBase64: true,
     });
   }
 
@@ -346,6 +357,7 @@ export async function sendPaymentReceiptEmail({
     attachments.push({
       filename: `GradEdge-Invoice-${invoiceNumber}.pdf`,
       content: Buffer.from(pdfBuffer).toString("base64"),
+      isBase64: true,
     });
   }
 
