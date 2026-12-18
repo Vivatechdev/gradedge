@@ -367,9 +367,13 @@ export async function createPaymentRecord({
 export async function processPaymentSuccess({
   providerReference,
   rawPayload,
+  verifiedAmountMinor,
+  verifiedCurrency,
 }: {
   providerReference: string;
   rawPayload?: Record<string, unknown>;
+  verifiedAmountMinor?: number;
+  verifiedCurrency?: string;
 }) {
   const supabase = createServiceRoleClient();
 
@@ -387,6 +391,29 @@ export async function processPaymentSuccess({
   // IDEMPOTENCY CHECK: If already succeeded, return immediately
   if (payment.status === "succeeded") {
     return { success: true, payment, idempotent: true };
+  }
+
+  // SECURITY CHECK: Verify settled amount and currency match the initiated payment record
+  const payloadAmount =
+    typeof verifiedAmountMinor === "number"
+      ? verifiedAmountMinor
+      : typeof (rawPayload as any)?.amount === "number"
+        ? Number((rawPayload as any).amount)
+        : null;
+  const payloadCurrency = (
+    verifiedCurrency ||
+    (typeof (rawPayload as any)?.currency === "string" ? String((rawPayload as any).currency) : "")
+  ).toUpperCase();
+
+  if (payloadAmount !== null && payloadAmount < Number(payment.amount_minor)) {
+    throw new Error(
+      `Payment amount mismatch for ${providerReference}: settled ${payloadAmount}, expected ${payment.amount_minor}.`
+    );
+  }
+  if (payloadCurrency && payloadCurrency !== String(payment.currency).toUpperCase()) {
+    throw new Error(
+      `Payment currency mismatch for ${providerReference}: settled ${payloadCurrency}, expected ${payment.currency}.`
+    );
   }
 
   const now = new Date().toISOString();

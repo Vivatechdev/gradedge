@@ -31,6 +31,8 @@ export async function GET(req: Request) {
       const processResult = await processPaymentSuccess({
         providerReference: reference,
         rawPayload: verification.rawPayload,
+        verifiedAmountMinor: verification.amountMinor,
+        verifiedCurrency: verification.currency,
       });
 
       return NextResponse.json({

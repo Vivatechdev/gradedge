@@ -12,7 +12,7 @@ export default function PublicLayout({
     <div className="min-h-screen flex flex-col bg-paper text-tone-body tone-paper" data-tone="paper">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c") }}
       />
       <PublicHeader />
       <main id="main-content" className="flex-1">

@@ -6,8 +6,24 @@ const ALLOWED_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/svg+xml",
 ]);
+
+function hasValidImageMagicBytes(buf: Buffer, mimeType: string): boolean {
+  if (buf.length < 12) return false;
+  if (mimeType === "image/jpeg") {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (mimeType === "image/png") {
+    return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  }
+  if (mimeType === "image/webp") {
+    return (
+      buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buf.subarray(8, 12).toString("ascii") === "WEBP"
+    );
+  }
+  return false;
+}
 
 export async function POST(req: Request) {
   try {
@@ -21,7 +37,7 @@ export async function POST(req: Request) {
 
     if (!ALLOWED_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "Unsupported image format. Use JPEG, PNG, WebP, or SVG." },
+        { error: "Unsupported image format. Use JPEG, PNG, or WebP." },
         { status: 400 }
       );
     }
@@ -43,6 +59,13 @@ export async function POST(req: Request) {
 
     const supabase = createServiceRoleClient();
     const buffer = Buffer.from(await file.arrayBuffer());
+
+    if (!hasValidImageMagicBytes(buffer, file.type)) {
+      return NextResponse.json(
+        { error: "File contents do not match the declared image format." },
+        { status: 400 }
+      );
+    }
 
     const { error: uploadError } = await supabase.storage
       .from("blog-media")

@@ -132,7 +132,8 @@ const FALLBACK_SUBJECTS = [
 ];
 
 export async function GET(request: NextRequest) {
-  const q = (request.nextUrl.searchParams.get("q") ?? "").trim();
+  const rawQ = (request.nextUrl.searchParams.get("q") ?? "").trim();
+  const q = rawQ.replace(/[,().%\\]/g, " ").trim();
   const empty = { pages: [], services: [], subjects: [], posts: [], faqs: [], total: 0 };
   if (!q || q.length < 2) return NextResponse.json(empty);
 
