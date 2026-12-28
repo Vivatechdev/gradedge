@@ -1,9 +1,3 @@
--- ============================================================================
--- Migration: Stage 10 Shared Systems (Cron Runs, Integrity Flags, Notifications, Email Settings)
--- File: 20261104000006_stage10_shared_systems.sql
--- ============================================================================
-
--- 1. CRON RUNS TABLE
 CREATE TABLE IF NOT EXISTS public.cron_runs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   job_name TEXT NOT NULL,
@@ -21,7 +15,6 @@ CREATE INDEX IF NOT EXISTS idx_cron_runs_status ON public.cron_runs(status);
 
 ALTER TABLE public.cron_runs ENABLE ROW LEVEL SECURITY;
 
--- Admins can view cron runs
 DROP POLICY IF EXISTS "Admins can view cron runs" ON public.cron_runs;
 CREATE POLICY "Admins can view cron runs" ON public.cron_runs
   FOR SELECT
@@ -34,36 +27,34 @@ CREATE POLICY "Admins can view cron runs" ON public.cron_runs
     )
   );
 
--- 2. INTEGRITY FLAGS EXTENSION FOR MESSAGING
--- Allow integrity flags to be attached to messages and threads directly
 ALTER TABLE public.integrity_flags ALTER COLUMN project_id DROP NOT NULL;
 
-DO $$ 
-BEGIN 
+DO $$
+BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM information_schema.columns 
-    WHERE table_schema = 'public' 
-    AND table_name = 'integrity_flags' 
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+    AND table_name = 'integrity_flags'
     AND column_name = 'message_id'
-  ) THEN 
+  ) THEN
     ALTER TABLE public.integrity_flags ADD COLUMN message_id UUID REFERENCES public.messages(id) ON DELETE SET NULL;
   END IF;
 
   IF NOT EXISTS (
-    SELECT 1 FROM information_schema.columns 
-    WHERE table_schema = 'public' 
-    AND table_name = 'integrity_flags' 
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+    AND table_name = 'integrity_flags'
     AND column_name = 'thread_id'
-  ) THEN 
+  ) THEN
     ALTER TABLE public.integrity_flags ADD COLUMN thread_id UUID REFERENCES public.message_threads(id) ON DELETE SET NULL;
   END IF;
 
   IF NOT EXISTS (
-    SELECT 1 FROM information_schema.columns 
-    WHERE table_schema = 'public' 
-    AND table_name = 'integrity_flags' 
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+    AND table_name = 'integrity_flags'
     AND column_name = 'message_excerpt'
-  ) THEN 
+  ) THEN
     ALTER TABLE public.integrity_flags ADD COLUMN message_excerpt TEXT;
   END IF;
 END $$;
@@ -71,21 +62,18 @@ END $$;
 CREATE INDEX IF NOT EXISTS idx_integrity_flags_message ON public.integrity_flags(message_id);
 CREATE INDEX IF NOT EXISTS idx_integrity_flags_thread ON public.integrity_flags(thread_id);
 
--- RLS: Authenticated users can raise integrity flags
 DROP POLICY IF EXISTS "Users can raise integrity flags" ON public.integrity_flags;
 CREATE POLICY "Users can raise integrity flags" ON public.integrity_flags
   FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = raised_by);
 
--- 3. NOTIFICATIONS REALTIME PUBLICATION
--- Ensure notifications table is part of the supabase_realtime publication
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_publication_tables 
-    WHERE pubname = 'supabase_realtime' 
-    AND schemaname = 'public' 
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+    AND schemaname = 'public'
     AND tablename = 'notifications'
   ) THEN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.notifications;
@@ -94,13 +82,12 @@ EXCEPTION
   WHEN undefined_object THEN NULL;
 END $$;
 
--- 4. MESSAGES REALTIME PUBLICATION
 DO $$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_publication_tables 
-    WHERE pubname = 'supabase_realtime' 
-    AND schemaname = 'public' 
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+    AND schemaname = 'public'
     AND tablename = 'messages'
   ) THEN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.messages;
@@ -109,9 +96,8 @@ EXCEPTION
   WHEN undefined_object THEN NULL;
 END $$;
 
--- 5. INITIAL SETTINGS SEED FOR EMAIL CUSTOMIZATION & RESPONSE WINDOWS
 INSERT INTO public.settings (key, value, updated_at)
-VALUES 
+VALUES
   ('mentor_response_window', '"24 business hours (Monday–Friday, 9:00 AM – 6:00 PM)"'::jsonb, now()),
   ('email_templates', '{
     "welcome": {
@@ -133,4 +119,3 @@ VALUES
   }'::jsonb, now())
 ON CONFLICT (key) DO UPDATE
 SET value = EXCLUDED.value, updated_at = now();
-

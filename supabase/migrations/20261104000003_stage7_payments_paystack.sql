@@ -1,8 +1,3 @@
--- ==============================================================================
--- MIGRATION: Stage 7 - Payments with Paystack, Invoicing & Subscriptions
--- ==============================================================================
-
--- 1. ENHANCE PAYMENTS TABLE
 ALTER TABLE public.payments
   ADD COLUMN IF NOT EXISTS customer_email text,
   ADD COLUMN IF NOT EXISTS customer_name text,
@@ -13,7 +8,6 @@ ALTER TABLE public.payments
 CREATE INDEX IF NOT EXISTS idx_payments_status ON public.payments(status);
 CREATE INDEX IF NOT EXISTS idx_payments_created_at ON public.payments(created_at DESC);
 
--- 2. ENHANCE INVOICES TABLE
 ALTER TABLE public.invoices
   ADD COLUMN IF NOT EXISTS currency text NOT NULL DEFAULT 'USD',
   ADD COLUMN IF NOT EXISTS amount_minor bigint NOT NULL DEFAULT 0,
@@ -21,7 +15,6 @@ ALTER TABLE public.invoices
   ADD COLUMN IF NOT EXISTS customer_email text,
   ADD COLUMN IF NOT EXISTS items jsonb NOT NULL DEFAULT '[]'::jsonb;
 
--- 3. SEED BUSINESS DETAILS IN SETTINGS FOR INVOICING
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('business_legal_name', '"GradEdge Academic Solutions Ltd"'::jsonb, now()),
@@ -33,14 +26,13 @@ VALUES
 ON CONFLICT (key) DO UPDATE
   SET value = EXCLUDED.value, updated_at = now();
 
--- 4. SEED STANDARD MEMBERSHIP PLANS IF NOT PRESENT
 INSERT INTO public.membership_plans (id, name, description, price_minor, currency, interval, perks, is_active)
 VALUES
   (
     '00000000-0000-0000-0001-000000000001',
     'Scholar Membership (USD)',
     'Continuous monthly dissertation coaching, weekly written critique, and priority advisor access.',
-    9500, -- $95.00 in minor units (cents)
+    9500,
     'USD',
     'month',
     ARRAY['Up to 2 written draft critiques per month', 'Dedicated discipline advisor', 'Monthly 60-minute methodology call', 'Private workspace and code repo audit'],
@@ -50,7 +42,7 @@ VALUES
     '00000000-0000-0000-0001-000000000002',
     'Scholar Membership (NGN)',
     'Continuous monthly dissertation coaching, weekly written critique, and priority advisor access.',
-    4500000, -- ₦45,000.00 in minor units (kobo)
+    4500000,
     'NGN',
     'month',
     ARRAY['Up to 2 written draft critiques per month', 'Dedicated discipline advisor', 'Monthly 60-minute methodology call', 'Private workspace and code repo audit'],
@@ -60,7 +52,7 @@ VALUES
     '00000000-0000-0000-0001-000000000003',
     'Doctoral Fellow Membership (USD)',
     'Intensive dissertation completion suite with bi-weekly live coaching and unlimited syntax audits.',
-    18000, -- $180.00 in minor units (cents)
+    18000,
     'USD',
     'month',
     ARRAY['Bi-weekly 60-minute video coaching calls', 'Line-level developmental review across all chapters', 'Statistical syntax auditing (R, Python, SPSS, Stata)', 'Pre-defense mock examination clearance'],
@@ -70,7 +62,7 @@ VALUES
     '00000000-0000-0000-0001-000000000004',
     'Doctoral Fellow Membership (NGN)',
     'Intensive dissertation completion suite with bi-weekly live coaching and unlimited syntax audits.',
-    8500000, -- ₦85,000.00 in minor units (kobo)
+    8500000,
     'NGN',
     'month',
     ARRAY['Bi-weekly 60-minute video coaching calls', 'Line-level developmental review across all chapters', 'Statistical syntax auditing (R, Python, SPSS, Stata)', 'Pre-defense mock examination clearance'],
@@ -78,9 +70,6 @@ VALUES
   )
 ON CONFLICT (id) DO NOTHING;
 
--- 5. RLS POLICIES FOR PAYMENTS AND INVOICES
-
--- Payments: Students view their own payments
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -94,7 +83,6 @@ BEGIN
   END IF;
 END $$;
 
--- Invoices: Students view invoices linked to their payments
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -113,7 +101,6 @@ BEGIN
   END IF;
 END $$;
 
--- Service role full access on payments and invoices
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -142,8 +129,6 @@ BEGIN
   END IF;
 END $$;
 
-
--- 6. STORAGE POLICIES FOR INVOICES BUCKET
 DO $$
 BEGIN
   IF NOT EXISTS (

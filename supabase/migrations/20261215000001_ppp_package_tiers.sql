@@ -1,15 +1,10 @@
--- ============================================================================
--- Migration: Align Service Package Tiers with PPP Dual Pricing
--- Updates public.packages and public.prices for all 25 service package tiers.
--- ============================================================================
-
-UPDATE public.packages SET price_minor = 28000, currency = 'USD' WHERE id = '98c9be56-ec2b-498d-bc6d-f77753507f80'; -- Single Chapter Intensive Review ($280)
-UPDATE public.packages SET price_minor = 40500, currency = 'USD' WHERE id = '32c107cd-fd82-44c8-b1a7-a21d08d1c2a9'; -- Three-Chapter Core Pathway ($405)
-UPDATE public.packages SET price_minor = 50500, currency = 'USD' WHERE id = '09109cf2-9861-4115-88fc-f389fdf61273'; -- Full Dissertation Mentorship ($505)
-UPDATE public.packages SET price_minor = 15000, currency = 'USD' WHERE id = '7ddd7d82-6aaf-4bf7-9e52-d403174a443b'; -- Model Specification & Syntax Review ($150)
-UPDATE public.packages SET price_minor = 22000, currency = 'USD' WHERE id = 'c59694d5-31cf-44a8-8b35-310b507e17b2'; -- Complete Statistical Audit & Results Structuring ($220)
-UPDATE public.packages SET price_minor = 12000, currency = 'USD' WHERE id = 'd50fc022-44ec-40a1-9296-104daa31d538'; -- Standard Chapter Proofreading ($120)
-UPDATE public.packages SET price_minor = 17500, currency = 'USD' WHERE id = 'b68c4748-c180-4e47-9e4f-0a63be3601c2'; -- Full Dissertation Substantive Edit ($175)
+UPDATE public.packages SET price_minor = 28000, currency = 'USD' WHERE id = '98c9be56-ec2b-498d-bc6d-f77753507f80';
+UPDATE public.packages SET price_minor = 40500, currency = 'USD' WHERE id = '32c107cd-fd82-44c8-b1a7-a21d08d1c2a9';
+UPDATE public.packages SET price_minor = 50500, currency = 'USD' WHERE id = '09109cf2-9861-4115-88fc-f389fdf61273';
+UPDATE public.packages SET price_minor = 15000, currency = 'USD' WHERE id = '7ddd7d82-6aaf-4bf7-9e52-d403174a443b';
+UPDATE public.packages SET price_minor = 22000, currency = 'USD' WHERE id = 'c59694d5-31cf-44a8-8b35-310b507e17b2';
+UPDATE public.packages SET price_minor = 12000, currency = 'USD' WHERE id = 'd50fc022-44ec-40a1-9296-104daa31d538';
+UPDATE public.packages SET price_minor = 17500, currency = 'USD' WHERE id = 'b68c4748-c180-4e47-9e4f-0a63be3601c2';
 
 INSERT INTO public.prices (item_id, item_type, currency, amount_minor) VALUES
   ('mentoring-single-chapter', 'service_package', 'NGN', 18000000),
@@ -65,4 +60,3 @@ INSERT INTO public.prices (item_id, item_type, currency, amount_minor) VALUES
 ON CONFLICT (item_id, currency) DO UPDATE SET
   item_type = EXCLUDED.item_type,
   amount_minor = EXCLUDED.amount_minor;
-

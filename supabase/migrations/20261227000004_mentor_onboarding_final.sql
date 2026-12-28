@@ -1,10 +1,3 @@
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Final Part - M3)
--- Private mentor profiles, encrypted payout accounts, probation & directory,
--- reminder idempotency, privacy anonymisation/legal hold, and full email templates.
--- ==============================================================================
-
--- 1. EXTEND MENTORS TABLE (Strictly private; never publicly exposed)
 ALTER TABLE public.mentors
   ADD COLUMN IF NOT EXISTS application_id uuid REFERENCES public.mentor_applications(id) ON DELETE SET NULL,
   ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'probation' CHECK (status IN ('probation', 'active', 'paused', 'offboarded')),
@@ -43,7 +36,6 @@ CREATE POLICY "Mentors update own profile and admins manage all"
   USING (profile_id = (SELECT auth.uid()) OR public.is_admin())
   WITH CHECK (profile_id = (SELECT auth.uid()) OR public.is_admin());
 
--- 2. ENCRYPTED MENTOR PAYOUT ACCOUNTS (Only last4 stored in plaintext)
 CREATE TABLE IF NOT EXISTS public.mentor_payout_accounts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   mentor_id uuid NOT NULL UNIQUE REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -78,7 +70,6 @@ CREATE POLICY "Mentors upsert own payout account and admins manage all"
   USING (mentor_id = (SELECT auth.uid()) OR public.is_admin())
   WITH CHECK (mentor_id = (SELECT auth.uid()) OR public.is_admin());
 
--- 3. EXTEND MENTOR_APPLICATIONS FOR PROFILE APPROVAL, REMINDERS & PRIVACY RETENTION
 ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS profile_headline text NOT NULL DEFAULT '',
   ADD COLUMN IF NOT EXISTS profile_bio text NOT NULL DEFAULT '',
@@ -97,7 +88,6 @@ CREATE INDEX IF NOT EXISTS idx_mentor_apps_deletion_req
   ON public.mentor_applications(deletion_requested_at)
   WHERE deletion_requested_at IS NOT NULL AND legal_hold = false;
 
--- 4. SEED COMPLETE EMAIL TEMPLATES (Plain, warm wording, zero em dashes)
 INSERT INTO public.mentor_email_templates (template_key, name, subject, body_html)
 VALUES
   ('verify_email', 'Verify Your Email', 'Verify your email for GradEdge', '<p>Hello {{name}},</p><p>Please verify your email address to continue your GradEdge mentor application.</p>'),
@@ -115,10 +105,8 @@ VALUES
   ('mentor_welcome', 'Welcome to GradEdge', 'Welcome to GradEdge, your mentor portal is active', '<p>Hello {{name}},</p><p>Welcome to GradEdge! Your mentor account is now active in its {{probation_days}}-day probation period. You can sign in to your mentor portal anytime.</p>')
 ON CONFLICT (template_key) DO NOTHING;
 
--- Update existing templates to ensure zero em dashes
 UPDATE public.mentor_email_templates
 SET
   subject = REPLACE(subject, '—', ','),
   body_html = REPLACE(body_html, '—', ',')
 WHERE subject LIKE '%—%' OR body_html LIKE '%—%';
-

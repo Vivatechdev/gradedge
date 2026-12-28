@@ -1,10 +1,3 @@
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Part 1)
--- Roles, Settings, Mentor Applications, Documents, Answers, Referees, Events,
--- Flags, Email Log, Private Storage Buckets, and RLS Policies.
--- ==============================================================================
-
--- 1. MULTI-ROLE SUPPORT (user_roles)
 CREATE TABLE IF NOT EXISTS public.user_roles (
   user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   role text NOT NULL CHECK (role IN ('student', 'applicant', 'mentor', 'admin')),
@@ -39,7 +32,6 @@ AS $$
   );
 $$;
 
--- 2. ADMIN SETTINGS DEFAULTS FOR MENTOR ONBOARDING
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('mentor_share_percent', '70'::jsonb, now()),
@@ -50,7 +42,6 @@ VALUES
   ('application_expiry_days', '30'::jsonb, now())
 ON CONFLICT (key) DO NOTHING;
 
--- 3. MENTOR APPLICATIONS
 CREATE TABLE IF NOT EXISTS public.mentor_applications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -134,7 +125,6 @@ CREATE POLICY "Applicants update own draft mentor_applications"
   USING (user_id = auth.uid() OR public.is_admin())
   WITH CHECK (user_id = auth.uid() OR public.is_admin());
 
--- 4. APPLICATION QUALIFICATIONS (extra degrees)
 CREATE TABLE IF NOT EXISTS public.application_qualifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -165,7 +155,6 @@ CREATE POLICY "Applicants manage own application_qualifications"
     )
   );
 
--- 5. APPLICATION DOCUMENTS (degree_certificate, cv)
 CREATE TABLE IF NOT EXISTS public.application_documents (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -198,7 +187,6 @@ CREATE POLICY "Applicants manage own application_documents"
     )
   );
 
--- 6. APPLICATION ANSWERS (4 scenario questions + reviewer scoring)
 CREATE TABLE IF NOT EXISTS public.application_answers (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -232,7 +220,6 @@ CREATE POLICY "Applicants manage own application_answers"
     )
   );
 
--- 7. APPLICATION REFEREES (NEVER EMAILED)
 CREATE TABLE IF NOT EXISTS public.application_referees (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -263,7 +250,6 @@ CREATE POLICY "Applicants manage own application_referees"
     )
   );
 
--- 8. APPLICATION EVENTS (timeline)
 CREATE TABLE IF NOT EXISTS public.application_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -296,7 +282,6 @@ CREATE POLICY "Applicants insert own application_events"
     )
   );
 
--- 9. APPLICATION FLAGS (duplicate/fraud flags — admin only)
 CREATE TABLE IF NOT EXISTS public.application_flags (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -316,7 +301,6 @@ CREATE POLICY "Admins manage application_flags"
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- 10. EMAIL LOG (audit trail of outgoing emails — never referees)
 CREATE TABLE IF NOT EXISTS public.email_log (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   recipient text NOT NULL,
@@ -335,7 +319,6 @@ CREATE POLICY "Admins read email_log"
   TO authenticated
   USING (public.is_admin());
 
--- 11. PRIVATE STORAGE BUCKETS (application-docs & id-verification)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
   (
@@ -378,4 +361,3 @@ CREATE POLICY "Admins manage id-verification objects"
   TO authenticated
   USING (bucket_id = 'id-verification' AND public.is_admin())
   WITH CHECK (bucket_id = 'id-verification' AND public.is_admin());
-

@@ -1,14 +1,3 @@
--- ==============================================================================
--- GRADEDGE CONSOLIDATED PENDING MIGRATIONS (IDEMPOTENT)
--- Paste this entire file into Supabase Dashboard -> SQL Editor -> Run.
--- ==============================================================================
-
-
--- >>> supabase/migrations/20261227000005_ensure_audit_logs_and_helpers.sql
--- ==============================================================================
--- MIGRATION: Ensure helper functions (is_admin, handle_updated_at) and audit_logs
--- ==============================================================================
-
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -51,22 +40,12 @@ CREATE POLICY "Admins manage audit_logs"
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
-
--- >>> supabase/migrations/20261227000001_require_student_id_for_consultations.sql
--- ==============================================================================
--- MIGRATION: Require authenticated student_id for new free consultation bookings
--- Keeps existing guest bookings readable by admins without deleting them.
--- ==============================================================================
-
--- 1. Add configurable free consultation limit per account (default 2)
 ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS max_free_calls integer NOT NULL DEFAULT 2;
 
--- 2. Add optional deadline field to bookings
 ALTER TABLE public.bookings
   ADD COLUMN IF NOT EXISTS deadline text;
 
--- 3. Enforce student_id on all new/updated consultation bookings without failing on legacy guest rows
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -78,7 +57,6 @@ BEGIN
   END IF;
 END $$;
 
--- 4. Replace public insert RLS policy with authenticated-only insert
 DROP POLICY IF EXISTS "Public insert for consultation bookings" ON public.bookings;
 
 DO $$
@@ -94,16 +72,6 @@ CREATE POLICY "Authenticated users insert own consultation bookings" ON public.b
   END IF;
 END $$;
 
-
-
--- >>> supabase/migrations/20261227000002_mentor_onboarding_part1.sql
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Part 1)
--- Roles, Settings, Mentor Applications, Documents, Answers, Referees, Events,
--- Flags, Email Log, Private Storage Buckets, and RLS Policies.
--- ==============================================================================
-
--- 1. MULTI-ROLE SUPPORT (user_roles)
 CREATE TABLE IF NOT EXISTS public.user_roles (
   user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   role text NOT NULL CHECK (role IN ('student', 'applicant', 'mentor', 'admin')),
@@ -138,7 +106,6 @@ AS $$
   );
 $$;
 
--- 2. ADMIN SETTINGS DEFAULTS FOR MENTOR ONBOARDING
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('mentor_share_percent', '70'::jsonb, now()),
@@ -149,7 +116,6 @@ VALUES
   ('application_expiry_days', '30'::jsonb, now())
 ON CONFLICT (key) DO NOTHING;
 
--- 3. MENTOR APPLICATIONS
 CREATE TABLE IF NOT EXISTS public.mentor_applications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -233,7 +199,6 @@ CREATE POLICY "Applicants update own draft mentor_applications" ON public.mentor
   USING (user_id = auth.uid() OR public.is_admin())
   WITH CHECK (user_id = auth.uid() OR public.is_admin());
 
--- 4. APPLICATION QUALIFICATIONS (extra degrees)
 CREATE TABLE IF NOT EXISTS public.application_qualifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -264,7 +229,6 @@ CREATE POLICY "Applicants manage own application_qualifications" ON public.appli
     )
   );
 
--- 5. APPLICATION DOCUMENTS (degree_certificate, cv)
 CREATE TABLE IF NOT EXISTS public.application_documents (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -297,7 +261,6 @@ CREATE POLICY "Applicants manage own application_documents" ON public.applicatio
     )
   );
 
--- 6. APPLICATION ANSWERS (4 scenario questions + reviewer scoring)
 CREATE TABLE IF NOT EXISTS public.application_answers (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -331,7 +294,6 @@ CREATE POLICY "Applicants manage own application_answers" ON public.application_
     )
   );
 
--- 7. APPLICATION REFEREES (NEVER EMAILED)
 CREATE TABLE IF NOT EXISTS public.application_referees (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -362,7 +324,6 @@ CREATE POLICY "Applicants manage own application_referees" ON public.application
     )
   );
 
--- 8. APPLICATION EVENTS (timeline)
 CREATE TABLE IF NOT EXISTS public.application_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -395,7 +356,6 @@ CREATE POLICY "Applicants insert own application_events" ON public.application_e
     )
   );
 
--- 9. APPLICATION FLAGS (duplicate/fraud flags — admin only)
 CREATE TABLE IF NOT EXISTS public.application_flags (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -415,7 +375,6 @@ CREATE POLICY "Admins manage application_flags" ON public.application_flags FOR 
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- 10. EMAIL LOG (audit trail of outgoing emails — never referees)
 CREATE TABLE IF NOT EXISTS public.email_log (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   recipient text NOT NULL,
@@ -434,7 +393,6 @@ CREATE POLICY "Admins read email_log" ON public.email_log FOR SELECT
   TO authenticated
   USING (public.is_admin());
 
--- 11. PRIVATE STORAGE BUCKETS (application-docs & id-verification)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
   (
@@ -478,16 +436,6 @@ CREATE POLICY "Admins manage id-verification objects" ON storage.objects FOR ALL
   USING (bucket_id = 'id-verification' AND public.is_admin())
   WITH CHECK (bucket_id = 'id-verification' AND public.is_admin());
 
-
-
--- >>> supabase/migrations/20261227000003_mentor_onboarding_part2.sql
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Part 2)
--- Status Portal, Admin Pipeline, ID Verification (no ID numbers), Versioned
--- Agreements, Training Modules & Quiz, Editable Email Templates, Invites.
--- ==============================================================================
-
--- 1. EXTEND MENTOR_APPLICATIONS FOR M2
 ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS invite_token text,
   ADD COLUMN IF NOT EXISTS invited_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
@@ -517,7 +465,6 @@ ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS internal_notes text NOT NULL DEFAULT '',
   ADD COLUMN IF NOT EXISTS scenario_score_avg numeric(3,2);
 
--- Performance indexes for fast filtering/pagination with thousands of rows
 CREATE INDEX IF NOT EXISTS idx_mentor_apps_status_submitted
   ON public.mentor_applications(status, submitted_at DESC NULLS LAST, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_mentor_apps_country
@@ -529,13 +476,11 @@ CREATE INDEX IF NOT EXISTS idx_mentor_apps_disciplines_gin
 CREATE UNIQUE INDEX IF NOT EXISTS idx_mentor_apps_invite_token
   ON public.mentor_applications(invite_token) WHERE invite_token IS NOT NULL;
 
--- 2. ADDITIONAL ADMIN SETTINGS
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('payout_schedule_text', '"Bi-weekly on the 1st and 15th of each month"'::jsonb, now())
 ON CONFLICT (key) DO NOTHING;
 
--- 3. APPLICATION MESSAGES (admin <-> applicant info_needed thread)
 CREATE TABLE IF NOT EXISTS public.application_messages (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -569,7 +514,6 @@ CREATE POLICY "Applicants and admins insert application_messages" ON public.appl
     )
   );
 
--- 4. ID VERIFICATIONS (NEVER stores ID number)
 CREATE TABLE IF NOT EXISTS public.application_id_verifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -621,7 +565,6 @@ CREATE POLICY "Admins update id verifications" ON public.application_id_verifica
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- Storage policies for id-verification bucket (shortlisted applicants upload own folder; admin manages all)
 DROP POLICY IF EXISTS "Shortlisted applicants upload own id-verification" ON storage.objects;
 CREATE POLICY "Shortlisted applicants upload own id-verification" ON storage.objects FOR INSERT
   TO authenticated
@@ -643,7 +586,6 @@ CREATE POLICY "Applicants read own id-verification objects" ON storage.objects F
     AND ((storage.foldername(name))[1] = (SELECT auth.uid())::text OR public.is_admin())
   );
 
--- Allow applicants to read own email_log entries linked to their application
 DROP POLICY IF EXISTS "Applicants read own application email_log" ON public.email_log;
 CREATE POLICY "Applicants read own application email_log" ON public.email_log FOR SELECT
   TO authenticated
@@ -655,7 +597,6 @@ CREATE POLICY "Applicants read own application email_log" ON public.email_log FO
     )
   );
 
--- 5. VERSIONED MENTOR AGREEMENTS
 CREATE TABLE IF NOT EXISTS public.mentor_agreements (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   version text NOT NULL UNIQUE,
@@ -691,7 +632,6 @@ VALUES (
 )
 ON CONFLICT (version) DO NOTHING;
 
--- 6. TRAINING MODULES, QUIZ QUESTIONS, PROGRESS & ATTEMPTS
 CREATE TABLE IF NOT EXISTS public.mentor_training_modules (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
@@ -798,7 +738,6 @@ CREATE POLICY "Applicants insert own quiz attempts" ON public.mentor_quiz_attemp
     )
   );
 
--- Seed 4 Training Modules
 INSERT INTO public.mentor_training_modules (slug, title, sort_order, body_markdown)
 VALUES
   (
@@ -827,7 +766,6 @@ VALUES
   )
 ON CONFLICT (slug) DO NOTHING;
 
--- Seed 12 Quiz Questions (3 per module)
 INSERT INTO public.mentor_quiz_questions (module_id, sort_order, question, options, correct_index, explanation)
 SELECT m.id, q.sort_order, q.question, q.options::jsonb, q.correct_index, q.explanation
 FROM public.mentor_training_modules m
@@ -852,7 +790,6 @@ WHERE NOT EXISTS (
   WHERE existing.module_id = m.id AND existing.sort_order = q.sort_order
 );
 
--- 7. EDITABLE EMAIL TEMPLATES FOR MENTOR ONBOARDING
 CREATE TABLE IF NOT EXISTS public.mentor_email_templates (
   template_key text PRIMARY KEY,
   name text NOT NULL,
@@ -886,16 +823,6 @@ VALUES
   ('mentor_invited', 'Invited to Apply as Mentor', 'Invitation to join GradEdge as an Academic Mentor', '<p>Dear {{name}},</p><p>You have been invited to join GradEdge as an Academic Mentor. Use your personal invite link to review your pre-approved steps and complete onboarding: {{invite_link}}</p>')
 ON CONFLICT (template_key) DO NOTHING;
 
-
-
--- >>> supabase/migrations/20261227000004_mentor_onboarding_final.sql
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Final Part - M3)
--- Private mentor profiles, encrypted payout accounts, probation & directory,
--- reminder idempotency, privacy anonymisation/legal hold, and full email templates.
--- ==============================================================================
-
--- 1. EXTEND MENTORS TABLE (Strictly private; never publicly exposed)
 ALTER TABLE public.mentors
   ADD COLUMN IF NOT EXISTS application_id uuid REFERENCES public.mentor_applications(id) ON DELETE SET NULL,
   ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'probation' CHECK (status IN ('probation', 'active', 'paused', 'offboarded')),
@@ -934,7 +861,6 @@ CREATE POLICY "Mentors update own profile and admins manage all"
   USING (profile_id = (SELECT auth.uid()) OR public.is_admin())
   WITH CHECK (profile_id = (SELECT auth.uid()) OR public.is_admin());
 
--- 2. ENCRYPTED MENTOR PAYOUT ACCOUNTS (Only last4 stored in plaintext)
 CREATE TABLE IF NOT EXISTS public.mentor_payout_accounts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   mentor_id uuid NOT NULL UNIQUE REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -969,7 +895,6 @@ CREATE POLICY "Mentors upsert own payout account and admins manage all" ON publi
   USING (mentor_id = (SELECT auth.uid()) OR public.is_admin())
   WITH CHECK (mentor_id = (SELECT auth.uid()) OR public.is_admin());
 
--- 3. EXTEND MENTOR_APPLICATIONS FOR PROFILE APPROVAL, REMINDERS & PRIVACY RETENTION
 ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS profile_headline text NOT NULL DEFAULT '',
   ADD COLUMN IF NOT EXISTS profile_bio text NOT NULL DEFAULT '',
@@ -988,7 +913,6 @@ CREATE INDEX IF NOT EXISTS idx_mentor_apps_deletion_req
   ON public.mentor_applications(deletion_requested_at)
   WHERE deletion_requested_at IS NOT NULL AND legal_hold = false;
 
--- 4. SEED COMPLETE EMAIL TEMPLATES (Plain, warm wording, zero em dashes)
 INSERT INTO public.mentor_email_templates (template_key, name, subject, body_html)
 VALUES
   ('verify_email', 'Verify Your Email', 'Verify your email for GradEdge', '<p>Hello {{name}},</p><p>Please verify your email address to continue your GradEdge mentor application.</p>'),
@@ -1006,14 +930,10 @@ VALUES
   ('mentor_welcome', 'Welcome to GradEdge', 'Welcome to GradEdge, your mentor portal is active', '<p>Hello {{name}},</p><p>Welcome to GradEdge! Your mentor account is now active in its {{probation_days}}-day probation period. You can sign in to your mentor portal anytime.</p>')
 ON CONFLICT (template_key) DO NOTHING;
 
--- Update existing templates to ensure zero em dashes
 UPDATE public.mentor_email_templates
 SET
   subject = REPLACE(subject, '—', ','),
   body_html = REPLACE(body_html, '—', ',')
 WHERE subject LIKE '%—%' OR body_html LIKE '%—%';
 
-
-
--- Refresh PostgREST schema cache immediately
 NOTIFY pgrst, 'reload schema';

@@ -1,10 +1,3 @@
--- ============================================================================
--- Migration: Purchasing Power Parity (PPP) Dual Pricing (NGN & USD)
--- Stores explicit fixed price_ngn and price_usd on services and membership_plans
--- and updates public.prices without live NGN<->USD exchange conversion.
--- ============================================================================
-
--- 1. Add explicit price_ngn and price_usd columns to services & membership_plans
 ALTER TABLE public.services
   ADD COLUMN IF NOT EXISTS price_ngn bigint NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS price_usd bigint NOT NULL DEFAULT 0;
@@ -16,7 +9,6 @@ ALTER TABLE public.membership_plans
   ADD COLUMN IF NOT EXISTS price_monthly_minor bigint NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS price_annual_minor bigint NOT NULL DEFAULT 0;
 
--- 2. Update One-Time Services with fixed PPP dual pricing
 UPDATE public.services SET price_ngn = 20000, price_usd = 35, price_from_minor = 2000000, currency = 'NGN' WHERE slug = 'similarity-report-review';
 UPDATE public.services SET price_ngn = 25000, price_usd = 45, price_from_minor = 2500000, currency = 'NGN' WHERE slug = 'referencing-formatting-compliance';
 UPDATE public.services SET price_ngn = 35000, price_usd = 60, price_from_minor = 3500000, currency = 'NGN' WHERE slug = 'target-journal-selection-audit';
@@ -38,7 +30,6 @@ UPDATE public.services SET price_ngn = 45000, price_usd = 75, price_from_minor =
 UPDATE public.services SET price_ngn = 55000, price_usd = 90, price_from_minor = 5500000, currency = 'NGN' WHERE slug = 'statistical-software-intensive';
 UPDATE public.services SET price_ngn = 60000, price_usd = 95, price_from_minor = 6000000, currency = 'NGN' WHERE slug = 'academic-career-postdoc-guidance';
 
--- 3. Upsert Membership Tiers with fixed PPP dual pricing
 INSERT INTO public.membership_plans (slug, name, description, price_ngn, price_usd, price_minor, price_monthly_minor, price_annual_minor, currency, interval, perks, is_active)
 VALUES
   (
@@ -111,7 +102,6 @@ ON CONFLICT (slug) DO UPDATE SET
   perks = EXCLUDED.perks,
   is_active = EXCLUDED.is_active;
 
--- 4. Upsert explicit NGN & USD prices in public.prices (minor units)
 INSERT INTO public.prices (item_id, item_type, currency, amount_minor) VALUES
   ('similarity-report-review', 'service_package', 'NGN', 2000000),
   ('similarity-report-review', 'service_package', 'USD', 3500),
@@ -162,4 +152,3 @@ INSERT INTO public.prices (item_id, item_type, currency, amount_minor) VALUES
 ON CONFLICT (item_id, currency) DO UPDATE SET
   item_type = EXCLUDED.item_type,
   amount_minor = EXCLUDED.amount_minor;
-

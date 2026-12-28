@@ -1,8 +1,3 @@
--- ==============================================================================
--- MIGRATION: Stage 6 - Bookings, Availability, Applications & Support Requests
--- ==============================================================================
-
--- 1. ENHANCE BOOKINGS TABLE
 ALTER TABLE public.bookings
   ADD COLUMN IF NOT EXISTS cancellation_token text UNIQUE DEFAULT encode(gen_random_bytes(24), 'hex'),
   ADD COLUMN IF NOT EXISTS guest_study_level text,
@@ -13,18 +8,15 @@ ALTER TABLE public.bookings
   ADD COLUMN IF NOT EXISTS reminder_1h_sent boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS timezone text DEFAULT 'UTC';
 
--- Make mentor_id and service_id nullable for guest consultation pool matching
 ALTER TABLE public.bookings ALTER COLUMN mentor_id DROP NOT NULL;
 ALTER TABLE public.bookings ALTER COLUMN service_id DROP NOT NULL;
 
--- Index on cancellation token and reminder flags
 CREATE INDEX IF NOT EXISTS idx_bookings_cancellation_token ON public.bookings(cancellation_token);
 CREATE INDEX IF NOT EXISTS idx_bookings_reminders ON public.bookings(starts_at, reminder_24h_sent, reminder_1h_sent)
   WHERE (status IN ('confirmed', 'pending_payment'));
 CREATE INDEX IF NOT EXISTS idx_bookings_expires_at ON public.bookings(expires_at)
   WHERE (status = 'pending_payment');
 
--- 2. ENHANCE PROGRAM APPLICATIONS TABLE
 ALTER TABLE public.program_applications
   ALTER COLUMN applicant_id DROP NOT NULL,
   ADD COLUMN IF NOT EXISTS full_name text,
@@ -40,7 +32,6 @@ ALTER TABLE public.program_applications
 CREATE INDEX IF NOT EXISTS idx_program_apps_email ON public.program_applications(email);
 CREATE INDEX IF NOT EXISTS idx_program_apps_payment_token ON public.program_applications(secure_payment_token);
 
--- 3. ENHANCE SETTINGS TABLE SEED (DEFAULT BOOKING PARAMETERS)
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('booking_min_notice_hours', '12'::jsonb, now()),
@@ -51,8 +42,6 @@ VALUES
 ON CONFLICT (key) DO UPDATE
   SET value = EXCLUDED.value, updated_at = now();
 
--- 4. DEFAULT AVAILABILITY RULES (MONDAY-FRIDAY 09:00 - 17:00 UTC)
--- Used when no mentor-specific rules exist or for the advisory pool
 INSERT INTO public.availability_rules (weekday, start_time, end_time, timezone)
 SELECT w, '09:00:00'::time, '17:00:00'::time, 'UTC'
 FROM unnest(ARRAY[1, 2, 3, 4, 5]) AS w
@@ -60,9 +49,6 @@ WHERE NOT EXISTS (
   SELECT 1 FROM public.availability_rules WHERE mentor_id IS NULL AND weekday = w
 );
 
--- 5. RLS POLICIES FOR STAGE 6
-
--- Bookings: Anyone can create a consultation booking (guest or authenticated)
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -76,7 +62,6 @@ BEGIN
   END IF;
 END $$;
 
--- Bookings: Anyone can view or manage their own booking via token
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -90,7 +75,6 @@ BEGIN
   END IF;
 END $$;
 
--- Program Applications: Public can submit accelerator application
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -104,7 +88,6 @@ BEGIN
   END IF;
 END $$;
 
--- Projects: Students can create their own support requests
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -117,4 +100,3 @@ BEGIN
       WITH CHECK (auth.uid() = student_id);
   END IF;
 END $$;
-

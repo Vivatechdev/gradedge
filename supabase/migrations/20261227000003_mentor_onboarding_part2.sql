@@ -1,10 +1,3 @@
--- ==============================================================================
--- MIGRATION: Mentor Onboarding Portal (Part 2)
--- Status Portal, Admin Pipeline, ID Verification (no ID numbers), Versioned
--- Agreements, Training Modules & Quiz, Editable Email Templates, Invites.
--- ==============================================================================
-
--- 1. EXTEND MENTOR_APPLICATIONS FOR M2
 ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS invite_token text,
   ADD COLUMN IF NOT EXISTS invited_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
@@ -34,7 +27,6 @@ ALTER TABLE public.mentor_applications
   ADD COLUMN IF NOT EXISTS internal_notes text NOT NULL DEFAULT '',
   ADD COLUMN IF NOT EXISTS scenario_score_avg numeric(3,2);
 
--- Performance indexes for fast filtering/pagination with thousands of rows
 CREATE INDEX IF NOT EXISTS idx_mentor_apps_status_submitted
   ON public.mentor_applications(status, submitted_at DESC NULLS LAST, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_mentor_apps_country
@@ -46,13 +38,11 @@ CREATE INDEX IF NOT EXISTS idx_mentor_apps_disciplines_gin
 CREATE UNIQUE INDEX IF NOT EXISTS idx_mentor_apps_invite_token
   ON public.mentor_applications(invite_token) WHERE invite_token IS NOT NULL;
 
--- 2. ADDITIONAL ADMIN SETTINGS
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('payout_schedule_text', '"Bi-weekly on the 1st and 15th of each month"'::jsonb, now())
 ON CONFLICT (key) DO NOTHING;
 
--- 3. APPLICATION MESSAGES (admin <-> applicant info_needed thread)
 CREATE TABLE IF NOT EXISTS public.application_messages (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -86,7 +76,6 @@ CREATE POLICY "Applicants and admins insert application_messages"
     )
   );
 
--- 4. ID VERIFICATIONS (NEVER stores ID number)
 CREATE TABLE IF NOT EXISTS public.application_id_verifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_id uuid NOT NULL REFERENCES public.mentor_applications(id) ON DELETE CASCADE,
@@ -138,7 +127,6 @@ CREATE POLICY "Admins update id verifications"
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- Storage policies for id-verification bucket (shortlisted applicants upload own folder; admin manages all)
 CREATE POLICY "Shortlisted applicants upload own id-verification"
   ON storage.objects FOR INSERT
   TO authenticated
@@ -160,7 +148,6 @@ CREATE POLICY "Applicants read own id-verification objects"
     AND ((storage.foldername(name))[1] = (SELECT auth.uid())::text OR public.is_admin())
   );
 
--- Allow applicants to read own email_log entries linked to their application
 CREATE POLICY "Applicants read own application email_log"
   ON public.email_log FOR SELECT
   TO authenticated
@@ -172,7 +159,6 @@ CREATE POLICY "Applicants read own application email_log"
     )
   );
 
--- 5. VERSIONED MENTOR AGREEMENTS
 CREATE TABLE IF NOT EXISTS public.mentor_agreements (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   version text NOT NULL UNIQUE,
@@ -208,7 +194,6 @@ VALUES (
 )
 ON CONFLICT (version) DO NOTHING;
 
--- 6. TRAINING MODULES, QUIZ QUESTIONS, PROGRESS & ATTEMPTS
 CREATE TABLE IF NOT EXISTS public.mentor_training_modules (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
@@ -315,7 +300,6 @@ CREATE POLICY "Applicants insert own quiz attempts"
     )
   );
 
--- Seed 4 Training Modules
 INSERT INTO public.mentor_training_modules (slug, title, sort_order, body_markdown)
 VALUES
   (
@@ -344,7 +328,6 @@ VALUES
   )
 ON CONFLICT (slug) DO NOTHING;
 
--- Seed 12 Quiz Questions (3 per module)
 INSERT INTO public.mentor_quiz_questions (module_id, sort_order, question, options, correct_index, explanation)
 SELECT m.id, q.sort_order, q.question, q.options::jsonb, q.correct_index, q.explanation
 FROM public.mentor_training_modules m
@@ -369,7 +352,6 @@ WHERE NOT EXISTS (
   WHERE existing.module_id = m.id AND existing.sort_order = q.sort_order
 );
 
--- 7. EDITABLE EMAIL TEMPLATES FOR MENTOR ONBOARDING
 CREATE TABLE IF NOT EXISTS public.mentor_email_templates (
   template_key text PRIMARY KEY,
   name text NOT NULL,
@@ -402,4 +384,3 @@ VALUES
   ('application_withdrawn', 'Application Withdrawn', 'Your GradEdge mentor application has been withdrawn', '<p>Dear {{name}},</p><p>As requested, your mentor application has been withdrawn.</p>'),
   ('mentor_invited', 'Invited to Apply as Mentor', 'Invitation to join GradEdge as an Academic Mentor', '<p>Dear {{name}},</p><p>You have been invited to join GradEdge as an Academic Mentor. Use your personal invite link to review your pre-approved steps and complete onboarding: {{invite_link}}</p>')
 ON CONFLICT (template_key) DO NOTHING;
-

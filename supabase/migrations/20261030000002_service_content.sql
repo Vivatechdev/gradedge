@@ -1,6 +1,3 @@
--- Migration: Service Content and Rich Editorial Metadata
--- Extends the GradEdge services system to support rich editable content without code deployment.
-
 CREATE TABLE IF NOT EXISTS public.service_content (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   service_id uuid REFERENCES public.services(id) ON DELETE CASCADE,
@@ -43,4 +40,3 @@ CREATE POLICY "Allow service_role full access to service_content"
   TO service_role
   USING (true)
   WITH CHECK (true);
-

@@ -1,7 +1,3 @@
--- ==============================================================================
--- MIGRATION: Ensure helper functions (is_admin, handle_updated_at) and audit_logs
--- ==============================================================================
-
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -43,4 +39,3 @@ CREATE POLICY "Admins manage audit_logs"
   TO authenticated
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
-

@@ -1,8 +1,3 @@
--- ==============================================================================
--- MIGRATION: Stage 8 - Student Dashboard, Files, Messaging & Mentorship
--- ==============================================================================
-
--- 1. ENHANCE FILES TABLE
 ALTER TABLE public.files
   ADD COLUMN IF NOT EXISTS version_label text NOT NULL DEFAULT 'v1.0',
   ADD COLUMN IF NOT EXISTS notes text;
@@ -10,7 +5,6 @@ ALTER TABLE public.files
 CREATE INDEX IF NOT EXISTS idx_files_owner_id ON public.files(owner_id);
 CREATE INDEX IF NOT EXISTS idx_files_project_id ON public.files(project_id);
 
--- 2. ENHANCE PROFILES TABLE FOR SETTINGS & PREFERENCES
 ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS notification_preferences jsonb NOT NULL DEFAULT '{
     "email_sessions": true,
@@ -19,7 +13,6 @@ ALTER TABLE public.profiles
     "marketing": false
   }'::jsonb;
 
--- 3. MENTOR CHANGE REQUESTS TABLE
 CREATE TABLE IF NOT EXISTS public.mentor_change_requests (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -36,7 +29,6 @@ CREATE TABLE IF NOT EXISTS public.mentor_change_requests (
 
 CREATE INDEX IF NOT EXISTS idx_mentor_change_student ON public.mentor_change_requests(student_id);
 
--- 4. SEED BUSINESS CONFIGURATIONS IN SETTINGS
 INSERT INTO public.settings (key, value, updated_at)
 VALUES
   ('mentor_matching_window', '"48 business hours"'::jsonb, now()),
@@ -45,9 +37,6 @@ VALUES
 ON CONFLICT (key) DO UPDATE
   SET value = EXCLUDED.value, updated_at = now();
 
--- 5. RLS POLICIES FOR STAGE 8
-
--- Files: Students manage their own files
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -62,7 +51,6 @@ BEGIN
   END IF;
 END $$;
 
--- Message Threads: Students view and participate in their threads
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -77,7 +65,6 @@ BEGIN
   END IF;
 END $$;
 
--- Messages: Students view and insert messages in their threads
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -103,7 +90,6 @@ BEGIN
   END IF;
 END $$;
 
--- Mentor Change Requests: Students insert and view their requests
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -122,4 +108,3 @@ BEGIN
       WITH CHECK (auth.uid() = student_id);
   END IF;
 END $$;
-
