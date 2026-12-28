@@ -43,3 +43,4 @@ CREATE POLICY "Admins manage audit_logs"
   TO authenticated
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
+
