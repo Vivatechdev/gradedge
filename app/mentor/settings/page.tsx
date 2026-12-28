@@ -39,7 +39,7 @@ export default function MentorSettingsPage() {
       title="Faculty Settings"
     >
       <form onSubmit={handleSave} className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -56,7 +56,7 @@ export default function MentorSettingsPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Main Credentials Form (7 cols) */}
+
           <div className="lg:col-span-7 space-y-5">
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
@@ -110,7 +110,6 @@ export default function MentorSettingsPage() {
               </CardContent>
             </Card>
 
-            {/* Methodological Specializations */}
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
                 <CardTitle className="font-serif text-base text-tone-heading">
@@ -138,9 +137,8 @@ export default function MentorSettingsPage() {
             </Card>
           </div>
 
-          {/* Caseload and Notifications (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            {/* Caseload Capacity */}
+
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
                 <CardTitle className="font-serif text-base text-tone-heading">
@@ -177,7 +175,6 @@ export default function MentorSettingsPage() {
               </CardContent>
             </Card>
 
-            {/* Notification Alerts */}
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
                 <CardTitle className="font-serif text-base text-tone-heading">

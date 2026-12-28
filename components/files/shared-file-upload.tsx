@@ -18,14 +18,14 @@ export interface UploadedFileResult {
 interface SharedFileUploadProps {
   projectId?: string | null;
   onUploadComplete?: (file: UploadedFileResult) => void;
-  maxSizeBytes?: number; // Defaults to 25 MB
-  allowedExtensions?: string[]; // Defaults to standard academic research types
+  maxSizeBytes?: number;
+  allowedExtensions?: string[];
   className?: string;
   compact?: boolean;
 }
 
 const DEFAULT_ALLOWED_EXTENSIONS = ["pdf", "doc", "docx", "csv", "sav", "r", "py", "zip", "txt"];
-const DEFAULT_MAX_SIZE = 26214400; // 25 MB
+const DEFAULT_MAX_SIZE = 26214400;
 
 export function SharedFileUpload({
   projectId,
@@ -47,9 +47,6 @@ export function SharedFileUpload({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // =========================================================================
-  // CLIENT-SIDE VALIDATION
-  // =========================================================================
   const validateFile = (file: File): string | null => {
     if (file.size > maxSizeBytes) {
       const maxMb = Math.round(maxSizeBytes / (1024 * 1024));
@@ -95,22 +92,11 @@ export function SharedFileUpload({
     }
   };
 
-  // =========================================================================
-  // VIRUS SCAN PLACEHOLDER HOOK
-  // =========================================================================
   const runPreUploadVirusScanPlaceholder = async (file: File): Promise<boolean> => {
-    // =========================================================================
-    // TODO [PRODUCTION VIRUS SCAN]:
-    // In a production environment, pass file buffer through an anti-malware pipeline
-    // (e.g. AWS GuardDuty S3 Malware Protection, ClamAV daemon sidecar, or VirusTotal API)
-    // before committing to the unquarantined storage bucket.
-    // =========================================================================
+
     return true;
   };
 
-  // =========================================================================
-  // UPLOAD DISPATCHER
-  // =========================================================================
   const handleUpload = async () => {
     if (!selectedFile) return;
 
@@ -119,7 +105,7 @@ export function SharedFileUpload({
     setErrorMessage(null);
 
     try {
-      // 1. Virus scan hook check
+
       await runPreUploadVirusScanPlaceholder(selectedFile);
       setProgress(35);
 
@@ -130,7 +116,6 @@ export function SharedFileUpload({
       formData.append("visibility", visibility);
       if (notes.trim()) formData.append("notes", notes.trim());
 
-      // Progress animation simulation for standard fetch
       const progressInterval = setInterval(() => {
         setProgress((prev) => {
           if (prev >= 85) {
@@ -178,7 +163,7 @@ export function SharedFileUpload({
 
   return (
     <div className={`w-full bg-white border border-tone-rule rounded-[2px] p-5 ${className}`}>
-      {/* Dropzone Container */}
+
       <div
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -222,7 +207,6 @@ export function SharedFileUpload({
         </div>
       </div>
 
-      {/* Selected File Details and Metadata Controls */}
       {selectedFile && (
         <div className="mt-4 p-4 bg-paper border border-tone-rule rounded-[2px] space-y-3">
           <div className="flex items-center justify-between">
@@ -289,7 +273,6 @@ export function SharedFileUpload({
             </div>
           )}
 
-          {/* Upload Progress Bar */}
           {isUploading && (
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-[11px] text-tone-muted">
@@ -311,7 +294,6 @@ export function SharedFileUpload({
             </div>
           )}
 
-          {/* Action Button */}
           <div className="flex justify-end pt-2">
             <Button
               type="button"
@@ -334,7 +316,6 @@ export function SharedFileUpload({
         </div>
       )}
 
-      {/* Error / Success Feedback */}
       {errorMessage && (
         <div className="mt-3 flex items-start gap-2 p-2.5 bg-red-50 border border-red-200 text-red-800 text-xs rounded-[2px]" role="alert">
           <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />

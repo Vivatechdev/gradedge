@@ -25,7 +25,6 @@ async function handleJob(request: NextRequest) {
       expiredMembershipsHandled: 0,
     };
 
-    // 1. Memberships renewing in 3 days: current_period_end between now and 3 days from now
     const threeDaysFromNow = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: upcomingRenewals } = await supabase
@@ -66,7 +65,6 @@ async function handleJob(request: NextRequest) {
       }
     }
 
-    // 2. Memberships whose period has ended and status is still active or past_due
     const { data: lapsedMemberships } = await supabase
       .from("memberships")
       .select("id, user_id, current_period_end, membership_plans(name), profiles:user_id(email, full_name)")

@@ -6,28 +6,25 @@ import { Button } from "@/components/ui/button";
 import { Section, type SectionTone } from "@/components/ui/section";
 import { Photo, type PhotoAspectRatio } from "@/components/ui/photo";
 
-// ─── PAGE HERO ───────────────────────────────────────────────────────────────
-// Reusable interior page hero. Used by about, services, accelerator, etc.
-
 export interface PageHeroProps {
   sectionNumber?: number | string;
   sectionLabel?: string;
   headline: string;
   standfirst?: string;
-  /** One primary CTA rendered as accent Button */
+
   cta?: { label: string; href: string };
-  /** Optional secondary quiet link */
+
   secondaryCta?: { label: string; href: string };
-  /** Optional editorial header photo */
+
   image?: {
     src: string;
     alt: string;
     aspectRatio?: PhotoAspectRatio;
     caption?: string;
   };
-  /** Hero presentation style: split (asymmetrical 2-column) or banner (stacked wide) */
+
   layout?: "split" | "banner";
-  /** paper (default) | cream | white | navy | navy-deep */
+
   background?: SectionTone;
   className?: string;
   children?: React.ReactNode;
@@ -154,9 +151,6 @@ export function PageHero({
   );
 }
 
-// ─── INLINE BREADCRUMB ────────────────────────────────────────────────────────
-// Lightweight breadcrumb with JSON-LD for interior pages.
-
 export interface BreadcrumbItem {
   label: string;
   href?: string;
@@ -220,9 +214,6 @@ export function PageBreadcrumb({ items }: { items: BreadcrumbItem[] }) {
   );
 }
 
-// ─── INTEGRITY CALLOUT ────────────────────────────────────────────────────────
-// Reusable academic integrity block for service pages.
-
 export function IntegrityCallout({ serviceName }: { serviceName?: string }) {
   return (
     <div data-tone="cream" className="tone-cream border border-tone-rule p-6 md:p-8 rounded-[2px] bg-tone text-tone-body">
@@ -248,9 +239,6 @@ export function IntegrityCallout({ serviceName }: { serviceName?: string }) {
   );
 }
 
-// ─── MENTOR TEAM BLOCK ────────────────────────────────────────────────────────
-// Anonymous mentor statement — the only public-facing team content.
-
 export function MentorTeamBlock() {
   return (
     <Section tone="paper" className="border-y border-tone-rule py-10 md:py-14">
@@ -274,8 +262,6 @@ export function MentorTeamBlock() {
     </Section>
   );
 }
-
-// ─── CLOSING CTA STRIP ────────────────────────────────────────────────────────
 
 export interface CtaStripProps {
   headline?: string;
@@ -358,8 +344,6 @@ export function CtaStrip({
   );
 }
 
-// ─── DRAFT LEGAL BANNER ──────────────────────────────────────────────────────
-
 export function DraftLegalBanner() {
   return (
     <div
@@ -373,8 +357,6 @@ export function DraftLegalBanner() {
     </div>
   );
 }
-
-// ─── EMPTY STATE (public-facing) ─────────────────────────────────────────────
 
 export function PublicEmptyState({
   heading,
@@ -399,8 +381,6 @@ export function PublicEmptyState({
     </div>
   );
 }
-
-// ─── ARROW ICON (shared inline) ──────────────────────────────────────────────
 
 export function ArrowRight({ className }: { className?: string }) {
   return (

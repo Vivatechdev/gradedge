@@ -36,16 +36,13 @@ export default function StudentMessagesPage() {
   );
   const [loading, setLoading] = useState(true);
 
-  // Send message form
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
 
-  // New Thread Modal
   const [showNewThreadModal, setShowNewThreadModal] = useState(false);
   const [newSubject, setNewSubject] = useState("");
   const [initialMsg, setInitialMsg] = useState("");
 
-  // Integrity Flag Modal
   const [flagModalOpen, setFlagModalOpen] = useState(false);
   const [flaggingMessage, setFlaggingMessage] = useState<any | null>(null);
   const [flagReason, setFlagReason] = useState("Plagiarism or Uncited Material");
@@ -99,7 +96,6 @@ export default function StudentMessagesPage() {
     }
   };
 
-  // Realtime messages subscription
   useEffect(() => {
     if (!activeThreadId) return;
 
@@ -191,7 +187,6 @@ export default function StudentMessagesPage() {
     const content = newMessage.trim();
     setNewMessage("");
 
-    // Optimistic UI update
     const optimisticMsg = {
       id: `temp-${Date.now()}`,
       senderId: student.id,
@@ -285,7 +280,7 @@ export default function StudentMessagesPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header and Response Window Banner */}
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-tone-rule pb-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Advisory Communications</span>
@@ -304,7 +299,6 @@ export default function StudentMessagesPage() {
           </Button>
         </div>
 
-        {/* Stated Response Window Notice from Settings */}
         <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-center justify-between text-xs text-tone-muted">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-gold shrink-0" />
@@ -334,7 +328,7 @@ export default function StudentMessagesPage() {
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white border border-tone-rule rounded-[2px] overflow-hidden shadow-xs min-h-[560px]">
-            {/* THREADS SIDEBAR */}
+
             <div className="border-r border-tone-rule bg-paper/40 flex flex-col">
               <div className="p-3.5 border-b border-tone-rule bg-white">
                 <span className="text-[10px] uppercase font-mono tracking-wider text-tone-muted block">
@@ -379,10 +373,9 @@ export default function StudentMessagesPage() {
               </div>
             </div>
 
-            {/* CHAT CONVERSATION PANE */}
             {activeThread ? (
               <div className="md:col-span-2 flex flex-col justify-between h-full min-h-[560px]">
-                {/* Chat Header */}
+
                 <div className="p-4 border-b border-tone-rule bg-paper/30 flex items-center justify-between">
                   <div>
                     <h2 className="font-serif text-sm font-semibold text-tone-heading">
@@ -397,7 +390,6 @@ export default function StudentMessagesPage() {
                   </span>
                 </div>
 
-                {/* Messages Stream */}
                 <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 max-h-[420px]">
                   {activeThread.messages.map((m: any) => (
                     <div
@@ -458,7 +450,6 @@ export default function StudentMessagesPage() {
                   <div ref={messagesEndRef} />
                 </div>
 
-                {/* Message Input Box */}
                 <form onSubmit={handleSendMessage} className="p-3.5 border-t border-tone-rule bg-white">
                   <div className="space-y-2">
                     <textarea
@@ -490,7 +481,6 @@ export default function StudentMessagesPage() {
           </div>
         )}
 
-        {/* NEW THREAD MODAL */}
         {showNewThreadModal && (
           <div className="fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-lg p-6 space-y-4 shadow-2xl">
@@ -550,7 +540,7 @@ export default function StudentMessagesPage() {
             </div>
           </div>
         )}
-        {/* INTEGRITY FLAGGING MODAL */}
+
         {flagModalOpen && flaggingMessage && (
           <div className="fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-lg p-6 space-y-4 shadow-2xl">

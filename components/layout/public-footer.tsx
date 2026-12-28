@@ -21,7 +21,7 @@ export function PublicFooter() {
   return (
     <footer data-tone="navy-deep" className="tone-navy-deep bg-navy-deep text-tone-body border-t border-tone-rule pt-16 pb-12 mt-24">
       <div className="site-container">
-        {/* Top Section: Honest Brand Statement and Logo */}
+
         <div className="border-b border-tone-rule pb-12 flex flex-col md:flex-row justify-between items-start gap-8">
           <div className="max-w-xl space-y-4">
             <Logo variant="full-white" href="/" />
@@ -36,7 +36,6 @@ export function PublicFooter() {
             </p>
           </div>
 
-          {/* Newsletter Signup (Double Opt-In) */}
           <div className="w-full md:w-80 bg-white/5 border border-tone-rule p-5 rounded-[2px]">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-tone-heading">
               The Research Quarterly
@@ -67,9 +66,8 @@ export function PublicFooter() {
           </div>
         </div>
 
-        {/* Four Link Columns */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-tone-rule text-xs">
-          {/* Column 1: Services */}
+
           <div>
             <h5 className="font-semibold uppercase tracking-wider text-gold mb-3">
               Services
@@ -108,7 +106,6 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Column 2: Learn */}
           <div>
             <h5 className="font-semibold uppercase tracking-wider text-gold mb-3">
               Learn
@@ -142,7 +139,6 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Column 3: Company */}
           <div>
             <h5 className="font-semibold uppercase tracking-wider text-gold mb-3">
               Company
@@ -186,7 +182,6 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Column 4: Legal */}
           <div>
             <h5 className="font-semibold uppercase tracking-wider text-gold mb-3">
               Legal and Policies
@@ -231,7 +226,6 @@ export function PublicFooter() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright, Plain Social Links, Sitemap */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-tone-muted gap-4 text-center md:text-left">
           <p>&copy; 2026 GradEdge Academic Solutions. All rights reserved.</p>
 

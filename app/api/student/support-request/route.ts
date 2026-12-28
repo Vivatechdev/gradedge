@@ -35,7 +35,6 @@ export async function POST(request: NextRequest) {
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const supabase = createServiceRoleClient();
 
-      // Resolve service title
       const { data: service } = await supabase
         .from("services")
         .select("id, name")
@@ -45,7 +44,6 @@ export async function POST(request: NextRequest) {
         serviceTitle = service.name;
       }
 
-      // Resolve student profile name if not cached
       if (!studentName || studentName === "Enrolled Student") {
         const { data: dbProfile } = await supabase
           .from("profiles")
@@ -57,7 +55,6 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Create project with status 'requested'
       const { error: projectError } = await supabase.from("projects").insert({
         id: projectId,
         student_id: user.id,
@@ -73,7 +70,6 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: "Failed to submit support request" }, { status: 500 });
       }
 
-      // Attach any files to files table
       if (files && files.length > 0) {
         const fileRows = files.map((f) => ({
           id: crypto.randomUUID(),
@@ -90,7 +86,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Notify admin
     await sendSupportRequestAdminNotification({
       studentName,
       studentEmail: user.email || "student@gradedge.com",

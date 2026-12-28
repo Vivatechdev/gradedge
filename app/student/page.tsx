@@ -44,7 +44,6 @@ export default function StudentOverviewPage() {
 
   const firstName = student.name.split(" ")[0] || "Researcher";
 
-  // Derive plain headline sentence about what matters next
   let nextHeadline = "You have no upcoming sessions scheduled.";
   if (data?.nextSession) {
     const slot = formatSlotForTimezone(
@@ -72,7 +71,7 @@ export default function StudentOverviewPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header Greeting and Plain Sentence */}
+
         <div className="border-b border-tone-rule pb-5 space-y-1.5">
           <span className="type-micro text-gold">Researcher Workspace</span>
           <h1 className="font-serif text-2xl sm:text-3xl text-tone-heading font-medium">
@@ -83,7 +82,6 @@ export default function StudentOverviewPage() {
           </p>
         </div>
 
-        {/* At most one small row of numbers (no big stat tiles) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-3.5 border border-tone-rule rounded-[2px] text-xs">
           <div>
             <span className="text-[10px] uppercase font-mono tracking-wider text-tone-muted block">
@@ -119,11 +117,10 @@ export default function StudentOverviewPage() {
           </div>
         </div>
 
-        {/* Main 2-Column Dense Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column (2 spans): Next Steps and Active Project */}
+
           <div className="lg:col-span-2 space-y-6">
-            {/* NEXT STEPS LIST */}
+
             <div className="bg-white border border-tone-rule rounded-[2px] p-5 sm:p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between border-b border-tone-rule pb-3">
                 <div className="flex items-center gap-2">
@@ -149,7 +146,7 @@ export default function StudentOverviewPage() {
                 </div>
               ) : (
                 <div className="divide-y divide-tone-rule text-xs">
-                  {/* Next session item */}
+
                   {data?.nextSession ? (
                     <div className="py-3 flex items-start justify-between gap-4">
                       <div className="space-y-1">
@@ -203,7 +200,6 @@ export default function StudentOverviewPage() {
                     </div>
                   )}
 
-                  {/* Active milestone item */}
                   {data?.milestoneProgress?.nextTitle && (
                     <div className="py-3 flex items-start justify-between gap-4">
                       <div className="space-y-1">
@@ -224,7 +220,6 @@ export default function StudentOverviewPage() {
                     </div>
                   )}
 
-                  {/* Unread messages item */}
                   {data?.unreadMessages > 0 && (
                     <div className="py-3 flex items-start justify-between gap-4">
                       <div className="space-y-1">
@@ -245,7 +240,6 @@ export default function StudentOverviewPage() {
                     </div>
                   )}
 
-                  {/* Pending invoices / notifications item */}
                   {data?.pendingInvoices > 0 && (
                     <div className="py-3 flex items-start justify-between gap-4 bg-paper/60 px-2 -mx-2 rounded-[2px]">
                       <div className="space-y-1">
@@ -269,7 +263,6 @@ export default function StudentOverviewPage() {
               )}
             </div>
 
-            {/* ACTIVE PROJECT WITH SIMPLE MILESTONE PROGRESS LINE */}
             <div className="bg-white border border-tone-rule rounded-[2px] p-5 sm:p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between border-b border-tone-rule pb-3">
                 <h2 className="font-serif text-base font-medium text-tone-heading">
@@ -295,7 +288,6 @@ export default function StudentOverviewPage() {
                     </p>
                   </div>
 
-                  {/* Simple milestone progress line */}
                   <div className="space-y-2 pt-2">
                     <div className="flex justify-between text-[11px] font-medium text-tone-muted">
                       <span>Milestone Progress</span>
@@ -344,9 +336,8 @@ export default function StudentOverviewPage() {
             </div>
           </div>
 
-          {/* Right Column: Quiet Activity List and Integrity Note */}
           <div className="space-y-6">
-            {/* QUIET RECENT ACTIVITY */}
+
             <div className="bg-white border border-tone-rule rounded-[2px] p-5 sm:p-6 space-y-4 shadow-xs">
               <div className="border-b border-tone-rule pb-3">
                 <h2 className="font-serif text-base font-medium text-tone-heading">
@@ -382,7 +373,6 @@ export default function StudentOverviewPage() {
               )}
             </div>
 
-            {/* Quiet Academic Integrity Card */}
             <div className="p-4 bg-paper border border-tone-rule rounded-[2px] space-y-2 text-xs">
               <span className="text-[10px] uppercase font-mono tracking-wider text-gold font-semibold block">
                 Academic Standard

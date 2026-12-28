@@ -52,7 +52,7 @@ pg.homoscedasticity(data=survey_df, dv='dissertation_progress', group='instituti
     library: "IBM SPSS Statistics 29",
     description: "Moderated Mediation via Hayes PROCESS Macro (Model 7)",
     code: `* Hayes PROCESS Macro v4.3 Syntax Execution.
-PROCESS 
+PROCESS
   y = ThesisProgress
   /x = SupervisoryFeedbackFrequency
   /m = MethodologicalConfidence
@@ -107,7 +107,7 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
         className
       )}
     >
-      {/* Workbench Header Bar */}
+
       <div className="bg-[#0D1929] border-b border-white/10 px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Terminal className="w-4 h-4 text-gold shrink-0" />
@@ -116,7 +116,6 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
           </span>
         </div>
 
-        {/* Software Selector Tabs */}
         <div className="flex items-center gap-1 bg-white/5 p-1 rounded-[2px] border border-white/10">
           {(["R", "Python", "SPSS", "Stata", "SmartPLS"] as SoftwareTool[]).map((tool) => (
             <button
@@ -137,7 +136,7 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-        {/* Left: Code Syntax Window (7 Cols) */}
+
         <div className="lg:col-span-7 p-6 space-y-4">
           <div className="flex items-center justify-between text-xs text-white/60 font-mono pb-2 border-b border-white/10">
             <span>Environment: {activeSyntax.library}</span>
@@ -153,7 +152,6 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
           </p>
         </div>
 
-        {/* Right: Path Model Diagram and Diagnostic Fit (5 Cols) */}
         <div className="lg:col-span-5 p-6 space-y-6 bg-[#0D1A2B]">
           <div>
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
@@ -170,7 +168,6 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
             </p>
           </div>
 
-          {/* Diagnostic Metrics Table */}
           <div className="border border-white/10 bg-white/5 rounded-[2px] divide-y divide-white/10 text-xs font-mono">
             {FIT_METRICS.map((row) => (
               <div key={row.metric} className="p-2.5 flex items-center justify-between">
@@ -181,7 +178,6 @@ export function DataLabModelVisualizer({ className }: { className?: string }) {
             ))}
           </div>
 
-          {/* Reproducibility Guarantee Callout */}
           <div className="p-3.5 bg-white/5 border border-white/10 rounded-[2px] space-y-1 text-xs">
             <span className="text-gold font-semibold block text-[11px] font-mono">
               Academic Audit Guarantee:

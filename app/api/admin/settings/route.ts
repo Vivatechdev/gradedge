@@ -8,7 +8,6 @@ export async function GET() {
     await requireRole("admin");
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch settings from database
     const { data: settingsRows } = await supabase.from("settings").select("key, value");
 
     const settingsMap: Record<string, any> = {};
@@ -25,7 +24,6 @@ export async function GET() {
       settingsMap["mentor_response_window"] ||
       "24 business hours (Monday–Friday, 9:00 AM – 6:00 PM)";
 
-    // 2. Fetch recent cron runs
     const { data: recentCronRuns } = await supabase
       .from("cron_runs")
       .select("*")
@@ -62,7 +60,6 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Log update
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "admin_updated_platform_settings",

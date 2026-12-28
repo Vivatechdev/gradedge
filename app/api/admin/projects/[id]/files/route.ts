@@ -11,7 +11,6 @@ export async function GET(
     const { id: projectId } = await params;
     const supabase = createServiceRoleClient();
 
-    // Admin sees all files for this project
     const { data: files, error } = await supabase
       .from("files")
       .select("id, project_id, owner_id, file_name, mime_type, size_bytes, visibility, version_label, notes, uploaded_at, bucket_path, profiles:owner_id(full_name, email)")
@@ -22,7 +21,6 @@ export async function GET(
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Generate signed download URLs (valid 1 hour)
     const filesWithSignedUrls = await Promise.all(
       (files || []).map(async (f: any) => {
         let signedUrl = "";
@@ -50,7 +48,6 @@ export async function GET(
       })
     );
 
-    // Audit log admin access
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "admin_viewed_project_files",

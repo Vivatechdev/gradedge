@@ -7,7 +7,6 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    // Honeypot check
     if (body.website) {
       return NextResponse.json({ error: "Spam detected" }, { status: 400 });
     }

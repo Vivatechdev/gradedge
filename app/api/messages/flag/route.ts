@@ -15,7 +15,6 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // Fetch message and thread details
     const { data: message, error: mErr } = await supabase
       .from("messages")
       .select("id, thread_id, body, sender_id, message_threads(id, project_id, subject, student_id, mentor_id)")
@@ -39,7 +38,6 @@ export async function POST(request: NextRequest) {
     const projectId = thread?.project_id || null;
     const excerpt = message.body.length > 300 ? message.body.slice(0, 297) + "..." : message.body;
 
-    // Insert integrity flag
     const { data: flag, error: fErr } = await supabase
       .from("integrity_flags")
       .insert({
@@ -59,7 +57,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: fErr.message }, { status: 500 });
     }
 
-    // Log to audit log
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "integrity_flag_raised",
@@ -73,7 +70,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Notify administrators
     const { data: adminProfiles } = await supabase
       .from("profiles")
       .select("id")

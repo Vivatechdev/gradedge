@@ -3,9 +3,6 @@ import { getTemplateConfig, EmailTemplateKey } from "./settings";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
-// ============================================================================
-// 1. WELCOME EMAIL
-// ============================================================================
 export async function buildWelcomeEmail({
   to,
   name,
@@ -44,9 +41,6 @@ export async function buildWelcomeEmail({
   };
 }
 
-// ============================================================================
-// 2. EMAIL VERIFICATION
-// ============================================================================
 export async function buildVerificationEmail({
   to,
   name,
@@ -88,9 +82,6 @@ export async function buildVerificationEmail({
   };
 }
 
-// ============================================================================
-// 3. PASSWORD RESET
-// ============================================================================
 export async function buildPasswordResetEmail({
   to,
   name,
@@ -125,9 +116,6 @@ export async function buildPasswordResetEmail({
   };
 }
 
-// ============================================================================
-// 4. CONSULTATION CONFIRMED
-// ============================================================================
 export async function buildConsultationConfirmedEmail({
   to,
   name,
@@ -183,9 +171,6 @@ export async function buildConsultationConfirmedEmail({
   };
 }
 
-// ============================================================================
-// 5. SESSION REMINDERS (24h and 1h)
-// ============================================================================
 export async function buildSessionReminderEmail({
   to,
   name,
@@ -235,9 +220,6 @@ export async function buildSessionReminderEmail({
   };
 }
 
-// ============================================================================
-// 6. BOOKING CANCELLED OR RESCHEDULED
-// ============================================================================
 export async function buildBookingStatusEmail({
   to,
   name,
@@ -289,9 +271,6 @@ export async function buildBookingStatusEmail({
   };
 }
 
-// ============================================================================
-// 7. PAYMENT RECEIPT WITH INVOICE
-// ============================================================================
 export async function buildPaymentReceiptEmail({
   to,
   name,
@@ -363,9 +342,6 @@ export async function buildPaymentReceiptEmail({
   };
 }
 
-// ============================================================================
-// 8. PAYMENT FAILED
-// ============================================================================
 export async function buildPaymentFailedEmail({
   to,
   name,
@@ -409,9 +385,6 @@ export async function buildPaymentFailedEmail({
   };
 }
 
-// ============================================================================
-// 9. ACCELERATOR APPLICATION RECEIVED
-// ============================================================================
 export async function buildAcceleratorApplicationReceivedEmail({
   to,
   name,
@@ -447,9 +420,6 @@ export async function buildAcceleratorApplicationReceivedEmail({
   };
 }
 
-// ============================================================================
-// 10. ACCELERATOR ACCEPTED WITH PAYMENT LINK
-// ============================================================================
 export async function buildAcceleratorAcceptedEmail({
   to,
   name,
@@ -493,9 +463,6 @@ export async function buildAcceleratorAcceptedEmail({
   };
 }
 
-// ============================================================================
-// 11. ACCELERATOR WAITLISTED
-// ============================================================================
 export async function buildAcceleratorWaitlistedEmail({
   to,
   name,
@@ -531,9 +498,6 @@ export async function buildAcceleratorWaitlistedEmail({
   };
 }
 
-// ============================================================================
-// 12. ACCELERATOR DECLINED (KIND AND RESPECTFUL)
-// ============================================================================
 export async function buildAcceleratorDeclinedEmail({
   to,
   name,
@@ -565,9 +529,6 @@ export async function buildAcceleratorDeclinedEmail({
   };
 }
 
-// ============================================================================
-// 13. NEW MESSAGE DIGEST
-// ============================================================================
 export async function buildNewMessageDigestEmail({
   to,
   name,
@@ -611,9 +572,6 @@ export async function buildNewMessageDigestEmail({
   };
 }
 
-// ============================================================================
-// 14. PROJECT STATUS CHANGED
-// ============================================================================
 export async function buildProjectStatusChangedEmail({
   to,
   name,
@@ -663,9 +621,6 @@ export async function buildProjectStatusChangedEmail({
   };
 }
 
-// ============================================================================
-// 15. MEMBERSHIP RENEWAL NOTICE
-// ============================================================================
 export async function buildMembershipRenewalNoticeEmail({
   to,
   name,
@@ -709,9 +664,6 @@ export async function buildMembershipRenewalNoticeEmail({
   };
 }
 
-// ============================================================================
-// 16. MEMBERSHIP CANCELLED
-// ============================================================================
 export async function buildMembershipCancelledEmail({
   to,
   name,
@@ -744,9 +696,6 @@ export async function buildMembershipCancelledEmail({
   };
 }
 
-// ============================================================================
-// 17. NEWSLETTER DOUBLE OPT-IN
-// ============================================================================
 export async function buildNewsletterOptInEmail({
   to,
   confirmUrl,
@@ -781,9 +730,6 @@ export async function buildNewsletterOptInEmail({
   };
 }
 
-// ============================================================================
-// 18. WORKSHOP REQUEST RECEIVED
-// ============================================================================
 export async function buildWorkshopRequestReceivedEmail({
   to,
   name,
@@ -825,9 +771,6 @@ export async function buildWorkshopRequestReceivedEmail({
   };
 }
 
-// ============================================================================
-// 19. RESOURCE DOWNLOAD DELIVERY
-// ============================================================================
 export async function buildResourceDownloadEmail({
   to,
   name,
@@ -864,9 +807,6 @@ export async function buildResourceDownloadEmail({
   };
 }
 
-// ============================================================================
-// 20. MENTOR ASSIGNED (INTRODUCES FIRST NAME and SHORT BIO)
-// ============================================================================
 export async function buildMentorAssignedEmail({
   to,
   studentName,

@@ -25,7 +25,6 @@ async function handleJob(request: NextRequest) {
       reminders1hSent: 0,
     };
 
-    // 1. 24-hour reminders: starts_at between 23h and 25h from now, reminder_24h_sent = false
     const window24hStart = new Date(now.getTime() + 23 * 60 * 60 * 1000).toISOString();
     const window24hEnd = new Date(now.getTime() + 25 * 60 * 60 * 1000).toISOString();
 
@@ -61,7 +60,6 @@ async function handleJob(request: NextRequest) {
       }
     }
 
-    // 2. 1-hour reminders: starts_at between 45m and 75m from now, reminder_1h_sent = false
     const window1hStart = new Date(now.getTime() + 45 * 60 * 1000).toISOString();
     const window1hEnd = new Date(now.getTime() + 75 * 60 * 1000).toISOString();
 

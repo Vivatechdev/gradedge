@@ -126,7 +126,7 @@ export default function AdminTeamPage() {
       }}
     >
       <div className="space-y-6 max-w-5xl">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -148,7 +148,6 @@ export default function AdminTeamPage() {
           </div>
         </div>
 
-        {/* Super Admin Only: Add New Admin Form */}
         {isSuperAdmin ? (
           <Card className="bg-white border-tone-rule shadow-xs">
             <CardHeader className="border-b border-tone-rule pb-4">
@@ -215,7 +214,6 @@ export default function AdminTeamPage() {
           </Card>
         )}
 
-        {/* Current Administrators List */}
         <Card className="bg-white border-tone-rule shadow-xs">
           <CardHeader className="border-b border-tone-rule pb-4 flex flex-row items-center justify-between">
             <div>

@@ -25,7 +25,6 @@ export async function POST(
   const adminSb = createServiceRoleClient();
   const nowIso = new Date().toISOString();
 
-  // Update latest verification record (never storing any ID number)
   const { data: latestIdv } = await adminSb
     .from("application_id_verifications")
     .select("id")
@@ -64,7 +63,6 @@ export async function POST(
     return NextResponse.json({ error: res.error }, { status: res.status });
   }
 
-  // If verified, automatically move to agreement_sent so the agreement is ready immediately
   if (decision === "verified") {
     const agRes = await transitionApplicationStatus({
       applicationId: id,

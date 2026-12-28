@@ -64,7 +64,6 @@ export function MentorApplyWizard({
   const [appStatus, setAppStatus] = useState<string>("draft");
   const [reapplyBlockedMsg, setReapplyBlockedMsg] = useState<string | null>(null);
 
-  // Step 1
   const [primaryEmail, setPrimaryEmail] = useState(userEmail);
   const [secondaryEmail, setSecondaryEmail] = useState("");
   const [academicEmail, setAcademicEmail] = useState("");
@@ -72,7 +71,6 @@ export function MentorApplyWizard({
   const [academicVerifyMsg, setAcademicVerifyMsg] = useState<string | null>(null);
   const [sendingAcadVerify, setSendingAcadVerify] = useState(false);
 
-  // Step 2
   const [fullName, setFullName] = useState("");
   const [displayFirstName, setDisplayFirstName] = useState("");
   const [phone, setPhone] = useState("");
@@ -80,7 +78,6 @@ export function MentorApplyWizard({
   const [timezone, setTimezone] = useState("UTC");
   const [languagesText, setLanguagesText] = useState("English");
 
-  // Step 3
   const [highestDegree, setHighestDegree] = useState("");
   const [field, setField] = useState("");
   const [institution, setInstitution] = useState("");
@@ -93,7 +90,6 @@ export function MentorApplyWizard({
   const [degreeDoc, setDegreeDoc] = useState<UploadedDoc | null>(null);
   const [uploadingDegree, setUploadingDegree] = useState(false);
 
-  // Step 4
   const [disciplines, setDisciplines] = useState<string[]>([]);
   const [subFields, setSubFields] = useState("");
   const [methods, setMethods] = useState<string[]>([]);
@@ -101,7 +97,6 @@ export function MentorApplyWizard({
   const [studyLevels, setStudyLevels] = useState<string[]>([]);
   const [servicesOffered, setServicesOffered] = useState<string[]>([]);
 
-  // Step 5
   const [supervisionYears, setSupervisionYears] = useState<string>("0");
   const [studentsMentoredRange, setStudentsMentoredRange] = useState("3-10");
   const [publicationsRange, setPublicationsRange] = useState("1-3");
@@ -110,14 +105,12 @@ export function MentorApplyWizard({
   const [cvDoc, setCvDoc] = useState<UploadedDoc | null>(null);
   const [uploadingCv, setUploadingCv] = useState(false);
 
-  // Step 6
   const [weeklyHours, setWeeklyHours] = useState<string>("6");
   const [maxStudents, setMaxStudents] = useState<string>("3");
   const [preferredTimes, setPreferredTimes] = useState("");
   const [startDate, setStartDate] = useState("");
   const [turnaroundCommit, setTurnaroundCommit] = useState(false);
 
-  // Step 7
   const [answers, setAnswers] = useState<Record<string, string>>({
     rewrite_chapter: "",
     literature_summary: "",
@@ -125,14 +118,12 @@ export function MentorApplyWizard({
     silent_student: "",
   });
 
-  // Step 8
   const [conflictInstitutions, setConflictInstitutions] = useState("");
   const [referees, setReferees] = useState<RefereeItem[]>([
     { name: "", role: "", institution: "", relationship: "", contact: "" },
     { name: "", role: "", institution: "", relationship: "", contact: "" },
   ]);
 
-  // Step 9
   const [declTruthful, setDeclTruthful] = useState(false);
   const [declIdConsent, setDeclIdConsent] = useState(false);
   const [declConduct, setDeclConduct] = useState(false);
@@ -644,7 +635,7 @@ export function MentorApplyWizard({
 
   return (
     <div className="bg-white border border-tone-rule">
-      {/* Header & Progress Line */}
+
       <div className="p-6 border-b border-tone-rule bg-paper space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -675,7 +666,7 @@ export function MentorApplyWizard({
       )}
 
       <div className="p-6 sm:p-8 space-y-6 text-xs sm:text-sm">
-        {/* STEP 1: ACCOUNT & EMAILS */}
+
         {step === 1 && (
           <div className="space-y-5">
             <p className="text-xs text-tone-muted leading-relaxed">
@@ -750,7 +741,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 2: ABOUT YOU */}
         {step === 2 && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -822,7 +812,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 3: QUALIFICATIONS */}
         {step === 3 && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -958,7 +947,6 @@ export function MentorApplyWizard({
               )}
             </div>
 
-            {/* Extra degrees */}
             <div className="space-y-2 pt-2 border-t border-tone-rule">
               <div className="flex items-center justify-between">
                 <span className="font-medium text-tone-heading">Other degrees (optional)</span>
@@ -1021,7 +1009,6 @@ export function MentorApplyWizard({
               ))}
             </div>
 
-            {/* Degree Certificate Upload */}
             <div className="p-4 bg-paper border border-tone-rule space-y-2">
               <label htmlFor="degree_upload" className="block font-medium text-tone-heading">
                 Degree certificate or official transcript (PDF, JPG, PNG, max 10 MB) *
@@ -1044,7 +1031,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 4: EXPERTISE */}
         {step === 4 && (
           <div className="space-y-5">
             <div>
@@ -1175,7 +1161,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 5: EXPERIENCE */}
         {step === 5 && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1302,7 +1287,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 6: AVAILABILITY */}
         {step === 6 && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1376,7 +1360,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 7: FOUR WRITTEN SCENARIO ANSWERS */}
         {step === 7 && (
           <div className="space-y-6">
             <p className="text-xs text-tone-muted">
@@ -1415,7 +1398,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 8: CONFLICTS & REFEREES */}
         {step === 8 && (
           <div className="space-y-6">
             <div>
@@ -1525,7 +1507,6 @@ export function MentorApplyWizard({
           </div>
         )}
 
-        {/* STEP 9: DECLARATIONS & SUBMIT */}
         {step === 9 && (
           <form onSubmit={handleSubmit} className="space-y-5">
             <label className="flex items-start gap-2.5 p-3 border border-tone-rule bg-paper cursor-pointer text-xs">
@@ -1586,7 +1567,6 @@ export function MentorApplyWizard({
               />
             </div>
 
-            {/* CAPTCHA Adapter UI */}
             <div className="p-4 border border-tone-rule bg-paper space-y-2">
               <span className="block text-xs font-medium text-tone-heading">
                 Verification check *
@@ -1640,7 +1620,6 @@ export function MentorApplyWizard({
           </form>
         )}
 
-        {/* Navigation Footer for Steps 1-8 */}
         {step < 9 && (
           <div className="pt-4 border-t border-tone-rule flex items-center justify-between gap-4">
             {step > 1 ? (

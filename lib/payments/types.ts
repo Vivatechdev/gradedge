@@ -96,11 +96,6 @@ export interface PaymentProvider {
   refund(params: RefundParams): Promise<RefundResult>;
 }
 
-/**
- * Currency and Integer Money Utilities
- * Rule: Store all amounts in minor units (kobo / cents).
- * Never use floating point math for money.
- */
 export function toMinorUnits(amountMajor: number): number {
   return Math.round(amountMajor * 100);
 }
@@ -113,11 +108,6 @@ export function formatMoney(amountMinor: number, currency: Currency): string {
   return formatPrice(amountMinor, currency);
 }
 
-/**
- * Split a minor unit total into N equal parts with exact integer accounting
- * The remainder is assigned to the first installment so that:
- * sum(parts) === totalMinor exactly.
- */
 export function splitInstallments(totalMinor: number, parts: number): number[] {
   if (parts <= 1) return [totalMinor];
   const base = Math.floor(totalMinor / parts);

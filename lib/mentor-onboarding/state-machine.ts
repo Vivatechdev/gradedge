@@ -42,10 +42,6 @@ export const ALL_MENTOR_STATUSES: MentorApplicationStatus[] = [
   "withdrawn",
 ];
 
-/**
- * Strict server-enforced state machine for Mentor Onboarding.
- * Declined applications cannot transition into shortlisted/id_pending/id_verified.
- */
 export const ALLOWED_TRANSITIONS: Record<MentorApplicationStatus, MentorApplicationStatus[]> = {
   draft: ["submitted", "withdrawn"],
   submitted: ["under_review", "info_needed", "shortlisted", "waitlisted", "declined", "withdrawn"],
@@ -199,7 +195,6 @@ export async function transitionApplicationStatus(
     return { ok: false, error: updateErr?.message || "Failed to update application.", status: 500 };
   }
 
-  // Activate mentor role and create/update private mentors record in probation when moving to active
   let probationDaysSnapshot = 30;
   if (params.toStatus === "active") {
     const { data: settingsRows } = await adminSb
@@ -257,7 +252,6 @@ export async function transitionApplicationStatus(
       .neq("role", "admin");
   }
 
-  // Audit & Timeline Events
   await adminSb.from("application_events").insert({
     application_id: params.applicationId,
     actor_id: params.actorId,
@@ -278,7 +272,6 @@ export async function transitionApplicationStatus(
     metadata: { from: fromStatus, to: params.toStatus, reason: params.reason || null },
   });
 
-  // Notification in applicant's account
   await adminSb.from("notifications").insert({
     user_id: updated.user_id,
     title: `Mentor Application: ${formatStatusLabel(params.toStatus)}`,
@@ -290,7 +283,6 @@ export async function transitionApplicationStatus(
     type: "mentor_onboarding",
   });
 
-  // Send matching email from editable template & log to email_log (with secondary email fallback)
   const templateKey =
     params.toStatus === "active" ? "mentor_welcome" : STATUS_TO_EMAIL_TEMPLATE[params.toStatus];
   if (templateKey && updated.primary_email) {
@@ -368,7 +360,6 @@ export async function sendOnboardingTemplateEmail(params: {
     attachments: params.attachments,
   });
 
-  // Fallback to secondary_email if primary bounces/fails
   if (!emailRes.success && app.secondary_email) {
     recipientUsed = app.secondary_email;
     emailRes = await sendEmail({

@@ -26,10 +26,6 @@ export interface UserProfile {
   created_at: string;
 }
 
-/**
- * Checks whether a student profile has all required fields:
- * study_level, field_of_study, institution, and terms_accepted_at.
- */
 export function isProfileComplete(profile: Partial<UserProfile> | null | undefined): boolean {
   if (!profile) return false;
   const hasStudyLevel = Boolean(profile.study_level && profile.study_level.trim().length > 0);
@@ -39,10 +35,6 @@ export function isProfileComplete(profile: Partial<UserProfile> | null | undefin
   return hasStudyLevel && hasFieldOfStudy && hasInstitution && hasTerms;
 }
 
-/**
- * Server-side helper: Require an authenticated user.
- * Redirects unauthenticated visitors to /login with a returnTo query param.
- */
 export async function requireUser(returnTo?: string): Promise<{
   user: any;
   profile: UserProfile | null;
@@ -59,7 +51,7 @@ export async function requireUser(returnTo?: string): Promise<{
       } = await supabase.auth.getUser();
 
       if (!error && user) {
-        // Fetch role and profile details
+
         const { data: profile } = await supabase
           .from("profiles")
           .select("*")
@@ -73,15 +65,10 @@ export async function requireUser(returnTo?: string): Promise<{
     }
   }
 
-  // Real Supabase Auth required — no mock session fallback.
   const query = returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : "";
   redirect(`/login${query}`);
 }
 
-/**
- * Server-side helper: Require a specific user role (or one of multiple allowed roles).
- * Never relies on client-side state alone.
- */
 export async function requireRole(
   allowedRoles: UserRole | UserRole[],
   returnTo?: string
@@ -91,18 +78,16 @@ export async function requireRole(
   const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
 
   if (!profile || !roles.includes(profile.role)) {
-    // If user's role is not in allowedRoles, redirect to /login with returnTo
+
     const query = returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : "";
     redirect(`/login${query}`);
   }
 
-  // If role is student, ensure profile is complete
   if (profile.role === "student" && !isProfileComplete(profile)) {
     const dest = returnTo || "/student";
     redirect(`/complete-profile?returnTo=${encodeURIComponent(dest)}`);
   }
 
-  // If user is admin, enforce 8-hour inactivity session check
   if (profile.role === "admin") {
     const cookieStore = await cookies();
     const lastActive = cookieStore.get("admin_last_active")?.value;
@@ -119,9 +104,6 @@ export async function requireRole(
 
 const DEFAULT_SUPER_ADMIN_EMAIL = "musayefreedom@gmail.com";
 
-/**
- * Returns true if the given profile belongs to the designated Super Admin.
- */
 export function isSuperAdminProfile(
   profile: Partial<UserProfile> | null | undefined
 ): boolean {
@@ -135,10 +117,6 @@ export function isSuperAdminProfile(
   return Boolean(profile.email && profile.email.toLowerCase().trim() === superAdminEmail);
 }
 
-/**
- * Server-side helper: Require the designated Super Admin.
- * Regular admins are redirected to /admin.
- */
 export async function requireSuperAdmin(returnTo?: string): Promise<{
   user: any;
   profile: UserProfile;
@@ -150,10 +128,6 @@ export async function requireSuperAdmin(returnTo?: string): Promise<{
   return { user, profile };
 }
 
-/**
- * General In-memory Rate Limiter (sliding 15-minute window)
- * Applied to login, register, forgot-password, and resend-verification.
- */
 interface RateLimitRecord {
   attempts: number;
   firstAttempt: number;
@@ -164,13 +138,9 @@ const rateLimitBuckets = new Map<string, RateLimitRecord>();
 const slidingLimiters = new Map<string, ReturnType<typeof createRateLimiter>>();
 
 const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-const BLOCK_DURATION_MS = 15 * 60 * 1000; // 15 minutes block
+const WINDOW_MS = 15 * 60 * 1000;
+const BLOCK_DURATION_MS = 15 * 60 * 1000;
 
-/**
- * Distributed sliding-window rate limiter backed by @upstash/ratelimit (with in-memory fallback).
- * Checks AND consumes 1 request atomically.
- */
 export async function consumeRateLimit(
   action: string,
   identifier: string,
@@ -257,7 +227,6 @@ export async function checkRateLimit(
     return { allowed: true, remainingAttempts: maxAttempts };
   }
 
-  // Check if currently blocked
   if (record.blockedUntil && record.blockedUntil > now) {
     const retryAfter = Math.ceil((record.blockedUntil - now) / 1000);
     return {
@@ -267,7 +236,6 @@ export async function checkRateLimit(
     };
   }
 
-  // Reset if window has elapsed
   if (now - record.firstAttempt > windowMs) {
     rateLimitBuckets.delete(cleanKey);
     return { allowed: true, remainingAttempts: maxAttempts };
@@ -336,7 +304,6 @@ export async function resetRateLimit(action: string, identifier: string): Promis
   }
 }
 
-// Backward-compatible wrappers for login
 export async function checkLoginRateLimit(identifier: string) {
   return checkRateLimit("login", identifier);
 }

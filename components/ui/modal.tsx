@@ -27,14 +27,12 @@ export function Modal({
   const titleId = useId();
   const descId = useId();
 
-  // Focus trap and scroll lock
   useEffect(() => {
     if (!isOpen) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement;
     document.body.style.overflow = "hidden";
 
-    // Handle keydown for Escape and Tab trap
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -65,7 +63,6 @@ export function Modal({
 
     window.addEventListener("keydown", handleKeyDown);
 
-    // Initial focus into modal
     const timer = setTimeout(() => {
       modalRef.current?.focus();
     }, 50);
@@ -92,14 +89,13 @@ export function Modal({
       role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
     >
-      {/* Flat backdrop (no heavy blur) */}
+
       <div
         className="fixed inset-0 bg-navy-deep/60 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog container */}
       <div
         ref={modalRef}
         role="dialog"

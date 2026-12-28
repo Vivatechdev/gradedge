@@ -43,7 +43,6 @@ export default async function SubjectsIndexPage() {
     }
   }
 
-  // Fallback subjects if unseeded
   if (subjects.length === 0) {
     subjects = [
       {

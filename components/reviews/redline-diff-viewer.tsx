@@ -112,7 +112,7 @@ export function RedlineDiffViewer({
 
   return (
     <div className="bg-white border border-tone-rule rounded-[2px] overflow-hidden">
-      {/* Header Controls */}
+
       <div className="p-4 bg-paper border-b border-tone-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -128,7 +128,6 @@ export function RedlineDiffViewer({
           </p>
         </div>
 
-        {/* View Mode Switcher */}
         <div className="flex items-center gap-1.5 self-start sm:self-auto">
           <div className="bg-white border border-tone-rule rounded-[2px] p-0.5 flex items-center text-xs">
             <button
@@ -184,7 +183,6 @@ export function RedlineDiffViewer({
         </div>
       </div>
 
-      {/* Diff Metrics Bar */}
       <div className="px-4 py-2 bg-stone-50/70 border-b border-tone-rule flex items-center justify-between text-[11px] font-sans text-stone-500">
         <div className="flex items-center gap-3">
           <span className="text-emerald-700 font-semibold">+68 words inserted</span>
@@ -195,7 +193,6 @@ export function RedlineDiffViewer({
         <span className="text-stone-400 hidden sm:inline">Austin (2011) and Rosenbaum (1983) applied</span>
       </div>
 
-      {/* Content Rendering Body */}
       <div className="p-5 space-y-6">
         {SAMPLE_PARAGRAPHS.map((para) => (
           <div key={para.id} className="space-y-3 pb-5 border-b border-tone-rule/60 last:border-none last:pb-0">
@@ -203,7 +200,6 @@ export function RedlineDiffViewer({
               {para.sectionTitle}
             </span>
 
-            {/* Inline Markup View */}
             {viewMode === "inline" && (
               <div className="p-4 bg-paper rounded-[2px] border border-tone-rule text-xs font-serif leading-relaxed text-stone-800">
                 {para.revisedSegments.map((seg, idx) => {
@@ -232,7 +228,6 @@ export function RedlineDiffViewer({
               </div>
             )}
 
-            {/* Side-by-Side Split View */}
             {viewMode === "split" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-serif leading-relaxed">
                 <div className="p-3.5 bg-paper rounded-[2px] border border-tone-rule">
@@ -255,7 +250,6 @@ export function RedlineDiffViewer({
               </div>
             )}
 
-            {/* Clean Accepted View */}
             {viewMode === "clean" && (
               <div className="p-4 bg-white rounded-[2px] border border-emerald-300 text-xs font-serif leading-relaxed text-stone-900">
                 <p>
@@ -267,7 +261,6 @@ export function RedlineDiffViewer({
               </div>
             )}
 
-            {/* Margin Faculty Note */}
             {showComments && para.mentorComment && (
               <div className="ml-2 sm:ml-4 p-3 bg-amber-50/80 border-l-2 border-l-amber-500 rounded-r-[2px] border-t border-b border-r border-amber-200 text-xs font-sans">
                 <div className="flex items-center justify-between mb-0.5">

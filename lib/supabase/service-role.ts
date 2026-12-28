@@ -27,10 +27,6 @@ function createMockServiceRoleClient() {
   } as any;
 }
 
-/**
- * Service-role client for background webhooks and system tasks only.
- * Bypasses Row Level Security (RLS) — do NOT use in client components or untrusted server contexts.
- */
 export function createServiceRoleClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

@@ -7,7 +7,6 @@ export async function GET() {
     const { user } = await requireUser();
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch student's accelerator application
     const { data: applications, error: appErr } = await supabase
       .from("program_applications")
       .select("id, program, stage_of_research, topic_summary, goals, status, admin_notes, created_at, updated_at")
@@ -24,7 +23,6 @@ export async function GET() {
       return NextResponse.json({ application: null, isPaid: false });
     }
 
-    // 2. Check if tuition has been paid (payment purpose = 'program' and status = 'succeeded')
     const { data: payments } = await supabase
       .from("payments")
       .select("id, amount_minor, currency, status, created_at")
@@ -35,7 +33,6 @@ export async function GET() {
 
     const isPaid = (payments && payments.length > 0) || false;
 
-    // Cohort timetable details (if accepted and paid)
     const cohortDetails = {
       cohortName: "Doctoral Completion Cohort 2026-B",
       startDate: "November 23, 2026",

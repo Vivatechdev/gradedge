@@ -48,7 +48,6 @@ export async function POST(req: NextRequest) {
       continue;
     }
 
-    // Find or create user account for invite
     let userId: string | null = null;
     const { data: existingProfile } = await adminSb
       .from("profiles")

@@ -31,7 +31,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Application not found" }, { status: 404 });
   }
 
-  // Strictly block declined or non-shortlisted applicants from ID verification
   if (!["shortlisted", "id_pending", "id_failed"].includes(app.status)) {
     return NextResponse.json(
       { error: "ID verification is only available for shortlisted applicants." },
@@ -125,7 +124,6 @@ export async function POST(req: NextRequest) {
     country: app.country || "NG",
   });
 
-  // Never store ID numbers: only provider, reference, status, consent timestamp, and private paths
   await adminSb.from("application_id_verifications").insert({
     application_id: app.id,
     provider: session.provider,

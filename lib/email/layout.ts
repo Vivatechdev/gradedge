@@ -1,8 +1,4 @@
-/**
- * GradEdge Branded Email Layout Generator
- * Generates clean, accessible, academic HTML emails with text-only fallbacks.
- * Palettes: Navy (#14263F), Gold (#C8963E), Paper/Cream (#FAF8F4 / #FBF5E9), Ink (#2B2B2B)
- */
+
 
 export interface EmailLayoutOptions {
   title: string;
@@ -46,7 +42,7 @@ export function renderBrandedLayout({
       <td align="center">
         <!-- Main Card Container -->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 580px; background-color: #FFFFFF; border: 1px solid #E4DFD5; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(20, 38, 63, 0.05);">
-          
+
           <!-- Branded Navy Header -->
           <tr>
             <td style="background-color: #14263F; padding: 24px 32px; border-bottom: 3px solid #C8963E;">
@@ -119,7 +115,6 @@ export function renderBrandedLayout({
 </body>
 </html>`;
 
-  // Generate plain text fallback
   const text = convertHtmlToText(bodyHtml, displayHeadline, customIntro, reason, siteUrl, isMarketing, unsubscribeUrl);
 
   return { html, text };
@@ -144,7 +139,7 @@ function convertHtmlToText(
   isMarketing: boolean,
   unsubscribeUrl?: string
 ): string {
-  // Strip tags and normalize paragraphs
+
   let plain = bodyHtml
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<br\s*[\/]?>/gi, "\n")

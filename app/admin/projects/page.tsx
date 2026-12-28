@@ -78,7 +78,7 @@ export default function AdminProjectsPage() {
       }}
     >
       <div className="space-y-6 max-w-6xl">
-        {/* Top Header and Actions */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -106,7 +106,6 @@ export default function AdminProjectsPage() {
           </div>
         </div>
 
-        {/* Operational Metrics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card background="white" className="border-tone-rule shadow-2xs">
             <CardHeader className="pb-2">
@@ -161,7 +160,6 @@ export default function AdminProjectsPage() {
           </Card>
         </div>
 
-        {/* Filter Bar and Search */}
         <div className="bg-white border border-tone-rule rounded-[4px] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
@@ -199,7 +197,6 @@ export default function AdminProjectsPage() {
           </div>
         </div>
 
-        {/* Project Briefs Table */}
         <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
           <div className="md:hidden divide-y divide-tone-rule">
             {filtered.length === 0 ? (

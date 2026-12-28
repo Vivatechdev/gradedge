@@ -1,8 +1,4 @@
-/**
- * Single source of truth for all public navigation links.
- * Used by: PublicHeader, PublicFooter, mobile menu, /sitemap page, sitemap.xml.
- * Edit here — all consumers update automatically.
- */
+
 
 export interface NavItem {
   label: string;
@@ -130,7 +126,6 @@ export const LEGAL_LINKS: NavItem[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-/** Flat list of all public URLs for sitemap generation */
 export const ALL_STATIC_ROUTES: string[] = [
   "/",
   "/about",

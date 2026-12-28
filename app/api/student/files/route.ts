@@ -17,14 +17,13 @@ const ALLOWED_MIME_TYPES = [
   "application/x-zip-compressed",
 ];
 
-const MAX_FILE_SIZE = 26214400; // 25 MB
+const MAX_FILE_SIZE = 26214400;
 
 export async function GET() {
   try {
     const { user } = await requireUser();
     const supabase = createServiceRoleClient();
 
-    // Fetch user's files with project title
     const { data: files, error } = await supabase
       .from("files")
       .select("id, project_id, file_name, mime_type, size_bytes, visibility, version_label, notes, uploaded_at, bucket_path, projects(id, title)")
@@ -35,7 +34,6 @@ export async function GET() {
       throw error;
     }
 
-    // Generate signed preview/download URLs (valid 1 hour)
     const filesWithSignedUrls = await Promise.all(
       (files || []).map(async (f: any) => {
         let signedUrl = "";
@@ -65,7 +63,6 @@ export async function GET() {
       })
     );
 
-    // Also fetch user's projects for project assignment selector
     const { data: userProjects } = await supabase
       .from("projects")
       .select("id, title")
@@ -97,7 +94,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file provided for upload." }, { status: 400 });
     }
 
-    // Size validation
     if (file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
         { error: `File size exceeds 25 MB limit (${Math.round(file.size / 1024 / 1024)} MB).` },
@@ -105,7 +101,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Type validation
     const mimeType = file.type || "application/octet-stream";
     const fileName = file.name;
     const ext = fileName.split(".").pop()?.toLowerCase();
@@ -118,7 +113,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify project ownership if projectId is provided
     let verifiedProjectId: string | null = null;
     if (projectId && projectId.length === 36) {
       const { data: ownedProject } = await supabase
@@ -137,12 +131,10 @@ export async function POST(req: NextRequest) {
       verifiedProjectId = ownedProject.id;
     }
 
-    // Read bytes
     const buffer = Buffer.from(await file.arrayBuffer());
     const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
     const bucketPath = `${user.id}/${Date.now()}_${safeName}`;
 
-    // Upload to private Supabase Storage 'project-files'
     const { error: uploadErr } = await supabase.storage
       .from("project-files")
       .upload(bucketPath, buffer, {
@@ -155,7 +147,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Storage upload failed: ${uploadErr.message}` }, { status: 500 });
     }
 
-    // Insert database record in 'files'
     const { data: fileRecord, error: insertErr } = await supabase
       .from("files")
       .insert({
@@ -177,7 +168,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: insertErr.message }, { status: 500 });
     }
 
-    // Audit log
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "file_uploaded",

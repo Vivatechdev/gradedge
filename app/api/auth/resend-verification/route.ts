@@ -19,7 +19,6 @@ export async function POST(request: Request) {
 
     const { email } = result.data;
 
-    // Rate limit resend verification (e.g. max 3 requests per 15 mins)
     const rateLimit = await checkRateLimit("resend-verification", email, 3, 15 * 60 * 1000);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
@@ -61,7 +60,6 @@ export async function POST(request: Request) {
       }).catch((err) => console.error("[Resend Verification Email Error]", err));
     }
 
-    // Always return safe neutral success
     return NextResponse.json({
       success: true,
       message: "If your account is pending verification, a new confirmation link has been sent.",

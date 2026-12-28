@@ -105,7 +105,7 @@ export default function AdminBookingsPage() {
       }}
     >
       <div className="space-y-6 max-w-6xl">
-        {/* Top Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -132,7 +132,6 @@ export default function AdminBookingsPage() {
           </div>
         </div>
 
-        {/* Operational Counters */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card background="white" className="border-tone-rule shadow-2xs">
             <CardHeader className="pb-2">
@@ -190,7 +189,6 @@ export default function AdminBookingsPage() {
           </Card>
         </div>
 
-        {/* Tab Selection */}
         <div className="flex items-center gap-3 border-b border-tone-rule pb-2">
           <button
             onClick={() => setActiveTab("sessions")}
@@ -224,7 +222,6 @@ export default function AdminBookingsPage() {
           </button>
         </div>
 
-        {/* Tab 1: Scheduled Sessions */}
         {activeTab === "sessions" && (
           <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
             <div className="p-4 border-b border-tone-rule bg-paper flex items-center justify-between">
@@ -351,7 +348,6 @@ export default function AdminBookingsPage() {
           </div>
         )}
 
-        {/* Tab 2: Leads with Linked Account */}
         {activeTab === "leads" && (
           <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
             <div className="md:hidden divide-y divide-tone-rule">
@@ -417,7 +413,6 @@ export default function AdminBookingsPage() {
           </div>
         )}
 
-        {/* Tab 3: Faculty Mentor Pool */}
         {activeTab === "mentors" && (
           <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
             <div className="md:hidden divide-y divide-tone-rule">

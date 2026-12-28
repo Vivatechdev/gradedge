@@ -98,7 +98,7 @@ export const ProgramApplicationSchema = z.object({
   completed_summary: z.string().min(10, "Please outline what you have completed so far"),
   desired_outcomes: z.string().min(10, "Please describe what you want from the accelerator program"),
   preferred_start: z.string().min(2, "Please choose your preferred start timeframe"),
-  // Backward compatibility fields
+
   full_name: z.string().optional(),
   study_level: z.string().optional(),
   field_of_study: z.string().optional(),
@@ -279,5 +279,4 @@ export const newsletterSchema = NewsletterSchema;
 export const workshopRequestSchema = WorkshopRequestSchema;
 export const programApplicationSchema = ProgramApplicationSchema;
 export const blogPostSchema = BlogPostSchema;
-
 

@@ -37,9 +37,6 @@ function wrapLine(text: string, maxChars: number): string[] {
   return out.length > 0 ? out : [""];
 }
 
-/**
- * Generates a clean PDF 1.4 copy of the signed Mentor Services Agreement.
- */
 export function generateAgreementPdfBuffer(params: AgreementPdfParams): Buffer {
   const plainLines: string[] = [];
   const rawParagraphs = params.renderedText
@@ -63,7 +60,6 @@ export function generateAgreementPdfBuffer(params: AgreementPdfParams): Buffer {
   plainLines.push(`IP Address: ${params.ipAddress}`);
   plainLines.push(`User Agent Hash: ${params.userAgentHash}`);
 
-  // Paginate lines (max ~46 lines per page)
   const linesPerPage = 46;
   const pages: string[][] = [];
   for (let i = 0; i < plainLines.length; i += linesPerPage) {
@@ -74,7 +70,6 @@ export function generateAgreementPdfBuffer(params: AgreementPdfParams): Buffer {
   const objects: string[] = [];
   const pageObjNums: number[] = [];
 
-  // Obj 1: Catalog, Obj 2: Pages, Obj 3: Helvetica, Obj 4: Helvetica-Bold
   const fontRegularNum = 3;
   const fontBoldNum = 4;
   let nextObj = 5;
@@ -86,7 +81,7 @@ export function generateAgreementPdfBuffer(params: AgreementPdfParams): Buffer {
     pageObjNums.push(pageObj);
 
     const cmds: string[] = [];
-    // Navy top accent bar
+
     cmds.push("0.078 0.149 0.247 rg 0 765 612 27 re f");
     cmds.push("BT /F2 11 Tf 1 1 1 rg 50 774 Td (" + escapePdfText(`${params.title} (v${params.version})`) + ") Tj ET");
 

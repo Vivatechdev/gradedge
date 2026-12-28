@@ -37,15 +37,9 @@ export interface PriceLookupResult {
   isApproximate?: boolean;
 }
 
-/**
- * Server-Side Price Lookup
- * Rule 9: Never accept a price from the client.
- * All prices are strictly determined and verified on the server.
- */
 export async function lookupPrice(params: PriceLookupParams): Promise<PriceLookupResult> {
   const { purpose, currency } = params;
 
-  // 1. Paid Session Booking (60-minute one-on-one consultation/tutoring)
   if (purpose === "booking") {
     const itemId = params.packageId || params.serviceSlug || "session-60";
     const priceRes = await getPriceForItem(itemId, currency as SupportedCurrency);
@@ -92,7 +86,6 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
     };
   }
 
-  // 2. Academic Package
   if (purpose === "package") {
     let matchedPackage = null;
     let serviceTitle = "Academic Mentoring";
@@ -108,7 +101,7 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
     }
 
     if (!matchedPackage) {
-      // Search all services
+
       for (const svc of Object.values(SERVICES_CONTENT)) {
         const p = svc.packages.find(
           (pkg: ServicePackage) => pkg.id === params.packageId || pkg.name.toLowerCase() === params.packageId?.toLowerCase()
@@ -128,7 +121,6 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
     const priceRes = await getPriceForItem(matchedPackage.id, currency as SupportedCurrency);
     let amountMinor = priceRes.amountMinor;
 
-    // If no explicit DB or fallback price for this package id, use package default price
     if (priceRes.isFallbackUsd && currency === "NGN") {
       amountMinor = matchedPackage.price_ngn * 100;
     } else if (priceRes.isFallbackUsd && currency === "USD") {
@@ -169,7 +161,6 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
     };
   }
 
-  // 3. Accelerator Program (Full or Installments)
   if (purpose === "program") {
     const isInstallment = Boolean(params.isInstallment);
     const installmentTotal = params.installmentTotal || 3;
@@ -248,7 +239,6 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
     }
   }
 
-  // 4. Membership Plans
   if (purpose === "membership") {
     const planKey = (params.planId || "scholar").toLowerCase();
     const isFellow = planKey.includes("fellow") || planKey.includes("doctoral");
@@ -295,9 +285,6 @@ export async function lookupPrice(params: PriceLookupParams): Promise<PriceLooku
   throw new Error(`Unsupported payment purpose: ${purpose}`);
 }
 
-/**
- * Creates an initiated payment record in the database
- */
 export async function createPaymentRecord({
   userId,
   customerEmail,
@@ -343,7 +330,6 @@ export async function createPaymentRecord({
     throw new Error(`Failed to create payment record: ${error.message}`);
   }
 
-  // Log initiated attempt to audit_log
   await supabase.from("audit_log").insert({
     actor_id: userId || null,
     action: "payment_initiated",
@@ -360,10 +346,6 @@ export async function createPaymentRecord({
   return data;
 }
 
-/**
- * Handles Successful Payment (Idempotent)
- * Used by both the server verification return route and the Paystack webhook.
- */
 export async function processPaymentSuccess({
   providerReference,
   rawPayload,
@@ -377,7 +359,6 @@ export async function processPaymentSuccess({
 }) {
   const supabase = createServiceRoleClient();
 
-  // 1. Fetch payment record
   const { data: payment, error: fetchErr } = await supabase
     .from("payments")
     .select("*")
@@ -388,12 +369,10 @@ export async function processPaymentSuccess({
     throw new Error(`Payment record with reference '${providerReference}' not found.`);
   }
 
-  // IDEMPOTENCY CHECK: If already succeeded, return immediately
   if (payment.status === "succeeded") {
     return { success: true, payment, idempotent: true };
   }
 
-  // SECURITY CHECK: Verify settled amount and currency match the initiated payment record
   const payloadAmount =
     typeof verifiedAmountMinor === "number"
       ? verifiedAmountMinor
@@ -418,7 +397,6 @@ export async function processPaymentSuccess({
 
   const now = new Date().toISOString();
 
-  // 2. Mark payment as succeeded
   const { error: updateErr } = await supabase
     .from("payments")
     .update({
@@ -432,7 +410,6 @@ export async function processPaymentSuccess({
     throw new Error(`Failed to update payment status: ${updateErr.message}`);
   }
 
-  // 3. Fetch business details for receipt from settings
   const { data: settingsRows } = await supabase.from("settings").select("key, value");
   const settingsMap = new Map((settingsRows || []).map((r: any) => [r.key, r.value]));
 
@@ -443,7 +420,6 @@ export async function processPaymentSuccess({
       (settingsMap.get("refund_policy_url") as string) || "https://getgradedge.com/legal/terms#refunds",
   };
 
-  // 4. Generate random numeric receipt ID and store invoice record
   const randomReceiptId = String(Math.floor(1000000000 + Math.random() * 9000000000));
   const items: InvoiceItem[] = payment.metadata?.items || [
     {
@@ -473,7 +449,6 @@ export async function processPaymentSuccess({
 
   const invoiceNumber = invoice?.number || randomReceiptId;
 
-  // 5. Generate PDF invoice in brand style
   let pdfBuffer: Buffer | undefined;
   let pdfUrl: string | undefined;
 
@@ -490,7 +465,6 @@ export async function processPaymentSuccess({
       businessDetails,
     });
 
-    // Upload privately to Supabase Storage 'invoices' bucket
     const storagePath = `${invoiceNumber}.pdf`;
     const { error: uploadErr } = await supabase.storage
       .from("invoices")
@@ -507,10 +481,8 @@ export async function processPaymentSuccess({
     console.error("[PDF Invoice Generation Error]", pdfErr);
   }
 
-  // 6. Activate whatever was paid for
   await activatePurchasedItem({ payment, supabase, invoiceNumber, pdfBuffer });
 
-  // 7. Dispatch student in-app notification if user is registered
   if (payment.user_id) {
     await supabase.from("notifications").insert({
       user_id: payment.user_id,
@@ -521,7 +493,6 @@ export async function processPaymentSuccess({
     });
   }
 
-  // 8. Log state change to audit_log
   await supabase.from("audit_log").insert({
     actor_id: payment.user_id || null,
     action: "payment_succeeded",
@@ -539,9 +510,6 @@ export async function processPaymentSuccess({
   return { success: true, payment, invoiceNumber, pdfUrl, idempotent: false };
 }
 
-/**
- * Activates the paid service, booking, package, program, or membership
- */
 async function activatePurchasedItem({
   payment,
   supabase,
@@ -557,13 +525,12 @@ async function activatePurchasedItem({
   const customerName = payment.customer_name || "Academic Candidate";
   const amountFormatted = formatMoney(payment.amount_minor, payment.currency);
 
-  // A. PAID SESSION BOOKING
   if (payment.purpose === "booking" && payment.related_id) {
     const bookingId = payment.related_id;
     const { data: booking } = await supabase.from("bookings").select("*").eq("id", bookingId).single();
 
     if (booking) {
-      // Confirm booking
+
       await supabase
         .from("bookings")
         .update({
@@ -573,7 +540,6 @@ async function activatePurchasedItem({
         })
         .eq("id", bookingId);
 
-      // Auto-assign mentor if needed
       if (!booking.mentor_id) {
         const mentorId = await assignMentorForBooking({
           serviceId: booking.service_id,
@@ -585,7 +551,6 @@ async function activatePurchasedItem({
         }
       }
 
-      // Generate .ics calendar invite
       const startsDate = new Date(booking.starts_at);
       const endsDate = new Date(booking.ends_at);
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
@@ -600,7 +565,6 @@ async function activatePurchasedItem({
         location: booking.meeting_url || undefined,
       });
 
-      // Send confirmation email
       await sendBookingConfirmationEmail({
         to: customerEmail,
         name: customerName,
@@ -664,9 +628,8 @@ async function activatePurchasedItem({
     const meta = payment.metadata || {};
     if (payment.user_id) {
       const periodEnd = new Date();
-      periodEnd.setDate(periodEnd.getDate() + 30); // 30-day billing cycle
+      periodEnd.setDate(periodEnd.getDate() + 30);
 
-      // Insert or update membership
       await supabase.from("memberships").upsert({
         user_id: payment.user_id,
         plan_id: meta.plan_id || "00000000-0000-0000-0001-000000000001",
@@ -689,9 +652,6 @@ async function activatePurchasedItem({
   }
 }
 
-/**
- * Handles Payment Failure / Cancellation
- */
 export async function processPaymentFailure({
   providerReference,
   reason,
@@ -720,7 +680,6 @@ export async function processPaymentFailure({
     })
     .eq("id", payment.id);
 
-  // If this was a booking, leave slot open or cancel pending booking
   if (payment.purpose === "booking" && payment.related_id) {
     await supabase
       .from("bookings")
@@ -744,9 +703,6 @@ export async function processPaymentFailure({
   });
 }
 
-/**
- * Handles Refund Execution by Admin
- */
 export async function processPaymentRefund({
   paymentId,
   amountMinor,
@@ -776,7 +732,6 @@ export async function processPaymentRefund({
 
   const refundMinor = amountMinor || payment.amount_minor;
 
-  // Execute refund via provider
   const refundRes = await paymentProvider.refund({
     transactionReference: payment.provider_reference,
     amountMinor: refundMinor,
@@ -787,7 +742,6 @@ export async function processPaymentRefund({
     throw new Error("Payment provider declined refund request.");
   }
 
-  // Update status
   await supabase
     .from("payments")
     .update({
@@ -798,7 +752,6 @@ export async function processPaymentRefund({
 
   const invoiceNumber = payment.invoices?.[0]?.number || `GE-${new Date().getFullYear()}-0001`;
 
-  // Dispatch refund email
   if (payment.customer_email) {
     await sendRefundConfirmationEmail({
       to: payment.customer_email,
@@ -809,7 +762,6 @@ export async function processPaymentRefund({
     });
   }
 
-  // Audit log
   await supabase.from("audit_log").insert({
     actor_id: adminId,
     action: "payment_refunded",

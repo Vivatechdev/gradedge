@@ -44,7 +44,6 @@ export default async function BookConsultationPage() {
     redirect("/complete-profile?returnTo=/book");
   }
 
-  // Check free consultation limits (supports optional max_free_calls override column if migrated)
   const now = new Date();
   let maxFreeCalls = 2;
   const { data: limitRow } = await adminSupabase
@@ -115,7 +114,7 @@ export default async function BookConsultationPage() {
       />
 
       <div className="site-container py-12 md:py-16 max-w-4xl space-y-12">
-        {/* Interactive Advisory Booking Chamber */}
+
         <section>
           <AdvisoryBookingChamber
             initialProfile={{
@@ -128,7 +127,6 @@ export default async function BookConsultationPage() {
           />
         </section>
 
-        {/* What to expect */}
         <section className="space-y-4 pt-4 border-t border-tone-rule">
           <div className="space-y-1">
             <span className="type-micro text-tone-muted">Advisory Protocol</span>

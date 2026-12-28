@@ -9,7 +9,6 @@ export async function GET(req: Request) {
     const { user } = await requireUser();
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch business hours response window from settings
     const { data: windowSetting } = await supabase
       .from("settings")
       .select("value")
@@ -19,7 +18,6 @@ export async function GET(req: Request) {
     const responseWindow =
       (windowSetting?.value as string) || "24 business hours (Monday–Friday, 9:00 AM – 6:00 PM)";
 
-    // 2. Fetch threads for this student
     const { data: threads, error } = await supabase
       .from("message_threads")
       .select("id, subject, last_message_at, mentor_id, mentors:profiles!message_threads_mentor_id_fkey(full_name, email), messages(id, sender_id, body, created_at, read_at, attachment_file_id, files(file_name, bucket_path))")
@@ -79,7 +77,6 @@ export async function POST(req: Request) {
 
     let activeThreadId = threadId;
 
-    // Verify ownership if replying to an existing thread
     if (activeThreadId) {
       const { data: existingThread } = await supabase
         .from("message_threads")
@@ -96,7 +93,6 @@ export async function POST(req: Request) {
       }
     }
 
-    // Verify file ownership if attaching a file
     if (attachmentFileId) {
       const { data: ownedFile } = await supabase
         .from("files")
@@ -113,9 +109,8 @@ export async function POST(req: Request) {
       }
     }
 
-    // Create new thread if needed
     if (!activeThreadId) {
-      // Find assigned mentor if any
+
       const { data: project } = await supabase
         .from("projects")
         .select("mentor_id")
@@ -139,7 +134,6 @@ export async function POST(req: Request) {
       activeThreadId = newThread.id;
     }
 
-    // Insert message
     const { data: newMsg, error: mErr } = await supabase
       .from("messages")
       .insert({
@@ -153,13 +147,11 @@ export async function POST(req: Request) {
 
     if (mErr) throw mErr;
 
-    // Update thread last_message_at
     await supabase
       .from("message_threads")
       .update({ last_message_at: new Date().toISOString() })
       .eq("id", activeThreadId);
 
-    // Mark previous incoming messages in this thread as read
     await supabase
       .from("messages")
       .update({ read_at: new Date().toISOString() })
@@ -167,7 +159,6 @@ export async function POST(req: Request) {
       .neq("sender_id", user.id)
       .is("read_at", null);
 
-    // Fetch thread and sender profile for notification and email digest
     const { data: threadData } = await supabase
       .from("message_threads")
       .select("id, subject, student_id, mentor_id")
@@ -180,7 +171,7 @@ export async function POST(req: Request) {
       const senderName = user.user_metadata?.full_name || "Research Colleague";
 
       if (recipientId) {
-        // Fetch recipient email
+
         const { data: recipientProfile } = await supabase
           .from("profiles")
           .select("email, full_name")
@@ -198,7 +189,6 @@ export async function POST(req: Request) {
           });
         }
 
-        // Create in-app notification for recipient
         await createNotification({
           userId: recipientId,
           type: "mentor_message",

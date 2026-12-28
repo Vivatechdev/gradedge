@@ -60,7 +60,7 @@ export function Table<T extends Record<string, unknown>>({
 
   return (
     <div className={cn("w-full border border-tone-rule bg-white rounded-[2px] overflow-hidden", className)}>
-      {/* Desktop / Tablet view: Dense, hairline rows, sticky header, zebra off */}
+
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left text-sm text-tone-body border-collapse">
           <thead
@@ -129,7 +129,6 @@ export function Table<T extends Record<string, unknown>>({
         </table>
       </div>
 
-      {/* Mobile view: Responsive collapse to stacked card rows */}
       <div className="sm:hidden divide-y divide-tone-rule">
         {sortedData.length === 0 ? (
           <div className="p-6 text-center text-xs text-tone-muted italic">{emptyMessage}</div>

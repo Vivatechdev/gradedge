@@ -42,7 +42,6 @@ export async function POST(request: Request) {
       referral_source: referral_source || "",
     };
 
-    // 1. Rate limiting on registration (5 attempts per 15 mins)
     const rateLimit = await checkRateLimit("register", email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
@@ -60,7 +59,6 @@ export async function POST(request: Request) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const safeNext = sanitizeNextPath(json.next, "/student");
 
-    // 2. Generate signup user & verification token via Admin API (bypasses Supabase default localhost mailer)
     const { data: linkData, error: authError } = await adminSupabase.auth.admin.generateLink({
       type: "signup",
       email,
@@ -87,7 +85,7 @@ export async function POST(request: Request) {
         authError.message.toLowerCase().includes("unique constraint") ||
         authError.message.toLowerCase().includes("already been registered")
       ) {
-        // Check if existing user is still unconfirmed; if so, resend a fresh verification link
+
         const { data: existingProfile } = await adminSupabase
           .from("profiles")
           .select("id")
@@ -150,7 +148,7 @@ export async function POST(request: Request) {
     const nowIso = new Date().toISOString();
 
     if (user) {
-      // 3. Upsert public.profiles with role = 'student' and completed profile details
+
       await adminSupabase.from("profiles").upsert(
         {
           id: user.id,
@@ -174,7 +172,6 @@ export async function POST(request: Request) {
         { onConflict: "id" }
       );
 
-      // 4. Send branded verification email via Resend pointing directly to production domain
       if (hashedToken) {
         const verificationUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
           hashedToken

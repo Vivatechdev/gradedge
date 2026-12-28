@@ -68,7 +68,6 @@ export function DashboardShell({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
-  // Student Navigation Items
   const studentNav: DashboardNavSubItem[] = [
     { label: "Overview", href: "/student", icon: LayoutDashboard },
     { label: "My Projects", href: "/student/projects", icon: FolderKanban },
@@ -85,7 +84,6 @@ export function DashboardShell({
     { label: "Settings", href: "/student/settings", icon: Settings },
   ];
 
-  // Admin Navigation Items
   const adminNav: DashboardNavSubItem[] = [
     { label: "Operations", href: "/admin", icon: LayoutDashboard },
     { label: "Admissions Desk", href: "/admin/applications", icon: FileCheck },
@@ -105,7 +103,6 @@ export function DashboardShell({
     { label: "Platform Settings", href: "/admin/settings", icon: Settings },
   ];
 
-  // Mentor Navigation Items
   const mentorNav: DashboardNavSubItem[] = [
     { label: "Faculty Desk", href: "/mentor", icon: LayoutDashboard },
     { label: "Doctoral Mentees", href: "/mentor/mentees", icon: Users },
@@ -121,7 +118,7 @@ export function DashboardShell({
 
   return (
     <div className="min-h-screen bg-paper flex flex-col md:flex-row text-tone-body overflow-x-hidden max-w-full">
-      {/* Left Sidebar (Desktop / Tablet) */}
+
       <aside
         data-tone="navy-deep"
         className={cn(
@@ -130,7 +127,7 @@ export function DashboardShell({
         )}
       >
         <div>
-          {/* Sidebar Top: Logo Symbol / Full */}
+
           <div className="h-16 flex items-center px-4 border-b border-tone-rule justify-between">
             {collapsed ? (
               <Logo variant="symbol" href={homeHref} />
@@ -152,7 +149,6 @@ export function DashboardShell({
             </button>
           </div>
 
-          {/* Navigation Links */}
           <nav className="p-3 space-y-1" aria-label="Dashboard navigation">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -177,7 +173,6 @@ export function DashboardShell({
           </nav>
         </div>
 
-        {/* Sidebar Bottom: Back to Public Site and Academic Code Note */}
         <div className="p-3 border-t border-tone-rule">
           {!collapsed && (
             <div className="p-2.5 bg-white/5 border border-tone-rule rounded-[2px] mb-2 text-[11px] text-tone-muted">
@@ -195,9 +190,8 @@ export function DashboardShell({
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
-        {/* Top Header Bar */}
+
         <header className="h-14 sm:h-16 bg-white border-b border-tone-rule px-3.5 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-20">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
@@ -216,12 +210,10 @@ export function DashboardShell({
             </h1>
           </div>
 
-          {/* Right Header items: Notifications and Profile Dropdown */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            {/* Realtime Notification Bell */}
+
             <NotificationBell userId={user.id} role={role} />
 
-            {/* Profile Menu Dropdown */}
             <DropdownMenu
               trigger={
                 <div className="flex items-center gap-2.5 cursor-pointer select-none">
@@ -244,13 +236,13 @@ export function DashboardShell({
                   <span className="block text-[10px] text-stone-400 truncate mt-0.5">{user.institution}</span>
                 )}
               </div>
-              <DropdownItem onClick={() => { 
-                window.location.href = role === "admin" ? "/admin/settings" : role === "mentor" ? "/mentor/settings" : "/student/settings"; 
+              <DropdownItem onClick={() => {
+                window.location.href = role === "admin" ? "/admin/settings" : role === "mentor" ? "/mentor/settings" : "/student/settings";
               }}>
                 Account Profile and Settings
               </DropdownItem>
-              <DropdownItem onClick={() => { 
-                window.location.href = role === "admin" ? "/admin/settings" : role === "mentor" ? "/mentor/settings" : "/student/settings?tab=notifications"; 
+              <DropdownItem onClick={() => {
+                window.location.href = role === "admin" ? "/admin/settings" : role === "mentor" ? "/mentor/settings" : "/student/settings?tab=notifications";
               }}>
                 Notification Preferences
               </DropdownItem>
@@ -269,13 +261,11 @@ export function DashboardShell({
           </div>
         </header>
 
-        {/* Page Content Body */}
         <main className="flex-1 p-3.5 sm:p-6 md:p-8 pb-24 md:pb-8 max-w-6xl w-full mx-auto min-w-0">
           {children}
         </main>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile Navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 h-16 pb-[env(safe-area-inset-bottom)] bg-navy-deep border-t border-white/10 z-40 flex items-center justify-around px-1"
@@ -298,7 +288,6 @@ export function DashboardShell({
           );
         })}
 
-        {/* More Tab Button */}
         <button
           type="button"
           onClick={() => setMobileMoreOpen(true)}
@@ -315,7 +304,6 @@ export function DashboardShell({
         </button>
       </nav>
 
-      {/* Mobile "More" Drawer / Slide-Over Sheet */}
       {mobileMoreOpen && (
         <div
           className="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex flex-col justify-end"
@@ -328,7 +316,7 @@ export function DashboardShell({
             className="bg-navy-deep text-white border-t border-white/15 rounded-t-xl p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Drag Handle */}
+
             <div className="w-10 h-1 bg-white/25 rounded-full mx-auto -mt-1 mb-2" aria-hidden="true" />
 
             <div className="flex items-center justify-between pb-3 border-b border-white/10">

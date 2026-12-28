@@ -69,7 +69,7 @@ export default function MentorEarningsPage() {
       title="Honorarium and Payouts"
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -106,7 +106,6 @@ export default function MentorEarningsPage() {
           </div>
         </div>
 
-        {/* Financial Metrics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-1">
@@ -166,7 +165,6 @@ export default function MentorEarningsPage() {
           </Card>
         </div>
 
-        {/* Transactions Table */}
         <Card className="bg-white border-tone-rule">
           <CardHeader className="border-b border-tone-rule pb-4 flex flex-row items-center justify-between">
             <div>
@@ -263,7 +261,6 @@ export default function MentorEarningsPage() {
           </CardContent>
         </Card>
 
-        {/* Bank and Tax Profile */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-paper border-tone-rule">
             <CardContent className="p-4 space-y-2 text-xs font-sans">

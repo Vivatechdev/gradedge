@@ -12,7 +12,6 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    // Map backwards-compatible or alternative field names if needed
     const normalizedBody = {
       name: body.name || body.full_name,
       email: body.email,
@@ -34,7 +33,6 @@ export async function POST(request: NextRequest) {
 
     const data = parsed.data;
 
-    // Rate limiting (max 3 accelerator applications per 15 mins per IP/email)
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
     const rl = await consumeRateLimit("accelerator_app", `${ip}_${data.email.toLowerCase().trim()}`, 3, 15 * 60 * 1000);
     if (!rl.allowed) {
@@ -78,7 +76,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Send emails asynchronously
     await Promise.allSettled([
       sendAcceleratorApplicationAcknowledgement({
         to: data.email,

@@ -10,10 +10,6 @@ export async function POST(request: NextRequest) {
   return runPurge(request);
 }
 
-/**
- * Idempotent cron job that deletes government ID and selfie images from the private
- * `id-verification` bucket after `id_retention_days` post-decision.
- */
 async function runPurge(request: NextRequest) {
   return executeCronJob("mentor_id_retention_purge", request, async () => {
     const adminSb = createServiceRoleClient();

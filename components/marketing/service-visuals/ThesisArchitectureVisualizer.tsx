@@ -68,7 +68,7 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
 
   return (
     <div className={cn("border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs", className)}>
-      {/* Top Banner */}
+
       <div className="bg-cream/80 border-b border-tone-rule px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-gold shrink-0" />
@@ -82,7 +82,7 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-tone-rule">
-        {/* Left: Chapter Selector List (5 Cols) */}
+
         <div className="lg:col-span-5 bg-paper/50 divide-y divide-tone-rule">
           {CHAPTERS.map((ch, idx) => {
             const isSelected = selectedIdx === idx;
@@ -120,7 +120,6 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
           })}
         </div>
 
-        {/* Right: Detailed Chapter Inspection (7 Cols) */}
         <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 bg-white">
           <div className="border-b border-tone-rule pb-4 space-y-1.5">
             <div className="flex items-center justify-between">
@@ -140,7 +139,7 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
           </div>
 
           <div className="space-y-4">
-            {/* Common Supervisory Bottleneck */}
+
             <div className="p-4 bg-amber-500/5 border border-amber-600/20 rounded-[2px] space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
@@ -151,7 +150,6 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
               </p>
             </div>
 
-            {/* Mentor Intervention */}
             <div className="p-4 bg-paper border border-tone-rule rounded-[2px] space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-navy">
                 <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
@@ -162,7 +160,6 @@ export function ThesisArchitectureVisualizer({ className }: { className?: string
               </p>
             </div>
 
-            {/* Documented Deliverable */}
             <div className="p-4 bg-cream border border-gold/30 rounded-[2px] space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-tone-heading">
                 <FileText className="w-3.5 h-3.5 text-gold shrink-0" />

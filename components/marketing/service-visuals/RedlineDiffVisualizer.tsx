@@ -12,7 +12,7 @@ export function RedlineDiffVisualizer({ className }: { className?: string }) {
 
   return (
     <div className={cn("border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs", className)}>
-      {/* Header Bar */}
+
       <div className="bg-cream/80 border-b border-tone-rule px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Edit3 className="w-4 h-4 text-gold shrink-0" />
@@ -21,7 +21,6 @@ export function RedlineDiffVisualizer({ className }: { className?: string }) {
           </span>
         </div>
 
-        {/* Mode Tabs */}
         <div className="flex items-center gap-1 bg-white p-1 rounded-[2px] border border-tone-rule text-xs">
           <button
             type="button"
@@ -62,7 +61,6 @@ export function RedlineDiffVisualizer({ className }: { className?: string }) {
         </div>
       </div>
 
-      {/* Main Content Area */}
       <div className="p-6 sm:p-8">
         {activeMode === "tracked" && (
           <div className="space-y-6">
@@ -95,7 +93,6 @@ export function RedlineDiffVisualizer({ className }: { className?: string }) {
                 </span>
               </p>
 
-              {/* Marginal Comments Box */}
               <div className="mt-6 pt-4 border-t border-tone-rule/80 space-y-2 font-sans text-xs">
                 <div className="p-3 bg-amber-500/10 border-l-3 border-amber-600 rounded-[2px] text-tone-body">
                   <strong className="text-amber-900 block font-semibold mb-0.5">

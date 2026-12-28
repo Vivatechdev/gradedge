@@ -13,7 +13,7 @@ export interface HomeServiceItem {
 }
 
 export const HOME_SERVICES: HomeServiceItem[] = [
-  // Starting out
+
   {
     slug: "topic-proposal-development",
     title: "Topic and Proposal Development",
@@ -28,7 +28,7 @@ export const HOME_SERVICES: HomeServiceItem[] = [
     stageId: "starting-out",
     description: "Choose methodology, plan sampling instruments, and prepare institutional ethics applications.",
   },
-  // Doing the research
+
   {
     slug: "literature-review-support",
     title: "Literature Review Support",
@@ -64,7 +64,7 @@ export const HOME_SERVICES: HomeServiceItem[] = [
     stageId: "doing-research",
     description: "Integrate quantitative and qualitative research strands into a unified empirical methodology.",
   },
-  // Writing it up
+
   {
     slug: "dissertation-thesis-mentoring",
     title: "Dissertation and Thesis Mentoring",
@@ -100,7 +100,7 @@ export const HOME_SERVICES: HomeServiceItem[] = [
     stageId: "writing-up",
     description: "Specialized coaching for multilingual researchers to articulate conceptual ideas with clarity.",
   },
-  // Getting it out
+
   {
     slug: "journal-article-conversion",
     title: "Journal Article Conversion",
@@ -129,7 +129,7 @@ export const HOME_SERVICES: HomeServiceItem[] = [
     stageId: "getting-out",
     description: "Structure competitive research grant proposals and fellowship applications.",
   },
-  // Skills and training
+
   {
     slug: "defense-presentation-coaching",
     title: "Defense and Oral Defense Coaching",
@@ -181,7 +181,7 @@ export function HomeServicesTabs() {
 
   return (
     <div className="space-y-8">
-      {/* Accessible Filter Tabs */}
+
       <div
         role="tablist"
         aria-label="Filter services by research stage"
@@ -210,7 +210,6 @@ export function HomeServicesTabs() {
         })}
       </div>
 
-      {/* Two-Column List of Rows */}
       <div
         role="tabpanel"
         id={`service-panel-${activeTab}`}
@@ -222,7 +221,7 @@ export function HomeServicesTabs() {
             key={svc.slug}
             className="relative group border-t border-tone-rule pt-3.5 pb-4 transition-colors"
           >
-            {/* On hover, a short gold line appears on the top rule */}
+
             <span
               className="absolute top-0 left-0 w-0 group-hover:w-12 h-[2px] bg-gold transition-all duration-200 pointer-events-none"
               aria-hidden="true"
@@ -232,16 +231,16 @@ export function HomeServicesTabs() {
               className="block focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
             >
               <div className="flex items-baseline justify-between gap-3">
-                {/* Service name in serif, changes color on hover */}
+
                 <h3 className="font-serif text-base sm:text-lg font-medium text-tone-heading group-hover:text-navy transition-colors">
                   {svc.title}
                 </h3>
-                {/* Small stage tag at the right */}
+
                 <span className="text-[10px] font-sans uppercase tracking-wider text-tone-muted px-2 py-0.5 rounded-[2px] bg-cream/80 border border-tone-rule/60 shrink-0 select-none">
                   {svc.stage}
                 </span>
               </div>
-              {/* One line of description */}
+
               <p className="text-xs sm:text-sm text-tone-muted truncate line-clamp-1 mt-1 font-sans">
                 {svc.description}
               </p>

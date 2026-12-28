@@ -51,7 +51,6 @@ export async function POST(req: NextRequest) {
   if (body?.action === "submit_quiz") {
     const answers = (body?.answers || {}) as Record<string, number>;
 
-    // Enforce 1-hour cooldown after a failed attempt
     const { data: lastAttempt } = await adminSb
       .from("mentor_quiz_attempts")
       .select("passed, attempted_at")

@@ -92,7 +92,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Save availability_rules & availability_exceptions
     if (Array.isArray(body?.availability_rules)) {
       await adminSb.from("availability_rules").delete().eq("mentor_id", user.id);
       const validRules = body.availability_rules

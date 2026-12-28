@@ -51,16 +51,13 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [triggeringCron, setTriggeringCron] = useState(false);
 
-  // Email template state
   const [templates, setTemplates] = useState<Record<string, TemplateConfig>>(DEFAULT_EMAIL_TEMPLATES);
   const [selectedTemplateKey, setSelectedTemplateKey] = useState<EmailTemplateKey>("welcome");
 
-  // Operational settings
   const [mentorResponseWindow, setMentorResponseWindow] = useState(
     "24 business hours (Monday–Friday, 9:00 AM – 6:00 PM)"
   );
 
-  // Cron runs
   const [cronRuns, setCronRuns] = useState<any[]>([]);
 
   useEffect(() => {
@@ -149,7 +146,6 @@ export default function AdminSettingsPage() {
         type: "success",
       });
 
-      // Reload settings and cron runs
       const reload = await fetch("/api/admin/settings");
       if (reload.ok) {
         const d = await reload.json();
@@ -223,7 +219,7 @@ export default function AdminSettingsPage() {
       user={{ name: "Platform Administrator", email: "support@getgradedge.com" }}
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-tone-rule pb-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Governance and Infrastructure</span>
@@ -245,7 +241,6 @@ export default function AdminSettingsPage() {
           </Button>
         </div>
 
-        {/* Tab Controls */}
         <div className="flex border-b border-tone-rule gap-6 text-xs font-medium">
           <button
             type="button"
@@ -287,10 +282,9 @@ export default function AdminSettingsPage() {
           </button>
         </div>
 
-        {/* TAB 1: EMAIL TEMPLATES */}
         {activeTab === "email" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Template Selector Column */}
+
             <div className="lg:col-span-4 space-y-2">
               <label className="text-[11px] font-semibold uppercase tracking-wider text-tone-muted block">
                 Select Template
@@ -319,7 +313,6 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* Template Editor Column */}
             <div className="lg:col-span-8 space-y-4">
               <div className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-4">
                 <div className="flex items-center justify-between border-b border-tone-rule pb-3">
@@ -368,7 +361,6 @@ export default function AdminSettingsPage() {
                   />
                 </div>
 
-                {/* Live Preview Box */}
                 <div className="pt-3 border-t border-tone-rule space-y-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-tone-muted block">
                     Branded Layout Preview
@@ -403,7 +395,6 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {/* TAB 2: OPERATIONAL SETTINGS */}
         {activeTab === "operations" && (
           <div className="max-w-2xl bg-white border border-tone-rule rounded-[2px] p-6 space-y-5">
             <div className="border-b border-tone-rule pb-3">
@@ -433,7 +424,6 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {/* TAB 3: CRON and BACKGROUND JOBS */}
         {activeTab === "cron" && (
           <div className="space-y-4">
             <div className="p-5 bg-white border border-tone-rule rounded-[2px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -459,7 +449,6 @@ export default function AdminSettingsPage() {
               </Button>
             </div>
 
-            {/* Cron Runs Table */}
             <div className="bg-white border border-tone-rule rounded-[2px] p-5">
               <h4 className="text-xs font-semibold text-tone-heading uppercase tracking-wider mb-3">
                 Execution History ({cronRuns.length} runs recorded)

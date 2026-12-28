@@ -151,7 +151,7 @@ export default async function BlogPostPage({
       />
 
       <article className="site-container py-10 md:py-16 max-w-3xl">
-        {/* Article header */}
+
         <header className="space-y-4 pb-6 border-b border-tone-rule">
           {categorySlug ? (
             <Link
@@ -191,7 +191,6 @@ export default async function BlogPostPage({
           </div>
         </header>
 
-        {/* Featured Image */}
         {post.featured_image_url && (
           <div className="my-8">
             <Photo
@@ -204,18 +203,15 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        {/* Share links */}
         <ShareLinks
           title={post.title}
           url={`${process.env.NEXT_PUBLIC_SITE_URL ?? "https://gradedge.com"}/blog/${post.slug}`}
         />
 
-        {/* Body content */}
         <div className="py-8">
           <MarkdownRenderer content={post.body_markdown} />
         </div>
 
-        {/* Tags */}
         {post.tags.length > 0 && (
           <div className="pt-6 border-t border-tone-rule flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-tone-muted mr-1">Topics:</span>
@@ -231,7 +227,6 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        {/* Bottom CTA block */}
         <div className="mt-10 p-6 sm:p-8 bg-paper border border-tone-rule rounded-[4px] space-y-3">
           <h3 className="font-serif text-xl text-tone-heading font-semibold">
             Working on your dissertation or empirical manuscript?
@@ -246,7 +241,6 @@ export default async function BlogPostPage({
           </div>
         </div>
 
-        {/* Related posts */}
         {relatedPosts.length > 0 && (
           <div className="mt-14 pt-8 border-t border-tone-rule space-y-6">
             <h3 className="type-h3 text-tone-heading">Related reading</h3>

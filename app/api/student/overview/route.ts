@@ -15,7 +15,6 @@ export async function GET() {
 
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch upcoming session
     const nowIso = new Date().toISOString();
     const { data: upcomingSessions } = await supabase
       .from("bookings")
@@ -28,7 +27,6 @@ export async function GET() {
 
     const nextSession = upcomingSessions?.[0] || null;
 
-    // 2. Fetch active project with milestones
     const { data: activeProjects } = await supabase
       .from("projects")
       .select("id, title, brief, status, due_date, services(title), mentors:profiles!projects_mentor_id_fkey(full_name), milestones(id, title, status, due_date, sort_order)")
@@ -39,7 +37,6 @@ export async function GET() {
 
     const activeProject = activeProjects?.[0] || null;
 
-    // 3. Calculate milestone progress
     let milestoneProgress = { total: 0, completed: 0, nextDue: null as string | null, nextTitle: null as string | null };
     if (activeProject && (activeProject as any).milestones) {
       const ms = (activeProject as any).milestones;
@@ -52,7 +49,6 @@ export async function GET() {
       }
     }
 
-    // 4. Fetch unread counts (messages, notifications and pending invoices)
     const { data: threads } = await supabase
       .from("message_threads")
       .select("id, messages(id, sender_id, read_at)")
@@ -78,7 +74,6 @@ export async function GET() {
       .eq("user_id", user.id)
       .eq("status", "initiated");
 
-    // 5. Fetch recent activity (quiet list)
     const { data: recentAudit } = await supabase
       .from("audit_log")
       .select("action, entity, metadata, created_at")

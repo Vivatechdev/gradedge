@@ -9,7 +9,6 @@ export async function GET() {
 
     const nowIso = new Date().toISOString();
 
-    // Upcoming sessions (status confirmed, starts_at >= now)
     const { data: upcoming } = await supabase
       .from("bookings")
       .select("id, starts_at, ends_at, status, meeting_url, notes, timezone, cancellation_token, services(title), mentors:profiles!bookings_mentor_id_fkey(full_name)")
@@ -18,7 +17,6 @@ export async function GET() {
       .gte("starts_at", nowIso)
       .order("starts_at", { ascending: true });
 
-    // Past sessions (starts_at < now or completed/cancelled)
     const { data: past } = await supabase
       .from("bookings")
       .select("id, starts_at, ends_at, status, meeting_url, notes, timezone, cancellation_token, services(title), mentors:profiles!bookings_mentor_id_fkey(full_name)")

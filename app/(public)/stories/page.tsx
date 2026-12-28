@@ -47,7 +47,6 @@ export default async function StudentStoriesIndexPage() {
     }
   }
 
-  // If no published stories with confirmed consent exist, show quiet note per specification
   if (stories.length === 0) {
     return (
       <>

@@ -87,7 +87,7 @@ export function ServiceCategoryView({
       />
 
       <div className="site-container py-12 md:py-16 space-y-16">
-        {/* ── INTERACTIVE SIGNATURE DEMONSTRATION ──────────────────────────── */}
+
         <div className="space-y-6">
           <div className="border-b border-tone-rule pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div className="space-y-1">
@@ -109,7 +109,6 @@ export function ServiceCategoryView({
           </div>
         </div>
 
-        {/* ── EDITORIAL INDEX OF SERVICES ─────────────────────────────────── */}
         <div className="space-y-6">
           <div className="border-b border-tone-rule pb-3 flex items-baseline justify-between">
             <span className="type-micro text-tone-muted">
@@ -124,7 +123,7 @@ export function ServiceCategoryView({
                 key={service.slug}
                 className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group hover:bg-cream/30 -mx-4 px-4 transition-colors"
               >
-                {/* Thumbnail */}
+
                 <div className="md:col-span-3">
                   <div className="border border-tone-rule rounded-[2px] overflow-hidden shadow-xs">
                     <Photo
@@ -136,7 +135,6 @@ export function ServiceCategoryView({
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="md:col-span-6 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-gold">0{index + 1}</span>
@@ -157,7 +155,6 @@ export function ServiceCategoryView({
                   </p>
                 </div>
 
-                {/* Price and Action */}
                 <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
                   <div className="text-left md:text-right">
                     <span className="text-[11px] text-tone-muted block">From</span>
@@ -184,7 +181,6 @@ export function ServiceCategoryView({
           </p>
         </div>
 
-        {/* ── "NOT SURE WHICH SERVICE YOU NEED?" PANEL ────────────────────── */}
         <div className="p-8 sm:p-10 bg-cream border border-gold/40 rounded-[2px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-2 max-w-xl">
             <Badge variant="gold">Interactive Service Finder</Badge>
@@ -200,7 +196,6 @@ export function ServiceCategoryView({
           </Button>
         </div>
 
-        {/* ── ACADEMIC INTEGRITY GUARANTEE PANEL ───────────────────────────── */}
         <div className="p-6 bg-white border border-tone-rule rounded-[2px] flex items-start gap-4 shadow-xs">
           <ShieldCheck className="w-6 h-6 text-gold shrink-0 mt-0.5" />
           <div className="space-y-1 text-xs">
@@ -213,7 +208,6 @@ export function ServiceCategoryView({
           </div>
         </div>
 
-        {/* ── CATEGORY FAQS ───────────────────────────────────────────────── */}
         {faqs.length > 0 && (
           <div className="space-y-6 pt-6 border-t border-tone-rule max-w-3xl">
             <div className="space-y-2">

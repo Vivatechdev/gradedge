@@ -8,7 +8,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. Require student authentication
+
     const authSession = await requireUser();
     if (!authSession || !authSession.user) {
       return NextResponse.json({ error: "Unauthorized. Please sign in to book a paid session." }, { status: 401 });
@@ -29,13 +29,11 @@ export async function POST(request: NextRequest) {
     const settings = await getBookingSettings();
 
     const startTime = new Date(starts_at);
-    const endTime = new Date(startTime.getTime() + 60 * 60 * 1000); // 60 min standard session
+    const endTime = new Date(startTime.getTime() + 60 * 60 * 1000);
     const now = new Date();
 
-    // 15-minute pending payment hold
     const expiresAt = new Date(now.getTime() + 15 * 60 * 1000);
 
-    // 2. Resolve field of study from profile
     let fieldOfStudy = profile?.field_of_study || "";
     if (!fieldOfStudy && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const supabase = createServiceRoleClient();
@@ -49,7 +47,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 3. System Mentor Assignment Engine
     const assignment = await assignMentorForBooking({
       serviceId: service_id,
       fieldOfStudy,
@@ -63,7 +60,6 @@ export async function POST(request: NextRequest) {
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const supabase = createServiceRoleClient();
 
-      // Check collision
       let conflictQuery = supabase
         .from("bookings")
         .select("id")
@@ -87,7 +83,6 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Insert pending_payment booking with 15-minute hold
       const { data: inserted, error: insertError } = await supabase
         .from("bookings")
         .insert({

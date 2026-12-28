@@ -4,7 +4,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { scanUploadedFile } from "@/lib/adapters/virus-scan";
 
 const ALLOWED_TYPES = new Set(["application/pdf", "image/jpeg", "image/png"]);
-const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_BYTES = 10 * 1024 * 1024;
 
 function matchesMagicBytes(buf: Buffer, mimeType: string): boolean {
   if (buf.length < 4) return false;
@@ -77,7 +77,6 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // Ensure user has a draft application
     let { data: draft } = await supabase
       .from("mentor_applications")
       .select("id")
@@ -115,7 +114,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: uploadErr.message }, { status: 500 });
     }
 
-    // Replace previous document of same type for this draft
     await supabase
       .from("application_documents")
       .delete()

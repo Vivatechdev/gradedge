@@ -55,10 +55,6 @@ function wrapText(text: string, maxChars: number): string[] {
   return out.length > 0 ? out : [text];
 }
 
-/**
- * Builds a clean, executive PDF 1.4 Payment Receipt buffer for
- * Gradedge Edu Consult Services (Deep Navy #14263F, Gold #C8963E, Paper #FAF8F4).
- */
 export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
   const business = {
     legalName: "Gradedge Edu Consult Services",
@@ -84,16 +80,12 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
 
   const lines: string[] = [];
 
-  // Page background subtle top tint
   lines.push("1 1 1 rg 0 0 595.28 841.89 re f");
 
-  // 1. Deep Navy Header Banner (RGB 0.078, 0.149, 0.247)
   lines.push("0.078 0.149 0.247 rg 0 748 595.28 93.89 re f");
 
-  // 2. Gold Accent Bar (RGB 0.784, 0.588, 0.243)
   lines.push("0.784 0.588 0.243 rg 0 744 595.28 4 re f");
 
-  // 3. Header Typography
   lines.push("BT /F1 19 Tf 1 1 1 rg 42 798 Td (GRADEDGE) Tj ET");
   lines.push(
     `BT /F2 9 Tf 0.85 0.88 0.92 rg 42 781 Td (${escapePdfText(business.legalName)}) Tj ET`
@@ -103,19 +95,16 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     `BT /F2 9.5 Tf 1 1 1 rg 415 781 Td (Receipt ID: ${escapePdfText(params.invoiceNumber)}) Tj ET`
   );
 
-  // 4. Meta Strip: Date Issued & Payment Status Pill
   lines.push("0.98 0.973 0.957 rg 42 696 511.28 32 re f");
   lines.push("0.894 0.875 0.835 RG 0.75 w 42 696 511.28 32 re S");
   lines.push(
     `BT /F2 9 Tf 0.294 0.333 0.388 rg 54 709 Td (Date Issued: ${escapePdfText(issuedDateStr)}) Tj ET`
   );
 
-  // Status pill (emerald background)
   lines.push("0.91 0.969 0.933 rg 402 702 139 20 re f");
   lines.push("0.18 0.52 0.34 RG 0.75 w 402 702 139 20 re S");
   lines.push("BT /F1 8.5 Tf 0.09 0.42 0.25 rg 414 709 Td (PAYMENT SUCCESSFUL) Tj ET");
 
-  // 5. Two-Column Party Details (No street address, no Tax ID)
   lines.push("BT /F1 8.5 Tf 0.784 0.588 0.243 rg 42 668 Td (ISSUED BY) Tj ET");
   lines.push(
     `BT /F1 10 Tf 0.078 0.149 0.247 rg 42 652 Td (${escapePdfText(business.legalName)}) Tj ET`
@@ -135,16 +124,13 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     `BT /F2 8 Tf 0.42 0.45 0.50 rg 325 623 Td (Ref: ${escapePdfText(params.paymentReference)}) Tj ET`
   );
 
-  // Divider
   lines.push("0.894 0.875 0.835 RG 0.75 w 42 604 m 553.28 604 l S");
 
-  // 6. Items Table Header
   lines.push("0.078 0.149 0.247 rg 42 570 511.28 24 re f");
   lines.push("BT /F1 8.5 Tf 1 1 1 rg 54 579 Td (SERVICE / ITEM DESCRIPTION) Tj ET");
   lines.push("BT /F1 8.5 Tf 1 1 1 rg 390 579 Td (QTY) Tj ET");
   lines.push("BT /F1 8.5 Tf 1 1 1 rg 462 579 Td (AMOUNT) Tj ET");
 
-  // 7. Table Rows with clean wrapping
   let y = 550;
   const items =
     params.items.length > 0
@@ -155,7 +141,6 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     const descLines = wrapText(item.description, 56);
     const rowHeight = Math.max(28, descLines.length * 13 + 14);
 
-    // Subtle row border
     lines.push(`0.894 0.875 0.835 RG 0.5 w 42 ${y - rowHeight + 12} m 553.28 ${y - rowHeight + 12} l S`);
 
     descLines.forEach((lineText, idx) => {
@@ -174,7 +159,6 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     y -= rowHeight;
   }
 
-  // 8. Total Summary Card
   const boxTop = y - 16;
   lines.push(`0.98 0.973 0.957 rg 325 ${boxTop - 38} 228.28 38 re f`);
   lines.push(`0.784 0.588 0.243 RG 1.25 w 325 ${boxTop - 38} 228.28 38 re S`);
@@ -183,7 +167,6 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     `BT /F1 12 Tf 0.078 0.149 0.247 rg 340 ${boxTop - 30} Td (${escapePdfText(totalFormatted)} (${escapePdfText(params.currency)})) Tj ET`
   );
 
-  // 9. Confirmation Note
   const noteY = boxTop - 72;
   lines.push(
     `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 42 ${noteY} Td (Payment Method: Electronic Card / Bank Transfer via Paystack) Tj ET`
@@ -192,7 +175,6 @@ export function generateInvoicePdfBuffer(params: InvoicePdfParams): Buffer {
     `BT /F2 8.5 Tf 0.294 0.333 0.388 rg 42 ${noteY - 14} Td (This receipt confirms your payment has been received by ${escapePdfText(business.legalName)}.) Tj ET`
   );
 
-  // 10. Footer
   lines.push("0.894 0.875 0.835 RG 0.75 w 42 74 m 553.28 74 l S");
   lines.push(
     `BT /F1 8 Tf 0.078 0.149 0.247 rg 42 58 Td (${escapePdfText(business.legalName)}) Tj ET`

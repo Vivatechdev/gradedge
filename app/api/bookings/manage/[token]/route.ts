@@ -124,7 +124,6 @@ export async function POST(
       );
     }
 
-    // 1. CANCEL ACTION
     if (action === "cancel") {
       const { error: cancelError } = await supabase
         .from("bookings")
@@ -156,7 +155,6 @@ export async function POST(
       });
     }
 
-    // 2. RESCHEDULE ACTION
     if (action === "reschedule") {
       if (!starts_at) {
         return NextResponse.json({ error: "Please select a replacement time slot." }, { status: 400 });
@@ -167,7 +165,6 @@ export async function POST(
       const newEnd = new Date(newStart.getTime() + settings.sessionDurationMinutes * 60 * 1000);
       const targetTz = timezone || booking.timezone || "UTC";
 
-      // Collision check
       const { data: conflict } = await supabase
         .from("bookings")
         .select("id")

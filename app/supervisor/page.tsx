@@ -58,7 +58,7 @@ export default function SupervisorPortalPage() {
 
   return (
     <div className="min-h-screen bg-paper flex flex-col text-tone-body">
-      {/* Top Header */}
+
       <header className="sticky top-0 z-30 bg-white border-b border-tone-rule px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Logo variant="full" href="/" />
@@ -70,7 +70,6 @@ export default function SupervisorPortalPage() {
           </div>
         </div>
 
-        {/* Quick Portal Switcher */}
         <div className="flex items-center gap-2 text-xs font-sans">
           <span className="text-stone-400 hidden md:inline">Switch Workspace:</span>
           <Link
@@ -94,9 +93,8 @@ export default function SupervisorPortalPage() {
         </div>
       </header>
 
-      {/* Main Content Body */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* Scholar Overview Banner */}
+
         <div className="p-6 bg-white rounded-[2px] border border-tone-rule shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5 flex-1">
@@ -132,7 +130,6 @@ export default function SupervisorPortalPage() {
             </div>
           </div>
 
-          {/* Academic Integrity Bar */}
           <div className="pt-4 border-t border-tone-rule flex flex-wrap items-center justify-between text-xs font-sans text-stone-600 gap-2">
             <span className="flex items-center gap-1.5 text-emerald-800 font-medium">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -144,7 +141,6 @@ export default function SupervisorPortalPage() {
           </div>
         </div>
 
-        {/* Milestone Review Matrix */}
         <Card className="bg-white border-tone-rule">
           <CardHeader className="border-b border-tone-rule pb-4">
             <CardTitle className="font-serif text-base text-tone-heading">
@@ -206,7 +202,6 @@ export default function SupervisorPortalPage() {
           </CardContent>
         </Card>
 
-        {/* Departmental Advisory Notes Box */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-3 border-b border-tone-rule">

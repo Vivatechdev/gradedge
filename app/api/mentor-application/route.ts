@@ -116,7 +116,6 @@ export async function GET() {
       }
     : null;
 
-  // Calculate 1-hour quiz cooldown if latest attempt failed
   let cooldownRemainingSeconds = 0;
   const latestAttempt = (attempts || [])[0];
   if (latestAttempt && !latestAttempt.passed) {

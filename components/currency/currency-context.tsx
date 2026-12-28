@@ -78,7 +78,7 @@ export function CurrencyProvider({
     let active = true;
 
     async function detectCurrency() {
-      // 1. Check cookie or localStorage cache first
+
       const cookieVal = normalizeTwoCurrency(getCookie(CURRENCY_COOKIE_NAME));
       let storageVal: "NGN" | "USD" | null = null;
       try {
@@ -105,7 +105,6 @@ export function CurrencyProvider({
         return;
       }
 
-      // 2. Fallback to lightweight IP geolocation with 2s timeout
       let detected: "NGN" | "USD" | null = null;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000);

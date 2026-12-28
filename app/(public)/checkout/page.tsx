@@ -31,7 +31,6 @@ export default async function CheckoutPage({
   const detectedCurrency = await getServerDisplayCurrency();
   const currency = rawCurrency?.toUpperCase() === "NGN" ? "NGN" : rawCurrency?.toUpperCase() === "USD" ? "USD" : detectedCurrency;
 
-  // If visiting /checkout without query parameters, redirect to pricing
   if (!purpose && !packageId && !bookingId && !applicationId) {
     redirect("/pricing");
   }

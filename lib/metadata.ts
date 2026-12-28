@@ -3,10 +3,6 @@ import type { Metadata } from "next";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gradedge.com";
 const SITE_NAME = "GradEdge Academic Solutions";
 
-/**
- * Build consistent Metadata for any public page.
- * Always supplies metadataBase, siteName, and Twitter card.
- */
 export function buildMetadata({
   title,
   description,
@@ -45,10 +41,6 @@ export function buildMetadata({
   };
 }
 
-/**
- * Organization JSON-LD — no address, no country, no founder details.
- * Paste into any page via <script type="application/ld+json">.
- */
 export const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",

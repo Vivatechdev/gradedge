@@ -15,7 +15,6 @@ export async function GET(req: NextRequest) {
       ? (currencyParam as SupportedCurrency)
       : DEFAULT_CURRENCY;
 
-    // Single item query
     if (itemIdParam) {
       const priceRes = await getPriceForItem(itemIdParam, currency);
       return NextResponse.json({
@@ -27,7 +26,6 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // All items for the requested currency
     const grouped = await getAllPricesGrouped();
     const pricesByItem: Record<string, { amountMinor: number; formatted: string }> = {};
 

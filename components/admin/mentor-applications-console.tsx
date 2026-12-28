@@ -32,7 +32,6 @@ export function MentorApplicationsConsole() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Filters & pagination
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [disciplineFilter, setDisciplineFilter] = useState("");
@@ -44,16 +43,13 @@ export function MentorApplicationsConsole() {
   const [page, setPage] = useState(1);
   const pageSize = 25;
 
-  // Bulk action
   const [bulkTarget, setBulkTarget] = useState("shortlisted");
 
-  // CSV Import state
   const [csvText, setCsvText] = useState("email,full_name,country,disciplines\n");
   const [preApprovedSteps, setPreApprovedSteps] = useState<string[]>([]);
   const [preApprovedReason, setPreApprovedReason] = useState("");
   const [importResult, setImportResult] = useState<any>(null);
 
-  // Config state
   const [config, setConfig] = useState<any>(null);
   const [savingConfig, setSavingConfig] = useState(false);
 
@@ -213,7 +209,7 @@ export function MentorApplicationsConsole() {
 
   return (
     <div className="space-y-6">
-      {/* Top Tabs */}
+
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-tone-rule pb-3">
         <div className="flex flex-wrap gap-2">
           <Button
@@ -273,10 +269,9 @@ export function MentorApplicationsConsole() {
         </div>
       )}
 
-      {/* TAB 1: PIPELINE */}
       {tab === "pipeline" && (
         <div className="space-y-5">
-          {/* Search & Filters */}
+
           <div className="p-4 bg-white border border-tone-rule rounded-[2px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input
               type="text"
@@ -367,7 +362,6 @@ export function MentorApplicationsConsole() {
             </label>
           </div>
 
-          {/* Bulk actions */}
           {selectedIds.length > 0 && (
             <div className="p-3 bg-paper border border-gold rounded-[2px] flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm font-medium text-tone-heading">
@@ -510,7 +504,6 @@ export function MentorApplicationsConsole() {
             </div>
           )}
 
-          {/* Pagination */}
           <div className="flex items-center justify-between text-sm text-tone-muted">
             <span>
               Showing page {page} ({total} total applications)
@@ -539,7 +532,6 @@ export function MentorApplicationsConsole() {
         </div>
       )}
 
-      {/* TAB 2: INVITE & CSV IMPORT */}
       {tab === "import" && (
         <form
           onSubmit={handleCsvImport}
@@ -606,7 +598,6 @@ export function MentorApplicationsConsole() {
         </form>
       )}
 
-      {/* TAB 3: SETTINGS, AGREEMENT & TEMPLATES */}
       {tab === "config" && config && (
         <div className="space-y-8">
           <section className="p-6 bg-white border border-tone-rule rounded-[2px] space-y-4">
@@ -638,7 +629,6 @@ export function MentorApplicationsConsole() {
             </Button>
           </section>
 
-          {/* Agreement Editor */}
           {(config.agreements || []).slice(0, 1).map((ag: any, idx: number) => (
             <section key={ag.id} className="p-6 bg-white border border-tone-rule rounded-[2px] space-y-4">
               <h2 className="font-serif text-xl font-medium text-tone-heading">
@@ -672,7 +662,6 @@ export function MentorApplicationsConsole() {
             </section>
           ))}
 
-          {/* Training Modules Editor */}
           <section className="p-6 bg-white border border-tone-rule rounded-[2px] space-y-4">
             <h2 className="font-serif text-xl font-medium text-tone-heading">
               Training Modules
@@ -706,7 +695,6 @@ export function MentorApplicationsConsole() {
             ))}
           </section>
 
-          {/* Editable Email Templates */}
           <section className="p-6 bg-white border border-tone-rule rounded-[2px] space-y-4">
             <h2 className="font-serif text-xl font-medium text-tone-heading">
               Editable Email Templates

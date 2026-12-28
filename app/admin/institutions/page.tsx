@@ -68,7 +68,7 @@ export default function AdminInstitutionsPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -90,7 +90,6 @@ export default function AdminInstitutionsPage() {
           </div>
         </div>
 
-        {/* 3 Top Summary Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-1">
@@ -150,7 +149,6 @@ export default function AdminInstitutionsPage() {
           </Card>
         </div>
 
-        {/* Institutions Table */}
         <Card className="bg-white border-tone-rule">
           <CardHeader className="border-b border-tone-rule pb-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

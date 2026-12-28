@@ -78,7 +78,7 @@ export default function AdminDisputesPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -96,7 +96,6 @@ export default function AdminDisputesPage() {
           </div>
         </div>
 
-        {/* 2-Column Incident Workbench */}
         {DISPUTES.length === 0 || !selectedDispute ? (
           <Card className="bg-white border-tone-rule">
             <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
@@ -105,7 +104,7 @@ export default function AdminDisputesPage() {
           </Card>
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Incidents Queue (5 cols) */}
+
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted block">
               Active Escalation Queue
@@ -143,7 +142,6 @@ export default function AdminDisputesPage() {
             })}
           </div>
 
-          {/* Incident Resolution Desk (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
@@ -164,7 +162,7 @@ export default function AdminDisputesPage() {
               </CardHeader>
 
               <CardContent className="p-5 space-y-5 text-xs font-sans">
-                {/* Milestone Context */}
+
                 <div className="p-3 bg-paper rounded-[2px] border border-tone-rule">
                   <span className="text-[11px] text-stone-400 block uppercase tracking-wide">
                     Affected Milestone
@@ -174,7 +172,6 @@ export default function AdminDisputesPage() {
                   </span>
                 </div>
 
-                {/* Case Narrative */}
                 <div className="space-y-1.5">
                   <span className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Escalation Notes and Committee Context:
@@ -184,7 +181,6 @@ export default function AdminDisputesPage() {
                   </p>
                 </div>
 
-                {/* Triage Actions */}
                 <div className="pt-4 border-t border-tone-rule space-y-3">
                   <span className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Triage and Resolution Actions

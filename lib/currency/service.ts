@@ -16,20 +16,10 @@ export interface ItemPriceRecord {
   isFallbackUsd?: boolean;
 }
 
-/**
- * In-memory runtime cache for admin price overrides.
- * Ensures that any price saved in the admin dashboard takes effect immediately
- * across all public pages, checkout, and Paystack transactions in real time.
- */
 const RUNTIME_PRICE_OVERRIDES: Record<string, Record<string, number>> = {};
 
-/**
- * Built-in Canonical Fallback Prices
- * Accurately consolidated with student consultation rates, packages, and accelerator.
- * 100 minor units = 1 major unit (cents, kobo, pesewas, etc.)
- */
 export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, number>> = {
-  // Baseline 60m session
+
   "session-60": {
     USD: 7000,        // $70.00
     NGN: 4000000,     // ₦40,000
@@ -39,7 +29,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 127000,
     KES: 910000,
   },
-  // 1-on-1 Research and Methodology Tutoring
+
   "serv-tutoring": {
     USD: 7000,        // $70.00
     NGN: 4000000,     // ₦40,000
@@ -49,7 +39,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 127000,
     KES: 910000,
   },
-  // Quantitative and Statistical Modeling Review
+
   "serv-data": {
     USD: 15000,       // $150.00
     NGN: 9500000,     // ₦95,000
@@ -59,7 +49,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 273000,
     KES: 1950000,
   },
-  // Developmental Editing and Chapter Critique
+
   "serv-editing": {
     USD: 12000,       // $120.00
     NGN: 8000000,     // ₦80,000
@@ -69,7 +59,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 218000,
     KES: 1560000,
   },
-  // Mock Oral Defense Coaching
+
   "serv-defense": {
     USD: 8500,        // $85.00
     NGN: 5000000,     // ₦50,000
@@ -79,7 +69,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 155000,
     KES: 1105000,
   },
-  // 12-Week Doctoral Accelerator
+
   "accelerator-full": {
     USD: 120000,      // $1,200.00
     NGN: 180000000,  // ₦1,800,000
@@ -89,7 +79,7 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
     ZAR: 2220000,     // R22,200
     KES: 15600000,    // KSh 156,000
   },
-  // Accelerator Installment (Part 1 of 3)
+
   "accelerator-installment": {
     USD: 40000,       // $400.00
     NGN: 60000000,   // ₦600,000
@@ -166,9 +156,6 @@ export const DEFAULT_CANONICAL_PRICES: Record<string, Record<SupportedCurrency, 
   },
 };
 
-/**
- * Resolves an item price with real-time conversion and database/admin precedence.
- */
 export async function getPriceForItem(
   itemId: string,
   targetCurrency: SupportedCurrency
@@ -181,7 +168,6 @@ export async function getPriceForItem(
   const normCurrency = isSupportedCurrency(targetCurrency) ? targetCurrency : DEFAULT_CURRENCY;
   const paystackDirectSupported = CURRENCY_METADATA[normCurrency]?.paystackDirectSupported ?? false;
 
-  // 1. Check in-memory runtime overrides (populated when admin saves prices)
   if (RUNTIME_PRICE_OVERRIDES[itemId]?.[normCurrency] !== undefined) {
     return {
       amountMinor: RUNTIME_PRICE_OVERRIDES[itemId][normCurrency],
@@ -191,11 +177,10 @@ export async function getPriceForItem(
     };
   }
 
-  // 2. Query Database table 'prices'
   try {
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const supabase = createServiceRoleClient();
-      
+
       const { data: exactPrice } = await supabase
         .from("prices")
         .select("amount_minor, currency")
@@ -212,7 +197,6 @@ export async function getPriceForItem(
         };
       }
 
-      // Never derive NGN from USD (or USD from NGN) via exchange rates; PPP prices are explicit.
       if (normCurrency !== DEFAULT_CURRENCY && normCurrency !== "NGN") {
         const { data: usdPrice } = await supabase
           .from("prices")
@@ -240,7 +224,6 @@ export async function getPriceForItem(
     console.warn(`[PriceService] DB price lookup failed for '${itemId}' (${normCurrency}), using canonical:`, error);
   }
 
-  // 3. Fallback to canonical dictionary
   const fallbackDict = DEFAULT_CANONICAL_PRICES[itemId] || DEFAULT_CANONICAL_PRICES["session-60"];
   if (fallbackDict) {
     if (fallbackDict[normCurrency] !== undefined) {
@@ -252,7 +235,6 @@ export async function getPriceForItem(
       };
     }
 
-    // Only approximate non-NGN/non-USD display currencies from USD
     const baseUsdMinor = fallbackDict[DEFAULT_CURRENCY] || 12000;
     const meta = CURRENCY_METADATA[normCurrency] || CURRENCY_METADATA.USD;
     const rate = meta.approximateExchangeFromUsd;
@@ -274,9 +256,6 @@ export async function getPriceForItem(
   };
 }
 
-/**
- * Fetch all prices grouped by item (for Admin Prices Screen)
- */
 export async function getAllPricesGrouped(): Promise<
   Array<{
     itemId: string;
@@ -303,7 +282,7 @@ export async function getAllPricesGrouped(): Promise<
   const results: Record<string, Record<SupportedCurrency, number>> = {};
   for (const itemId of Object.keys(itemCatalog)) {
     results[itemId] = { ...(DEFAULT_CANONICAL_PRICES[itemId] || DEFAULT_CANONICAL_PRICES["session-60"]) };
-    // Layer in any runtime overrides
+
     if (RUNTIME_PRICE_OVERRIDES[itemId]) {
       Object.assign(results[itemId], RUNTIME_PRICE_OVERRIDES[itemId]);
     }
@@ -340,9 +319,6 @@ export async function getAllPricesGrouped(): Promise<
   }));
 }
 
-/**
- * Update or insert a price record (Used by Admin Prices Screen)
- */
 export async function savePriceRecord(
   itemId: string,
   itemType: string,
@@ -350,13 +326,12 @@ export async function savePriceRecord(
   amountMinor: number
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    // 1. Immediately store in runtime cache so live traffic picks it up without lag
+
     if (!RUNTIME_PRICE_OVERRIDES[itemId]) {
       RUNTIME_PRICE_OVERRIDES[itemId] = {};
     }
     RUNTIME_PRICE_OVERRIDES[itemId][currency] = amountMinor;
 
-    // 2. Persist to Supabase if connected
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const supabase = createServiceRoleClient();
       const { error } = await supabase.from("prices").upsert(

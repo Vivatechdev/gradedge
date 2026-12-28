@@ -78,7 +78,7 @@ export default function InstitutionsOverviewPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl">
-        {/* What we offer */}
+
         <section className="space-y-6">
           <SectionLabel number={1} label="Institutional Programs" />
           <h2 className="type-h2 text-tone-heading">What we provide university faculties</h2>
@@ -96,14 +96,12 @@ export default function InstitutionsOverviewPage() {
           </div>
         </section>
 
-        {/* Process */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Implementation" />
           <h2 className="type-h2 text-tone-heading">How university partnerships operate</h2>
           <StepList steps={workflowSteps} />
         </section>
 
-        {/* Navigation links */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-tone-rule">
           <Link
             href="/institutions/workshops"

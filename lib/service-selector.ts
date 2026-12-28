@@ -123,7 +123,7 @@ export const SELECTOR_QUESTIONS: SelectorQuestion[] = [
 ];
 
 export const RECOMMENDATION_RULES: RecommendationRule[] = [
-  // Stage = proposal
+
   {
     stageId: "proposal",
     recommendedSlug: "topic-proposal-development",
@@ -136,7 +136,6 @@ export const RECOMMENDATION_RULES: RecommendationRule[] = [
     reason: "A dedicated mentor provides frequent, milestone-driven feedback between committee meetings to prevent months of proposal rework.",
   },
 
-  // Stage = literature
   {
     stageId: "literature",
     recommendedSlug: "literature-review-support",
@@ -149,14 +148,12 @@ export const RECOMMENDATION_RULES: RecommendationRule[] = [
     reason: "Addresses flagged literature strings directly, teaching conceptual multi-source paraphrasing without algorithmic flags.",
   },
 
-  // Stage = methodology
   {
     stageId: "methodology",
     recommendedSlug: "research-design-ethics",
     reason: "Audits your sampling logic, instrumentation, and risk protocols to ensure immediate institutional ethics approval.",
   },
 
-  // Stage = analysis
   {
     stageId: "analysis",
     blockerId: "methods_software",
@@ -169,7 +166,6 @@ export const RECOMMENDATION_RULES: RecommendationRule[] = [
     reason: "Assists in structuring codebooks, establishing trustworthiness criteria, and conceptualizing thematic findings.",
   },
 
-  // Blocker = methods_software
   {
     blockerId: "methods_software",
     deadlineId: "urgent",
@@ -177,21 +173,18 @@ export const RECOMMENDATION_RULES: RecommendationRule[] = [
     reason: "A 1-on-1 screen-share intensive fixes coding syntax errors and executes model diagnostics directly on your dataset.",
   },
 
-  // Blocker = writing_clarity
   {
     blockerId: "writing_clarity",
     recommendedSlug: "academic-editing-proofreading",
     reason: "Substantive line-level developmental editing improves sentence rhythm, eliminates ambiguity, and refines scholarly register.",
   },
 
-  // Blocker = timeline_burnout
   {
     blockerId: "timeline_burnout",
     recommendedSlug: "research-productivity-coaching",
     reason: "De-escalates thesis overwhelm with bi-weekly milestone accountability, focus writing blocks, and custom semester roadmaps.",
   },
 
-  // Stage = defense
   {
     stageId: "defense",
     recommendedSlug: "defense-presentation-coaching",
@@ -218,7 +211,6 @@ export function computeRecommendations(
     if (rule.blockerId && rule.blockerId === blockerId) score += 3;
     if (rule.deadlineId && rule.deadlineId === deadlineId) score += 2;
 
-    // Must match at least two criteria if multiple are specified, or primary stage
     if (
       (rule.stageId && rule.blockerId && rule.stageId === stageId && rule.blockerId === blockerId) ||
       (rule.blockerId && rule.deadlineId && rule.blockerId === blockerId && rule.deadlineId === deadlineId) ||
@@ -231,7 +223,6 @@ export function computeRecommendations(
     }
   }
 
-  // Ensure default fallback if no exact rule triggered
   if (matches.length === 0) {
     matches.push({
       slug: "dissertation-thesis-mentoring",
@@ -240,7 +231,6 @@ export function computeRecommendations(
     });
   }
 
-  // Return top 1 to 3 unique recommendations sorted by relevance
   return matches.sort((a, b) => b.priority - a.priority).slice(0, 3);
 }
 

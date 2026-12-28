@@ -21,7 +21,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Log to audit_log before deleting
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "account_deleted_by_user",
@@ -35,7 +34,6 @@ export async function POST(request: Request) {
       },
     });
 
-    // 2. Cancel any pending bookings or memberships
     await supabase
       .from("bookings")
       .update({
@@ -55,7 +53,6 @@ export async function POST(request: Request) {
       .eq("user_id", user.id)
       .eq("status", "active");
 
-    // 3. Delete user from Supabase Auth admin (cascades to profile)
     const { error: deleteAuthError } = await supabase.auth.admin.deleteUser(user.id);
     if (deleteAuthError) {
       console.error("Error deleting auth user:", deleteAuthError);

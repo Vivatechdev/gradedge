@@ -73,7 +73,6 @@ export async function POST(request: NextRequest) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const nowIso = new Date().toISOString();
 
-    // Check if user already exists in profiles or auth.users
     let targetUserId: string | null = null;
     const { data: existingProfile } = await adminSupabase
       .from("profiles")
@@ -90,7 +89,7 @@ export async function POST(request: NextRequest) {
       }
       targetUserId = existingProfile.id;
     } else {
-      // Create auth user (email confirmed so they can immediately set password via recovery link)
+
       const { data: created, error: createErr } = await adminSupabase.auth.admin.createUser({
         email,
         email_confirm: true,
@@ -101,7 +100,7 @@ export async function POST(request: NextRequest) {
       });
 
       if (createErr) {
-        // If user exists in auth.users without a profile row, look up by listing
+
         const { data: listData } = await adminSupabase.auth.admin.listUsers({ perPage: 200 });
         const matched = listData?.users?.find(
           (u: any) => u.email?.toLowerCase() === email.toLowerCase()
@@ -145,7 +144,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: upsertErr.message }, { status: 500 });
     }
 
-    // Generate password setup / sign-in link and send branded email
     let inviteSent = false;
     const { data: linkData } = await adminSupabase.auth.admin.generateLink({
       type: "recovery",
@@ -193,7 +191,6 @@ export async function POST(request: NextRequest) {
       inviteSent = emailRes.success;
     }
 
-    // Best-effort audit log
     await adminSupabase
       .from("audit_logs")
       .insert({

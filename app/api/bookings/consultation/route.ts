@@ -18,7 +18,7 @@ import { isVerifiedUser } from "@/lib/auth/redirects";
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. Server-side authentication & verified email enforcement
+
     const authClient = await createClient();
     const {
       data: { user },
@@ -54,7 +54,6 @@ export async function POST(request: NextRequest) {
 
     const accountEmail = (user.email || parsed.data.email).trim().toLowerCase();
 
-    // 2. Rate limiting (max 5 booking attempts per 15 minutes per IP/user)
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
     const rl = await consumeRateLimit(
       "booking_consultation",
@@ -102,7 +101,6 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // 3. Free call limits: max 1 upcoming, max 2 total (unless admin raised max_free_calls)
     const { data: profileRow } = await supabase
       .from("profiles")
       .select("max_free_calls")
@@ -146,7 +144,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 4. Check for conflicting confirmed/pending bookings
     const { data: conflictCheck } = await supabase
       .from("bookings")
       .select("id")
@@ -172,7 +169,6 @@ export async function POST(request: NextRequest) {
       .filter(Boolean)
       .join("\n\n");
 
-    // 5. Insert booking linked to student_id
     const { data: inserted, error: insertError } = await supabase
       .from("bookings")
       .insert({
@@ -217,7 +213,6 @@ export async function POST(request: NextRequest) {
       bookingId = inserted.id;
     }
 
-    // 6. Send confirmation email + .ics to the account email
     const slotInfo = formatSlotForTimezone(startTime, endTime, timezone);
     const dateStr = `${slotInfo.localDate} at ${slotInfo.localTime}`;
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";

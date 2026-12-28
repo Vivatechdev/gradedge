@@ -97,7 +97,7 @@ export default async function HealthSciencesHubPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl">
-        {/* Sub-disciplines */}
+
         <section className="space-y-6">
           <SectionLabel number={1} label="Specialized Sub-Fields" />
           <h2 className="type-h2 text-tone-heading">Sub-disciplines we support</h2>
@@ -124,7 +124,6 @@ export default async function HealthSciencesHubPage() {
           </div>
         </section>
 
-        {/* Common challenges */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Clinical Rigor" />
           <h2 className="type-h2 text-tone-heading">Common research challenges in health sciences</h2>

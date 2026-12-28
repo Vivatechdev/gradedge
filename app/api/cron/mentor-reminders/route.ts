@@ -11,12 +11,6 @@ export async function POST(request: NextRequest) {
   return runReminders(request);
 }
 
-/**
- * Idempotent reminder cron job:
- * - Draft applications: reminders at Day 1, Day 3, Day 7, and expiry at application_expiry_days.
- * - Stalled active steps: reminders at Day 3 and Day 7.
- * Tracks sent keys in `reminder_stage_sent` JSONB so reminders never duplicate.
- */
 async function runReminders(request: NextRequest) {
   return executeCronJob("mentor_onboarding_reminders", request, async () => {
     const adminSb = createServiceRoleClient();

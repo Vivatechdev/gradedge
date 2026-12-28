@@ -54,7 +54,7 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
 
   return (
     <div className={cn("border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs", className)}>
-      {/* Header Bar */}
+
       <div className="bg-cream/80 border-b border-tone-rule px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Users className="w-4 h-4 text-gold shrink-0" />
@@ -68,7 +68,7 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-tone-rule">
-        {/* Left: Committee Questions (5 Cols) */}
+
         <div className="lg:col-span-5 bg-paper/50 divide-y divide-tone-rule">
           <div className="p-4 bg-cream/50 border-b border-tone-rule">
             <span className="text-xs font-semibold text-tone-heading block">
@@ -105,7 +105,6 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
           })}
         </div>
 
-        {/* Right: Defense Strategy and Response Architecture (7 Cols) */}
         <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 bg-white">
           <div className="space-y-2 border-b border-tone-rule pb-4">
             <span className="type-micro text-gold font-semibold">
@@ -117,7 +116,7 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
           </div>
 
           <div className="space-y-4">
-            {/* Hidden Examiner Intent */}
+
             <div className="p-3.5 bg-amber-500/10 border-l-3 border-amber-600 rounded-[2px] text-xs">
               <strong className="text-amber-950 block font-semibold mb-0.5">
                 Examiner Psychological Intent / Underlying Probe:
@@ -125,7 +124,6 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
               <p className="text-tone-body leading-relaxed">{scenario.examinerHiddenIntent}</p>
             </div>
 
-            {/* Structured Response Framework */}
             <div className="space-y-2">
               <span className="type-micro text-navy block font-semibold">
                 Recommended 3-Part Defense Framework:
@@ -139,7 +137,6 @@ export function OralDefenseVisualizer({ className }: { className?: string }) {
               </div>
             </div>
 
-            {/* Slide Tip */}
             <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-start gap-2.5 text-xs text-tone-muted">
               <Shield className="w-4 h-4 text-navy shrink-0 mt-0.5" />
               <div>

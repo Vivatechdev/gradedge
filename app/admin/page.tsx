@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
       }}
     >
       <div className="space-y-6 sm:space-y-8 ui-interface max-w-6xl">
-        {/* ── 1. TOP OPERATIONS BANNER ──────────────────────────────────────── */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -100,7 +100,6 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* ── 2. OPERATIONAL COUNTERS ───────────────────────────────────────── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <Card background="white" className="border-tone-rule shadow-xs">
             <CardHeader className="p-3.5 sm:p-5 pb-1.5 sm:pb-2">
@@ -162,7 +161,6 @@ export default function AdminDashboardPage() {
           </Card>
         </div>
 
-        {/* ── 3. LIVE RESEARCHER BRIEFS TRIAGE QUEUE ────────────────────────── */}
         <div className="border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs">
           <div className="p-4 sm:p-5 border-b border-tone-rule bg-cream flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div className="space-y-0.5">
@@ -174,7 +172,6 @@ export default function AdminDashboardPage() {
               </p>
             </div>
 
-            {/* Filter Toggle */}
             <div className="flex flex-wrap items-center gap-1 bg-white border border-tone-rule p-1 rounded-[2px] text-xs w-full sm:w-auto">
               <button
                 type="button"
@@ -262,7 +259,6 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* ── 4. MENTOR FACULTY POOL STATUS ─────────────────────────────────── */}
         <div className="border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs">
           <div className="p-4 sm:p-5 border-b border-tone-rule bg-cream flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -284,7 +280,7 @@ export default function AdminDashboardPage() {
             </div>
           ) : (
             <>
-              {/* Mobile Mentor Cards */}
+
               <div className="md:hidden divide-y divide-tone-rule">
                 {mentorPool.map((m, i) => (
                   <div key={i} className="p-4 space-y-2 text-xs">
@@ -311,7 +307,6 @@ export default function AdminDashboardPage() {
                 ))}
               </div>
 
-              {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>

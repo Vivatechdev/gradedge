@@ -8,7 +8,7 @@ import { Currency, PaymentPurpose } from "@/lib/payments/types";
 
 export async function POST(req: Request) {
   try {
-    // 1. IP rate limiting (10 attempts per 10 minutes)
+
     const forwarded = req.headers.get("x-forwarded-for");
     const ip = forwarded ? forwarded.split(",")[0].trim() : "anonymous";
     const rl = await checkRateLimit("payment_init", ip, 10, 600000);
@@ -49,7 +49,6 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Identify logged-in user if present
     const supabase = await createClient();
     const {
       data: { user },
@@ -62,7 +61,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "A valid customer email is required." }, { status: 400 });
     }
 
-    // 3. Server-side price lookup (Rule 9: never accept price from client)
     const priceInfo = await lookupPrice({
       purpose: purpose as PaymentPurpose,
       currency: currency as Currency,
@@ -74,7 +72,6 @@ export async function POST(req: Request) {
       installmentTotal: Number(installmentTotal) || 3,
     });
 
-    // 4. Generate unique, tamper-proof provider reference
     const reference = `GE_PAY_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const callbackUrl = `${siteUrl}/checkout/verify?reference=${reference}`;
@@ -89,7 +86,6 @@ export async function POST(req: Request) {
     const chargeCurrency = priceInfo.chargeCurrency || priceInfo.currency;
     const chargeAmountMinor = priceInfo.chargeAmountMinor || priceInfo.amountMinor;
 
-    // 5. Store initiated payment record
     await createPaymentRecord({
       userId: user?.id || null,
       customerEmail: email,
@@ -115,7 +111,6 @@ export async function POST(req: Request) {
       },
     });
 
-    // 6. Initialize transaction with Paystack provider
     const initResult = await paymentProvider.initializePayment({
       email,
       amountMinor: chargeAmountMinor,

@@ -34,7 +34,7 @@ export default function AcademicIntegrityPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-3xl">
-        {/* What GradEdge does */}
+
         <section className="space-y-6">
           <SectionLabel number={1} label="What we do" />
           <h2 className="type-h2 text-tone-heading">Our mentoring scope</h2>
@@ -77,7 +77,6 @@ export default function AcademicIntegrityPage() {
           </div>
         </section>
 
-        {/* What GradEdge does NOT do */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Non-negotiable boundaries" />
           <h2 className="type-h2 text-tone-heading">What GradEdge does not do</h2>
@@ -120,13 +119,11 @@ export default function AcademicIntegrityPage() {
           </div>
         </section>
 
-        {/* Quote */}
         <PullQuote
           quote="The skills you build working with a GradEdge mentor are the skills you carry into your defense, your next paper, and your research career."
           attribution="GradEdge Academic Integrity Framework"
         />
 
-        {/* Student Agreement */}
         <section className="space-y-4 pt-8 border-t border-tone-rule">
           <SectionLabel number={3} label="Student agreement" />
           <h2 className="type-h2 text-tone-heading">Shared scholarly contract</h2>

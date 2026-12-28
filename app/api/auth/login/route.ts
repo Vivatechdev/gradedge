@@ -24,7 +24,6 @@ export async function POST(request: Request) {
     const searchParams = new URL(request.url).searchParams;
     const returnTo = searchParams.get("returnTo") || json.returnTo;
 
-    // 1. Enforce login rate limiting (max 5 attempts per 15 minutes)
     const rateLimit = await checkLoginRateLimit(email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
@@ -91,7 +90,6 @@ export async function POST(request: Request) {
 
     const role = profile?.role || "student";
 
-    // Reset rate limit on successful sign-in
     await resetLoginRateLimit(email);
 
     const cookieStore = await cookies();
@@ -100,7 +98,6 @@ export async function POST(request: Request) {
       authUser.user_metadata?.full_name ||
       email.split("@")[0];
 
-    // Set admin inactivity tracker cookie if role is admin
     if (role === "admin") {
       cookieStore.set("admin_last_active", String(Date.now()), {
         path: "/",
@@ -110,7 +107,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // Smart role-based redirection
     let target = "/student";
     if (role === "admin") {
       target = "/admin";
@@ -118,7 +114,6 @@ export async function POST(request: Request) {
       target = "/mentor";
     }
 
-    // If a valid safe internal returnTo was requested, honor it only when it matches the user's portal
     const safeReturnTo = sanitizeNextPath(returnTo, "");
     if (safeReturnTo) {
       const isAllowedReturn =

@@ -79,7 +79,7 @@ export function PublicHeader({
 
   return (
     <>
-      {/* Skip-to-content accessible link */}
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-navy focus:text-white focus:outline-none"
@@ -87,7 +87,6 @@ export function PublicHeader({
         Skip to main content
       </a>
 
-      {/* Sticky header (no blur, flat paper background, hairline bottom border) */}
       <header
         className={cn(
           "sticky top-0 z-40 w-full bg-paper border-b border-tone-rule transition-all duration-150",
@@ -98,9 +97,8 @@ export function PublicHeader({
           <div className="flex items-center gap-8">
             <Logo variant="full" href="/" />
 
-            {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-6 text-sm" aria-label="Main Navigation">
-              {/* Services Dropdown */}
+
               <div
                 className="relative"
                 onMouseEnter={() => setServicesDropdownOpen(true)}
@@ -130,7 +128,6 @@ export function PublicHeader({
                   )}
                 </Link>
 
-                {/* Services Dropdown Panel */}
                 {servicesDropdownOpen && (
                   <div
                     className="absolute top-full -left-2 w-80 bg-white border border-tone-rule rounded-[2px] p-2 mt-1 z-50 divide-y divide-rule/60"
@@ -184,7 +181,6 @@ export function PublicHeader({
             </nav>
           </div>
 
-          {/* Right Action buttons */}
           <div className="hidden lg:flex items-center gap-4">
             <button
               type="button"
@@ -221,7 +217,6 @@ export function PublicHeader({
             </Button>
           </div>
 
-          {/* Mobile Search Lens + Menu trigger */}
           <div className="lg:hidden flex items-center gap-2">
             <button
               type="button"
@@ -247,7 +242,6 @@ export function PublicHeader({
           </div>
         </div>
 
-        {/* Expandable Search Bar below Header */}
         {searchOpen && (
           <div className="border-t border-tone-rule bg-paper/95 py-3 px-4">
             <div className="max-w-2xl mx-auto flex items-center gap-2">
@@ -268,7 +262,6 @@ export function PublicHeader({
         )}
       </header>
 
-      {/* Clean Full-Screen Mobile Menu Sheet */}
       {mobileMenuOpen && (
         <div
           className="lg:hidden fixed inset-0 z-50 bg-paper flex flex-col justify-between overflow-y-auto"
@@ -276,7 +269,7 @@ export function PublicHeader({
           aria-modal="true"
           aria-label="Mobile Navigation"
         >
-          {/* Header inside mobile menu */}
+
           <div className="border-b border-tone-rule py-4 px-6 flex items-center justify-between bg-white sticky top-0 z-10">
             <div onClick={() => setMobileMenuOpen(false)}>
               <Logo variant="full" href="/" />
@@ -292,9 +285,8 @@ export function PublicHeader({
             </button>
           </div>
 
-          {/* Organized Editorial Navigation List */}
           <div className="px-6 py-6 flex-1 space-y-7 max-w-xl w-full mx-auto">
-            {/* Section 1: Services and Focus Areas */}
+
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] uppercase tracking-widest text-gold font-semibold">
@@ -336,7 +328,6 @@ export function PublicHeader({
               </div>
             </section>
 
-            {/* Section 2: Explore GradEdge */}
             <section className="space-y-3">
               <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
                 Explore GradEdge
@@ -370,7 +361,6 @@ export function PublicHeader({
               </div>
             </section>
 
-            {/* Section 3: Account Access */}
             <section className="space-y-2.5">
               <span className="text-[10px] uppercase tracking-widest text-tone-muted font-semibold block">
                 Account
@@ -403,7 +393,6 @@ export function PublicHeader({
             </section>
           </div>
 
-          {/* Bottom pinned booking button */}
           <div className="p-6 border-t border-tone-rule bg-cream sticky bottom-0">
             <div className="max-w-xl mx-auto">
               <div onClick={() => setMobileMenuOpen(false)}>

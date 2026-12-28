@@ -62,7 +62,7 @@ export default function HowItWorksPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-3xl">
-        {/* Before booking */}
+
         <section className="space-y-4">
           <SectionLabel number={1} label="Before you book" />
           <h2 className="type-h2 text-tone-heading">Initial assessment</h2>
@@ -71,7 +71,6 @@ export default function HowItWorksPage() {
           </p>
         </section>
 
-        {/* After booking: matching */}
         <section className="space-y-4 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="After you book" />
           <h2 className="type-h2 text-tone-heading">Discipline-matched mentor assignment</h2>
@@ -80,14 +79,12 @@ export default function HowItWorksPage() {
           </p>
         </section>
 
-        {/* During support */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={3} label="During your support" />
           <h2 className="type-h2 text-tone-heading">Structured written feedback cycles</h2>
           <StepList steps={feedbackSteps} />
         </section>
 
-        {/* What we track */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={4} label="Accountability" />
           <h2 className="type-h2 text-tone-heading">What we track</h2>
@@ -119,7 +116,6 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        {/* Confidentiality */}
         <section className="space-y-4 pt-8 border-t border-tone-rule">
           <SectionLabel number={5} label="Privacy and Security" />
           <h2 className="type-h2 text-tone-heading">Scholarly confidentiality</h2>

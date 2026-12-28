@@ -10,11 +10,6 @@ export async function POST(request: NextRequest) {
   return runPrivacyRetention(request);
 }
 
-/**
- * Idempotent privacy & retention cron job:
- * 1. Anonymises declined applications 12 months after decision.
- * 2. Deletes application-docs for applicants who requested deletion (unless legal_hold = true).
- */
 async function runPrivacyRetention(request: NextRequest) {
   return executeCronJob("mentor_privacy_retention", request, async () => {
     const adminSb = createServiceRoleClient();

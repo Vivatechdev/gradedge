@@ -36,7 +36,6 @@ function RegisterForm() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
 
-  // Silent timezone detection in browser (no UI input)
   const [timezone, setTimezone] = useState("UTC");
 
   const [loading, setLoading] = useState(false);
@@ -155,10 +154,8 @@ function RegisterForm() {
         </div>
       )}
 
-      {/* Official Google Button */}
       <GoogleSignInButton label="Continue with Google" returnTo={nextPath || undefined} />
 
-      {/* Divider */}
       <div className="my-6 flex items-center gap-3">
         <div className="flex-1 h-px bg-tone-rule" />
         <span className="text-[11px] font-sans uppercase tracking-widest text-tone-muted">
@@ -168,7 +165,7 @@ function RegisterForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 font-sans text-xs sm:text-sm">
-        {/* Full Name */}
+
         <div className="space-y-1.5">
           <label
             htmlFor="full_name"
@@ -186,7 +183,6 @@ function RegisterForm() {
           />
         </div>
 
-        {/* Email */}
         <div className="space-y-1.5">
           <label
             htmlFor="email"
@@ -204,7 +200,6 @@ function RegisterForm() {
           />
         </div>
 
-        {/* Password */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label
@@ -232,7 +227,6 @@ function RegisterForm() {
           <PasswordStrengthMeter password={password} />
         </div>
 
-        {/* Confirm Password */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label
@@ -264,7 +258,6 @@ function RegisterForm() {
           )}
         </div>
 
-        {/* Study Level and Field of Study */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div className="space-y-1.5">
             <label
@@ -304,7 +297,6 @@ function RegisterForm() {
           </div>
         </div>
 
-        {/* Institution */}
         <div className="space-y-1.5">
           <label
             htmlFor="institution"
@@ -322,7 +314,6 @@ function RegisterForm() {
           />
         </div>
 
-        {/* Country and Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -360,7 +351,6 @@ function RegisterForm() {
           </div>
         </div>
 
-        {/* Research Stage and Primary Support Goal */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -408,7 +398,6 @@ function RegisterForm() {
           </div>
         </div>
 
-        {/* Target Timeline and Referral Source */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -454,7 +443,6 @@ function RegisterForm() {
           </div>
         </div>
 
-        {/* Checkbox 1: Terms and Academic Integrity Policy (Required) */}
         <div className="pt-2">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
@@ -486,7 +474,6 @@ function RegisterForm() {
           </label>
         </div>
 
-        {/* Checkbox 2: Marketing Opt-in (Separate and Unchecked) */}
         <div>
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
@@ -501,7 +488,6 @@ function RegisterForm() {
           </label>
         </div>
 
-        {/* Submit Button */}
         <div className="pt-3">
           <button
             type="submit"
@@ -512,7 +498,6 @@ function RegisterForm() {
           </button>
         </div>
 
-        {/* Sign in link */}
         <div className="pt-4 border-t border-tone-rule text-center text-xs font-sans text-tone-muted">
           Already have an account?{" "}
           <Link

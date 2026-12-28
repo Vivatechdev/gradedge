@@ -86,7 +86,6 @@ export function MarkdownRenderer({ content }: { content: string }) {
         const block = rawBlock.trim();
         if (!block) return null;
 
-        // Code block
         if (block.startsWith("```")) {
           const lines = block.split("\n");
           const codeBody = lines.slice(1, lines[lines.length - 1] === "```" ? -1 : undefined).join("\n");
@@ -100,12 +99,10 @@ export function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Horizontal rule
         if (/^[-*_]{3,}$/.test(block)) {
           return <hr key={idx} className="border-tone-rule my-8" />;
         }
 
-        // Headings
         if (block.startsWith("### ")) {
           return (
             <h3 key={idx} className="font-serif text-xl font-semibold text-tone-heading pt-3">
@@ -128,7 +125,6 @@ export function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Blockquote
         if (block.startsWith("> ")) {
           const quoteText = block
             .split("\n")
@@ -144,7 +140,6 @@ export function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Unordered list
         const lines = block.split("\n");
         if (lines.every((l) => /^[-*]\s+/.test(l.trim()))) {
           return (
@@ -158,7 +153,6 @@ export function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Ordered list
         if (lines.every((l) => /^\d+\.\s+/.test(l.trim()))) {
           return (
             <ol key={idx} className="list-decimal pl-6 space-y-2 text-base">
@@ -171,7 +165,6 @@ export function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Default paragraph
         return (
           <p key={idx} className="type-body text-tone-body leading-relaxed">
             {renderInline(block.replace(/\n/g, " "))}

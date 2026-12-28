@@ -111,7 +111,7 @@ export default function AdminStudentsPage() {
       }}
     >
       <div className="space-y-6 max-w-6xl">
-        {/* Top Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -136,7 +136,6 @@ export default function AdminStudentsPage() {
           </div>
         </div>
 
-        {/* Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card background="white" className="border-tone-rule shadow-2xs">
             <CardHeader className="pb-2">
@@ -193,7 +192,6 @@ export default function AdminStudentsPage() {
           </Card>
         </div>
 
-        {/* Filter Bar */}
         <div className="bg-white border border-tone-rule rounded-[4px] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
@@ -223,7 +221,6 @@ export default function AdminStudentsPage() {
           </div>
         </div>
 
-        {/* Mobile Card View */}
         <div className="md:hidden space-y-3">
           {loading ? (
             <div className="bg-white border border-tone-rule rounded-[4px] p-6 text-center text-xs text-stone-500">
@@ -289,7 +286,6 @@ export default function AdminStudentsPage() {
           )}
         </div>
 
-        {/* Desktop Scholars Directory Table */}
         <div className="hidden md:block bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
@@ -374,7 +370,6 @@ export default function AdminStudentsPage() {
         </div>
       </div>
 
-      {/* Onboarding Details Modal */}
       {selectedStudent && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white border border-tone-rule rounded-[4px] max-w-lg w-full max-h-[85vh] flex flex-col shadow-lg overflow-hidden">

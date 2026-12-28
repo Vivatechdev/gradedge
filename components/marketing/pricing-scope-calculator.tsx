@@ -128,9 +128,9 @@ export function PricingScopeCalculator() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
+
         <div className="lg:col-span-7 space-y-5">
-          {/* 1. Academic Level */}
+
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-tone-heading block">
               1. Your Academic Degree Level:
@@ -153,7 +153,6 @@ export function PricingScopeCalculator() {
             </div>
           </div>
 
-          {/* 2. Research Milestone */}
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-tone-heading block">
               2. Target Research Deliverable:
@@ -179,7 +178,6 @@ export function PricingScopeCalculator() {
             </div>
           </div>
 
-          {/* 3. Review Urgency */}
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-tone-heading block">
               3. Turnaround Speed:
@@ -203,7 +201,6 @@ export function PricingScopeCalculator() {
           </div>
         </div>
 
-        {/* Right Output Summary Card (5 cols) */}
         <div className="lg:col-span-5 bg-cream border border-gold/40 rounded-[2px] p-6 space-y-5">
           <div className="border-b border-tone-rule pb-3 space-y-1">
             <span className="type-micro text-gold">Estimated Investment Bracket</span>

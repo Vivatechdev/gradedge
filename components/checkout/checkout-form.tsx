@@ -64,7 +64,6 @@ export function CheckoutForm({
 
   const targetItemId = packageId || serviceSlug || (purpose === "program" ? "accelerator-full" : purpose === "booking" ? "session-60" : "");
 
-  // Real-time price fetch from /api/prices
   useEffect(() => {
     if (!targetItemId) return;
     let isSubscribed = true;
@@ -87,7 +86,6 @@ export function CheckoutForm({
     };
   }, [targetItemId, activeCurrency]);
 
-  // Auto-fill customer details if user is already signed in
   useEffect(() => {
     async function loadCurrentUser() {
       try {
@@ -109,14 +107,12 @@ export function CheckoutForm({
     loadCurrentUser();
   }, []);
 
-  // Sync with context on load if initialCurrency wasn't explicitly passed
   useEffect(() => {
     if (!initialCurrency && isLoaded && contextCurrency) {
       setCurrency(contextCurrency as Currency);
     }
   }, [isLoaded, contextCurrency, initialCurrency]);
 
-  // Resolve amount in selected currency with explicit PPP precedence (no NGN<->USD exchange conversion)
   let fullAmountMinor = liveAmountMinor ?? (activeCurrency === "NGN" && priceNgnMinor ? priceNgnMinor : priceUsdMinor);
   if (liveAmountMinor === null) {
     if (activeCurrency === "NGN" && priceNgnMinor) {
@@ -142,7 +138,6 @@ export function CheckoutForm({
   const currentPayAmountMinor = isInstallment ? installmentAmountMinor : fullAmountMinor;
   const formattedDisplayAmount = formatPrice(currentPayAmountMinor, activeCurrency);
 
-  // Authoritative USD charge amount for non-direct currencies
   const currentUsdAmountMinor = isInstallment
     ? Math.round(priceUsdMinor / installmentTotal)
     : priceUsdMinor;
@@ -190,7 +185,7 @@ export function CheckoutForm({
 
   return (
     <form onSubmit={handleCheckout} className="bg-white border border-tone-rule rounded-[2px] p-6 sm:p-8 text-left space-y-6 shadow-xs font-sans">
-      {/* Purpose and Inclusions */}
+
       <div className="space-y-3 pb-5 border-b border-tone-rule">
         <span className="type-micro text-gold">Item Summary</span>
         <h2 className="font-serif text-xl sm:text-2xl font-medium text-tone-heading">{title}</h2>
@@ -209,7 +204,6 @@ export function CheckoutForm({
         {COMPLEXITY_ADJUSTMENT_NOTE}
       </p>
 
-      {/* Optional Installment Selector for Accelerator */}
       {allowInstallments && (
         <div className="space-y-2 p-3 bg-paper border border-tone-rule rounded-[2px]">
           <span className="text-xs font-semibold text-tone-heading">Payment Schedule</span>
@@ -242,7 +236,6 @@ export function CheckoutForm({
         </div>
       )}
 
-      {/* Customer Details Intake */}
       <div className="space-y-3 pt-2">
         {isLoggedIn && !isEditingContact ? (
           <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-center justify-between">
@@ -312,7 +305,6 @@ export function CheckoutForm({
         )}
       </div>
 
-      {/* Total Due Callout */}
       <div className="pt-3 border-t border-tone-rule flex items-baseline justify-between">
         <span className="text-xs text-tone-muted">Total Due Now:</span>
         <div className="text-right">
@@ -334,7 +326,6 @@ export function CheckoutForm({
         </div>
       )}
 
-      {/* Pay Button */}
       <div className="space-y-3 pt-2">
         <Button
           type="submit"
@@ -358,7 +349,6 @@ export function CheckoutForm({
         </p>
       </div>
 
-      {/* Refund Policy Guarantee */}
       <div className="pt-3 border-t border-tone-rule flex items-start gap-2 text-[11px] text-tone-muted">
         <ShieldCheck className="w-4 h-4 text-gold shrink-0 mt-0.5" />
         <span>

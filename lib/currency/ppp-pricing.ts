@@ -1,7 +1,4 @@
-/**
- * Canonical Purchasing Power Parity (PPP) Dual Pricing
- * Explicit fixed NGN and USD rates (no live exchange-rate conversion between NGN and USD).
- */
+
 
 export const COMPLEXITY_ADJUSTMENT_NOTE =
   "Base rates apply to Undergraduate and Master's projects; PhD/Doctoral projects carry a +35% complexity adjustment.";

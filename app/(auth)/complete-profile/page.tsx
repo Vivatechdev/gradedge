@@ -24,7 +24,6 @@ function CompleteProfileForm() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
 
-  // Silent timezone detection in browser
   const [timezone, setTimezone] = useState("UTC");
 
   const [loading, setLoading] = useState(false);
@@ -41,7 +40,6 @@ function CompleteProfileForm() {
       setTimezone("UTC");
     }
 
-    // Fetch prefilled data from Google session
     fetch("/api/auth/me")
       .then((res) => {
         if (!res.ok) {
@@ -144,7 +142,7 @@ function CompleteProfileForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4 font-sans text-xs sm:text-sm">
-        {/* Full Name (prefilled from Google) */}
+
         <div className="space-y-1.5">
           <label
             htmlFor="full_name"
@@ -162,7 +160,6 @@ function CompleteProfileForm() {
           />
         </div>
 
-        {/* Email (read-only from Google) */}
         <div className="space-y-1.5">
           <label
             htmlFor="email"
@@ -180,7 +177,6 @@ function CompleteProfileForm() {
           />
         </div>
 
-        {/* Study Level and Field of Study */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div className="space-y-1.5">
             <label
@@ -220,7 +216,6 @@ function CompleteProfileForm() {
           </div>
         </div>
 
-        {/* Institution */}
         <div className="space-y-1.5">
           <label
             htmlFor="institution"
@@ -238,7 +233,6 @@ function CompleteProfileForm() {
           />
         </div>
 
-        {/* Country and Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -276,7 +270,6 @@ function CompleteProfileForm() {
           </div>
         </div>
 
-        {/* Research Stage and Primary Support Goal */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -324,7 +317,6 @@ function CompleteProfileForm() {
           </div>
         </div>
 
-        {/* Target Timeline and Referral Source */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -370,7 +362,6 @@ function CompleteProfileForm() {
           </div>
         </div>
 
-        {/* Checkbox 1: Terms and Academic Integrity Policy (Required) */}
         <div className="pt-2">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
@@ -402,7 +393,6 @@ function CompleteProfileForm() {
           </label>
         </div>
 
-        {/* Checkbox 2: Marketing Opt-in (Separate and Unchecked) */}
         <div>
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
@@ -417,7 +407,6 @@ function CompleteProfileForm() {
           </label>
         </div>
 
-        {/* Submit Button */}
         <div className="pt-3">
           <button
             type="submit"

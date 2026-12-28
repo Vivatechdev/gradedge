@@ -24,7 +24,6 @@ export function PriceDisplay({
   const { currency: contextCurrency, isLoaded } = useCurrency();
   const activeCurrency = explicitCurrency || (isLoaded ? contextCurrency : "USD");
 
-  // If an itemId is provided, resolve from canonical prices for that currency
   let resolvedAmountMinor = amountMinor;
   if (itemId && DEFAULT_CANONICAL_PRICES[itemId]) {
     const itemPrices = DEFAULT_CANONICAL_PRICES[itemId];

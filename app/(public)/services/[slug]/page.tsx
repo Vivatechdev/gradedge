@@ -54,7 +54,6 @@ export default async function ServiceDetailPage({
 
   const relatedServices = getRelatedServices(slug, 3);
 
-  // Relevant blog posts
   const relatedPosts = [
     {
       slug: "navigating-supervisor-feedback",
@@ -76,7 +75,6 @@ export default async function ServiceDetailPage({
     },
   ];
 
-  // Service structured data (JSON-LD) with NO address or country as specified
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -97,7 +95,6 @@ export default async function ServiceDetailPage({
     },
   };
 
-  // FAQ structured data (JSON-LD)
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -113,7 +110,7 @@ export default async function ServiceDetailPage({
 
   return (
     <>
-      {/* Schema.org Structured Data */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
@@ -123,7 +120,6 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
 
-      {/* Breadcrumb Navigation */}
       <PageBreadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -133,14 +129,12 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      {/* Main Service Detail Interactive View */}
       <ServiceDetailView
         service={service}
         relatedServices={relatedServices}
         relatedPosts={relatedPosts}
       />
 
-      {/* Closing CTA Band on Navy Tone */}
       <CtaStrip
         tone="navy"
         sectionNumber={10}

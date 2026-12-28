@@ -86,7 +86,7 @@ export default function AcceleratorOverviewPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl ui-interface">
-        {/* Who it is for */}
+
         <section className="space-y-4">
           <SectionLabel label="Candidate Profiles" />
           <h2 className="type-h2 text-tone-heading">Who the Accelerator is built for</h2>
@@ -118,7 +118,6 @@ export default function AcceleratorOverviewPage() {
           </div>
         </section>
 
-        {/* What the program covers: Two Phases */}
         <section className="space-y-8 pt-8 border-t border-tone-rule">
           <SectionLabel label="Nine-Month Progression" />
           <h2 className="type-h2 text-tone-heading">Two-phase structured progression</h2>
@@ -146,7 +145,6 @@ export default function AcceleratorOverviewPage() {
           </div>
         </section>
 
-        {/* What members receive */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel label="Core Program Deliverables" />
           <h2 className="type-h2 text-tone-heading">What members receive</h2>
@@ -187,7 +185,6 @@ export default function AcceleratorOverviewPage() {
           </div>
         </section>
 
-        {/* Limited places callout */}
         <div className="bg-cream border border-tone-rule p-6 rounded-[2px] space-y-2">
           <p className="type-micro text-gold font-semibold">Cohort Admissions</p>
           <h3 className="font-serif text-lg text-tone-heading font-medium">
@@ -198,10 +195,8 @@ export default function AcceleratorOverviewPage() {
           </p>
         </div>
 
-        {/* Integrity Callout */}
         <IntegrityCallout serviceName="Dissertation Accelerator Program" />
 
-        {/* Application flow */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={4} label="Admissions process" />
           <h2 className="type-h2 text-tone-heading">How application and admission works</h2>

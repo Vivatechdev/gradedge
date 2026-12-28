@@ -32,9 +32,6 @@ export interface NotificationRecord {
   created_at: string;
 }
 
-/**
- * Creates an in-app notification row and optionally dispatches a branded email.
- */
 export async function createNotification(params: CreateNotificationParams): Promise<NotificationRecord | null> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     console.log(`[MOCK Notification] User: ${params.userId} | Type: ${params.type} | Title: ${params.title}`);
@@ -52,7 +49,6 @@ export async function createNotification(params: CreateNotificationParams): Prom
 
   const supabase = createServiceRoleClient();
 
-  // 1. Insert into notifications table
   const { data: notif, error } = await supabase
     .from("notifications")
     .insert({
@@ -71,7 +67,6 @@ export async function createNotification(params: CreateNotificationParams): Prom
     return null;
   }
 
-  // 2. Dispatch email if requested
   if (params.sendEmailNotification) {
     try {
       const { data: userProfile } = await supabase
@@ -122,9 +117,6 @@ export async function createNotification(params: CreateNotificationParams): Prom
   return notif;
 }
 
-/**
- * Get count of unread notifications for a user.
- */
 export async function getUnreadCount(userId: string): Promise<number> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return 0;
@@ -146,9 +138,6 @@ export async function getUnreadCount(userId: string): Promise<number> {
   }
 }
 
-/**
- * Mark a single notification as read.
- */
 export async function markAsRead(notificationId: string, userId: string): Promise<boolean> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return true;
@@ -168,9 +157,6 @@ export async function markAsRead(notificationId: string, userId: string): Promis
   }
 }
 
-/**
- * Mark all unread notifications as read for a user.
- */
 export async function markAllAsRead(userId: string): Promise<boolean> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return true;

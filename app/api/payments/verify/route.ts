@@ -24,7 +24,6 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "A valid transaction reference is required." }, { status: 400 });
     }
 
-    // Server-side verification (Rule 4: Never trust browser redirect as proof of payment)
     const verification = await paymentProvider.verifyPayment(reference);
 
     if (verification.success) {

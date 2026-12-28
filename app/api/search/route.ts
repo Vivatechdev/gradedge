@@ -139,7 +139,6 @@ export async function GET(request: NextRequest) {
 
   const lowerQ = q.toLowerCase();
 
-  // 1. Search static site pages & membership tiers
   const matchedPages = [
     ...SITE_PAGES.filter(
       (p) =>
@@ -158,7 +157,6 @@ export async function GET(request: NextRequest) {
     })),
   ].slice(0, 6);
 
-  // 2. Search all 20 services from canonical catalog
   const localServices = getAllServices()
     .filter(
       (s) =>
@@ -174,7 +172,6 @@ export async function GET(request: NextRequest) {
       summary: s.two_sentence_promise,
     }));
 
-  // 3. Search Supabase tables (subjects, blog_posts, faqs, services)
   let dbSubjects: any[] = [];
   let dbPosts: any[] = [];
   let dbFaqs: any[] = [];

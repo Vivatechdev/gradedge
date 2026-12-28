@@ -142,8 +142,7 @@ export class PaystackProvider implements PaymentProvider {
     }
 
     const hash = crypto.createHmac("sha512", webhookSecret).update(rawBody).digest("hex");
-    
-    // Timing-safe comparison to prevent timing attacks
+
     const hashBuf = Buffer.from(hash, "utf-8");
     const sigBuf = Buffer.from(signature, "utf-8");
 
@@ -325,9 +324,6 @@ export class PaystackProvider implements PaymentProvider {
     };
   }
 
-  /**
-   * Resolves a bank account name via Paystack (or falls back to stub in dev/unsupported countries).
-   */
   async resolveAccountName(
     accountNumber: string,
     bankCode: string
@@ -379,9 +375,6 @@ export class PaystackProvider implements PaymentProvider {
     }
   }
 
-  /**
-   * Creates a Paystack transfer recipient (or falls back to stub if Transfers disabled or country unsupported).
-   */
   async createTransferRecipient(params: {
     name: string;
     accountNumber: string;

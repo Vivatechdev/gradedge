@@ -39,7 +39,7 @@ export default function AdminAnalyticsPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -77,7 +77,6 @@ export default function AdminAnalyticsPage() {
           </div>
         </div>
 
-        {/* 4 Top KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-1">
@@ -156,7 +155,6 @@ export default function AdminAnalyticsPage() {
           </Card>
         </div>
 
-        {/* Multi-Currency Revenue Breakdown */}
         <Card className="bg-white border-tone-rule">
           <CardHeader className="border-b border-tone-rule pb-4">
             <CardTitle className="font-serif text-base text-tone-heading">
@@ -195,7 +193,6 @@ export default function AdminAnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Operations Health Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-paper border-tone-rule">
             <CardHeader className="pb-2">

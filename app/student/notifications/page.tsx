@@ -150,7 +150,7 @@ export default function StudentNotificationsPage() {
       }}
     >
       <div className="space-y-6 max-w-4xl">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Activity Stream</span>
@@ -178,7 +178,6 @@ export default function StudentNotificationsPage() {
           </div>
         </div>
 
-        {/* Filter Bar */}
         <div className="flex items-center justify-between border-b border-tone-rule pb-3">
           <div className="flex items-center gap-2">
             <button
@@ -211,7 +210,6 @@ export default function StudentNotificationsPage() {
           </div>
         </div>
 
-        {/* List Content */}
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3, 4].map((i) => (

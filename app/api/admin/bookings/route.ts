@@ -29,7 +29,6 @@ export async function GET() {
     const bookingsRows = bookingsRes.data ?? [];
     const leadsRows = leadsRes.data ?? [];
 
-    // Match leads to registered accounts by email so admin sees linked accounts
     const leadEmails = Array.from(
       new Set(leadsRows.map((l: any) => l.email?.toLowerCase()).filter(Boolean))
     );

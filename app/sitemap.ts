@@ -2,12 +2,11 @@ import type { MetadataRoute } from "next";
 import { ALL_STATIC_ROUTES } from "@/lib/nav";
 import { createClient } from "@/lib/supabase/server";
 
-export const revalidate = 86400; // 24 hours
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gradedge.com";
 
-  // Base static routes
   const routes: MetadataRoute.Sitemap = ALL_STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: new Date("2026-10-28"),
@@ -15,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "/" ? 1.0 : route.startsWith("/services") ? 0.9 : 0.7,
   }));
 
-  // Fetch dynamic slugs if database configured
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
       const supabase = await createClient();

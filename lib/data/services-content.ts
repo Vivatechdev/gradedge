@@ -41,13 +41,13 @@ export interface ServiceContentItem {
   hero_image: string;
   hero_image_alt: string;
   hero_summary: string;
-  // At-a-glance strip
+
   format_text: string;
   turnaround_text: string;
   best_for: string;
   starting_price_ngn: number;
   starting_price_usd: number;
-  // Deep editorial content
+
   who_its_for: string[];
   signs_you_need_this: string[];
   outcomes: string[];
@@ -113,7 +113,7 @@ export const CATEGORY_METADATA: Record<
 };
 
 export const SERVICES_CONTENT: Record<string, ServiceContentItem> = {
-  // ── CATEGORY 1: DISSERTATION SUPPORT ─────────────────────────────────────────
+
   "dissertation-thesis-mentoring": {
     slug: "dissertation-thesis-mentoring",
     title: "Dissertation and Thesis Mentoring",
@@ -647,7 +647,6 @@ export const SERVICES_CONTENT: Record<string, ServiceContentItem> = {
     },
   },
 
-  // ── CATEGORY 2: DATA ANALYSIS ───────────────────────────────────────────────
   "quantitative-data-analysis": {
     slug: "quantitative-data-analysis",
     title: "Quantitative Data Analysis (SPSS, R, Python, Stata)",
@@ -1121,7 +1120,6 @@ export const SERVICES_CONTENT: Record<string, ServiceContentItem> = {
     },
   },
 
-  // ── CATEGORY 3: EDITING and WRITING QUALITY ────────────────────────────────────
   "academic-editing-proofreading": {
     slug: "academic-editing-proofreading",
     title: "Academic Editing and Proofreading",
@@ -1570,7 +1568,6 @@ export const SERVICES_CONTENT: Record<string, ServiceContentItem> = {
     },
   },
 
-  // ── CATEGORY 4: PUBLISHING and CAREER ──────────────────────────────────────────
   "journal-article-conversion": {
     slug: "journal-article-conversion",
     title: "Journal Article Conversion and Publishing Support",
@@ -2014,7 +2011,6 @@ export const SERVICES_CONTENT: Record<string, ServiceContentItem> = {
     },
   },
 
-  // ── CATEGORY 5: COACHING and TRAINING ──────────────────────────────────────────
   "defense-presentation-coaching": {
     slug: "defense-presentation-coaching",
     title: "Presentation and Oral Defense Coaching",
@@ -2487,7 +2483,6 @@ export function getRelatedServices(slug: string, count = 3): ServiceContentItem[
 
   if (related.length >= count) return related.slice(0, count);
 
-  // Fallback to same category services
   const sameCategory = Object.values(SERVICES_CONTENT).filter(
     (s) => s.category === current.category && s.slug !== slug && !related.find((r) => r.slug === s.slug)
   );

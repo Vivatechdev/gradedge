@@ -112,7 +112,7 @@ function SiteSearchContent() {
 
       {totalResults > 0 && (
         <div className="space-y-12">
-          {/* Pages & Programs */}
+
           {activeResults.pages?.length > 0 && (
             <div className="space-y-3">
               <h3 className="type-micro text-gold">Pages and Programs ({activeResults.pages.length})</h3>
@@ -133,7 +133,6 @@ function SiteSearchContent() {
             </div>
           )}
 
-          {/* Services */}
           {activeResults.services.length > 0 && (
             <div className="space-y-3">
               <h3 className="type-micro text-gold">Services ({activeResults.services.length})</h3>
@@ -154,7 +153,6 @@ function SiteSearchContent() {
             </div>
           )}
 
-          {/* Subjects */}
           {activeResults.subjects.length > 0 && (
             <div className="space-y-3">
               <h3 className="type-micro text-gold">Disciplines ({activeResults.subjects.length})</h3>
@@ -175,7 +173,6 @@ function SiteSearchContent() {
             </div>
           )}
 
-          {/* Posts */}
           {activeResults.posts.length > 0 && (
             <div className="space-y-3">
               <h3 className="type-micro text-gold">Articles ({activeResults.posts.length})</h3>
@@ -198,7 +195,6 @@ function SiteSearchContent() {
             </div>
           )}
 
-          {/* FAQs */}
           {activeResults.faqs.length > 0 && (
             <div className="space-y-3">
               <h3 className="type-micro text-gold">FAQ Answers ({activeResults.faqs.length})</h3>

@@ -63,7 +63,7 @@ export default function AdminIntegrityPage() {
       }}
     >
       <div className="space-y-6 max-w-6xl">
-        {/* Top Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -107,7 +107,6 @@ export default function AdminIntegrityPage() {
           </div>
         )}
 
-        {/* Four Status Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card background="white" className="border-tone-rule shadow-2xs">
             <CardHeader className="pb-2">
@@ -158,7 +157,6 @@ export default function AdminIntegrityPage() {
           </Card>
         </div>
 
-        {/* Audit Log Table */}
         <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
           <div className="p-4 border-b border-tone-rule bg-paper flex items-center justify-between">
             <div className="relative w-full sm:w-72">

@@ -63,7 +63,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "A valid URL slug is required" }, { status: 400 });
     }
 
-    // Ensure unique slug
     const { data: existingSlug } = await supabase
       .from("blog_posts")
       .select("id")
@@ -88,7 +87,6 @@ export async function POST(req: Request) {
       author_role: data.author_role || "GradEdge Editorial Team",
     };
 
-    // If marked featured, unfeature other posts so only one lead post is featured
     if (data.is_featured) {
       await supabase.from("blog_posts").update({ is_featured: false }).eq("is_featured", true);
     }

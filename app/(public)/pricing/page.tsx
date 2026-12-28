@@ -98,7 +98,6 @@ export default async function PricingPage() {
     }
   }
 
-  // Canonical PPP fallback matching /services identically
   if (services.length === 0) {
     services = getAllServices().map((svc, idx) => ({
       id: String(idx + 1),
@@ -110,7 +109,7 @@ export default async function PricingPage() {
       delivery_mode: svc.format_text || "project",
     }));
   } else {
-    // Ensure explicit PPP values from canonical catalog are always in sync
+
     services = services.map((svc) => ({
       ...svc,
       price_ngn: PPP_SERVICE_PRICES[svc.slug]?.price_ngn ?? svc.price_ngn,
@@ -156,12 +155,11 @@ export default async function PricingPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl ui-interface">
-        {/* Interactive Scope Calculator */}
+
         <section className="space-y-4">
           <PricingScopeCalculator />
         </section>
 
-        {/* Services pricing table */}
         <section className="space-y-4">
           <SectionLabel label="Starting Investment by Service" />
           <h2 className="type-h2 text-tone-heading">Services and starting rates</h2>
@@ -219,7 +217,6 @@ export default async function PricingPage() {
           </p>
         </section>
 
-        {/* Membership pricing */}
         <section className="space-y-4 pt-8 border-t border-tone-rule">
           <SectionLabel label="Monthly Membership Tiers" />
           <h2 className="type-h2 text-tone-heading">Ongoing membership tiers</h2>
@@ -266,7 +263,6 @@ export default async function PricingPage() {
           </p>
         </section>
 
-        {/* Pricing variables and mechanics */}
         <div className="pt-8 border-t border-tone-rule">
           <section className="space-y-3">
             <SectionLabel label="Pricing Factors and Scoping" />
@@ -292,7 +288,6 @@ export default async function PricingPage() {
           </section>
         </div>
 
-        {/* Refunds and cancellation */}
         <section className="p-6 bg-paper border border-tone-rule rounded-[2px] space-y-2">
           <SectionLabel label="Institutional Refund Guarantee" />
           <h3 className="font-serif text-base text-tone-heading font-semibold">

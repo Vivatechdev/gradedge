@@ -51,7 +51,7 @@ export default function StudentProjectsPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header with Action */}
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-tone-rule pb-5">
           <div className="space-y-1">
             <span className="type-micro text-gold">Milestone Tracking</span>
@@ -68,7 +68,6 @@ export default function StudentProjectsPage() {
           </Button>
         </div>
 
-        {/* Projects List */}
         {loading ? (
           <div className="space-y-4">
             <Skeleton className="h-32 w-full" />
@@ -136,7 +135,6 @@ export default function StudentProjectsPage() {
                     </Button>
                   </div>
 
-                  {/* Metadata Row and Progress */}
                   <div className="pt-3 border-t border-tone-rule grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-tone-muted">
                     <div className="flex items-center gap-2">
                       <User className="w-3.5 h-3.5 text-gold shrink-0" />

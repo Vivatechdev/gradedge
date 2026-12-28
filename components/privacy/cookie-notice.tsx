@@ -10,7 +10,7 @@ export function CookieNotice() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only show if user hasn't acknowledged the essential cookie notice
+
     try {
       const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
       if (!consent) {

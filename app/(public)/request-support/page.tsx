@@ -70,7 +70,6 @@ export default function RequestSupportPage() {
             </Button>
           </div>
 
-          {/* Academic Trust Micro-Badges */}
           <div className="pt-6 border-t border-tone-rule/70 grid sm:grid-cols-3 gap-3 text-xs text-tone-muted">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />

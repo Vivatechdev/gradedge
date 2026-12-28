@@ -28,19 +28,16 @@ async function handleJob(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch count of new leads / consultations in last 24h
     const { count: newBookingsCount } = await supabase
       .from("bookings")
       .select("id", { count: "exact", head: true })
       .gte("created_at", yesterday);
 
-    // 2. Fetch new support requests / leads
     const { count: newLeadsCount } = await supabase
       .from("leads")
       .select("id", { count: "exact", head: true })
       .gte("created_at", yesterday);
 
-    // 3. Fetch successful payments
     const { data: recentPayments } = await supabase
       .from("payments")
       .select("amount_minor, currency, status")
@@ -49,7 +46,6 @@ async function handleJob(request: NextRequest) {
 
     const totalTransactions = recentPayments?.length || 0;
 
-    // 4. Fetch unresolved integrity flags
     const { data: openFlags } = await supabase
       .from("integrity_flags")
       .select("id, reason, severity, created_at")
@@ -57,7 +53,6 @@ async function handleJob(request: NextRequest) {
 
     const openFlagsCount = openFlags?.length || 0;
 
-    // 5. Unassigned message threads
     const { count: unassignedThreadsCount } = await supabase
       .from("message_threads")
       .select("id", { count: "exact", head: true })
@@ -68,7 +63,7 @@ async function handleJob(request: NextRequest) {
 
     const bodyHtml = `
       <p>Here is the 24-hour academic operations summary for <strong>${dateFormatted}</strong>:</p>
-      
+
       <div style="background-color: #FAF8F4; border: 1px solid #E4DFD5; padding: 18px 22px; margin: 20px 0; border-radius: 2px;">
         <table style="width: 100%; font-size: 14px; line-height: 2;">
           <tr>

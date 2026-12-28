@@ -96,7 +96,7 @@ export default function NewSupportRequestPage() {
     >
       <div className="max-w-2xl mx-auto space-y-6">
         {submitted ? (
-          /* Confirmation Screen in 3 Plain Steps */
+
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 sm:p-8 space-y-6 text-center shadow-xs">
             <div className="w-12 h-12 bg-success/10 border border-success/30 rounded-[2px] flex items-center justify-center mx-auto text-success">
               <CheckCircle2 className="w-6 h-6" />
@@ -112,7 +112,6 @@ export default function NewSupportRequestPage() {
               </p>
             </div>
 
-            {/* 3 Plain Steps */}
             <div className="bg-paper p-5 border border-tone-rule rounded-[2px] text-left space-y-4">
               <span className="text-[10px] uppercase font-mono tracking-wider text-tone-muted block border-b border-tone-rule pb-2">
                 What Happens Next (Three Steps)
@@ -174,7 +173,7 @@ export default function NewSupportRequestPage() {
             </div>
           </div>
         ) : (
-          /* Intake Form */
+
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 sm:p-8 space-y-6 shadow-xs">
             <div className="border-b border-tone-rule pb-4 space-y-1">
               <span className="type-micro text-gold">Advisory Desk</span>
@@ -187,7 +186,7 @@ export default function NewSupportRequestPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs font-sans">
-              {/* Service Selection */}
+
               <div className="space-y-1">
                 <label className="font-semibold text-tone-heading block">
                   Select Focus Area
@@ -205,7 +204,6 @@ export default function NewSupportRequestPage() {
                 </select>
               </div>
 
-              {/* Title */}
               <div className="space-y-1">
                 <label htmlFor="reqTitle" className="font-semibold text-tone-heading block">
                   Request Headline / Manuscript Chapter
@@ -221,7 +219,6 @@ export default function NewSupportRequestPage() {
                 />
               </div>
 
-              {/* Brief */}
               <div className="space-y-1">
                 <label htmlFor="reqBrief" className="font-semibold text-tone-heading block">
                   Detailed Description of Support Needed
@@ -240,7 +237,6 @@ export default function NewSupportRequestPage() {
                 </span>
               </div>
 
-              {/* Deadline */}
               <div className="space-y-1">
                 <label htmlFor="reqDeadline" className="font-semibold text-tone-heading block">
                   Target Deadline / Submission Date (Optional)
@@ -254,7 +250,6 @@ export default function NewSupportRequestPage() {
                 />
               </div>
 
-              {/* File Attachment */}
               <div className="space-y-1 pt-1">
                 <label className="font-semibold text-tone-heading block">
                   Attach Draft Excerpt or Syntax File (Optional)
@@ -279,7 +274,6 @@ export default function NewSupportRequestPage() {
                 </div>
               </div>
 
-              {/* Academic Code of Integrity */}
               <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-start gap-2 text-[11px] text-tone-muted">
                 <ShieldCheck className="w-4 h-4 text-gold shrink-0 mt-0.5" />
                 <span>

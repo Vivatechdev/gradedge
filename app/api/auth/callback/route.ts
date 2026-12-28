@@ -39,7 +39,6 @@ export async function GET(request: NextRequest) {
   if (authenticatedUser) {
     const user = authenticatedUser;
 
-      // 1. Check if user profile already exists by id OR by email (linking safety)
       let { data: existingProfile } = await supabase
         .from("profiles")
         .select("*")
@@ -54,7 +53,7 @@ export async function GET(request: NextRequest) {
           .maybeSingle();
 
         if (profileByEmail) {
-          // Link profile to user id safely
+
           await supabase
             .from("profiles")
             .update({ id: user.id })
@@ -71,7 +70,7 @@ export async function GET(request: NextRequest) {
         "Scholar";
 
       if (!existingProfile) {
-        // Initialize minimal profile for Google sign-in
+
         const { data: newProfile } = await supabase
           .from("profiles")
           .upsert(
@@ -97,7 +96,6 @@ export async function GET(request: NextRequest) {
 
       const userRole = existingProfile?.role || "student";
 
-      // If user is admin, set admin activity cookie
       if (userRole === "admin") {
         const cookieStore = await cookies();
         cookieStore.set("admin_last_active", String(Date.now()), {
@@ -108,16 +106,13 @@ export async function GET(request: NextRequest) {
         });
       }
 
-      // Check if profile has all required fields: study level, field of study, institution, terms_accepted_at
       const profileCompleted = isProfileComplete(existingProfile);
       const safeNext = sanitizeNextPath(next, "/student");
 
-      // If student and profile is incomplete, redirect to /complete-profile
       if (userRole === "student" && !profileCompleted) {
         return NextResponse.redirect(`${baseUrl}/complete-profile?returnTo=${encodeURIComponent(safeNext)}`);
       }
 
-      // If explicit 'next' parameter is provided (e.g. for /reset-password, /book, or same-role destination)
       if (next && safeNext !== "/student") {
         const allowNext =
           safeNext.startsWith("/reset-password") ||
@@ -129,7 +124,6 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      // Otherwise redirect based on role
       if (userRole === "admin") {
         return NextResponse.redirect(`${baseUrl}/admin`);
       } else if (userRole === "mentor") {
@@ -139,7 +133,6 @@ export async function GET(request: NextRequest) {
       }
   }
 
-  // Return the user to login with error notice if verification/exchange fails
   return NextResponse.redirect(`${baseUrl}/login?error=auth_callback_failed`);
 }
 

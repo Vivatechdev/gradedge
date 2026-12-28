@@ -35,7 +35,7 @@ export default function MentorIntegrityPage() {
       title="Academic Integrity"
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -53,7 +53,6 @@ export default function MentorIntegrityPage() {
           </div>
         </div>
 
-        {/* Status Callout Banner */}
         <div className="p-4 bg-paper rounded-[2px] border border-gold/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <Award className="w-5 h-5 text-gold shrink-0 mt-0.5" />
@@ -71,7 +70,6 @@ export default function MentorIntegrityPage() {
           </Button>
         </div>
 
-        {/* 5 Core Principles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-2">
@@ -146,7 +144,6 @@ export default function MentorIntegrityPage() {
           </Card>
         </div>
 
-        {/* Ombudsman Contact and Escalation */}
         <Card className="bg-paper border-tone-rule">
           <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">

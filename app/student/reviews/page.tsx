@@ -52,7 +52,7 @@ export default function StudentReviewsPage() {
   return (
     <DashboardShell role="student" title="Chapter Reviews" user={student}>
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -70,7 +70,6 @@ export default function StudentReviewsPage() {
           </div>
         </div>
 
-        {/* 2-Column Review Archive */}
         {REVIEWS.length === 0 || !selectedReview ? (
           <Card className="bg-white border-tone-rule">
             <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
@@ -79,7 +78,7 @@ export default function StudentReviewsPage() {
           </Card>
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Submissions History (5 cols) */}
+
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted block">
               Manuscript Submission History
@@ -120,7 +119,6 @@ export default function StudentReviewsPage() {
             })}
           </div>
 
-          {/* Right Column: Detailed Review and Rubric (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
@@ -141,7 +139,7 @@ export default function StudentReviewsPage() {
               </CardHeader>
 
               <CardContent className="p-5 space-y-5 text-xs font-sans">
-                {/* Score and Similarity Highlights */}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3 bg-paper rounded-[2px] border border-tone-rule">
                     <span className="text-stone-500 text-[11px] block">Rubric Assessment</span>
@@ -158,7 +156,6 @@ export default function StudentReviewsPage() {
                   </div>
                 </div>
 
-                {/* Faculty Commentary */}
                 <div className="space-y-1.5">
                   <span className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Faculty Commentary and Structural Notes:
@@ -168,7 +165,6 @@ export default function StudentReviewsPage() {
                   </div>
                 </div>
 
-                {/* Interactive Track Changes / Redline Viewer */}
                 <div className="space-y-2">
                   <span className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Interactive Manuscript Redlines and Margin Notes
@@ -180,7 +176,6 @@ export default function StudentReviewsPage() {
                   />
                 </div>
 
-                {/* Action Required if any */}
                 {selectedReview.actionRequired && (
                   <div className="p-3 bg-amber-50 border border-amber-200 rounded-[2px] text-amber-900 text-xs">
                     <strong className="block font-semibold mb-0.5">Next Step for Candidate:</strong>
@@ -188,7 +183,6 @@ export default function StudentReviewsPage() {
                   </div>
                 )}
 
-                {/* Download Actions */}
                 <div className="pt-4 border-t border-tone-rule flex flex-col sm:flex-row items-center justify-end gap-3">
                   <Button
                     variant="outline"

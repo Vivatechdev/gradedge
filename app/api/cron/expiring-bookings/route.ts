@@ -19,7 +19,6 @@ async function handleJob(request: NextRequest) {
     const supabase = createServiceRoleClient();
     const now = new Date();
 
-    // 1. Release expired pending_payment bookings older than 15 minutes
     const { data: expiredBookings, error } = await supabase
       .from("bookings")
       .update({

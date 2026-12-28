@@ -3,8 +3,6 @@
 import React, { forwardRef, useId } from "react";
 import { cn } from "@/lib/utils";
 
-// --- FORM LAYOUT HELPERS ---
-
 export function FormField({
   children,
   className,
@@ -59,8 +57,6 @@ export function FormGroup({
   );
 }
 
-// --- INPUT COMPONENT ---
-
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   helperText?: string;
@@ -112,8 +108,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   }
 );
 Input.displayName = "Input";
-
-// --- TEXTAREA COMPONENT ---
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -167,8 +161,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   }
 );
 Textarea.displayName = "Textarea";
-
-// --- SELECT COMPONENT ---
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
@@ -237,8 +229,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 );
 Select.displayName = "Select";
 
-// --- CHECKBOX COMPONENT ---
-
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
   helperText?: string;
@@ -272,8 +262,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 );
 Checkbox.displayName = "Checkbox";
 
-// --- RADIO COMPONENT ---
-
 export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
   helperText?: string;
@@ -304,8 +292,6 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
   }
 );
 Radio.displayName = "Radio";
-
-// --- TOGGLE / SWITCH COMPONENT ---
 
 export interface ToggleProps {
   checked: boolean;

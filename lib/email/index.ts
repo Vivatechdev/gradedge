@@ -1,7 +1,4 @@
-/**
- * GradEdge Resend Transactional Email Adapter
- * Supports branded HTML layout, plain text fallback, admin template overrides, and mock execution mode.
- */
+
 
 import { renderBrandedLayout, EmailLayoutOptions } from "./layout";
 import {
@@ -25,7 +22,7 @@ export type { EmailTemplateKey, TemplateConfig };
 
 export interface EmailAttachment {
   filename: string;
-  content: string; // base64 or utf8 string
+  content: string;
   isBase64?: boolean;
 }
 
@@ -46,12 +43,6 @@ export interface SendEmailResult {
   error?: any;
 }
 
-/**
- * Base email dispatcher.
- * When RESEND_API_KEY is not set:
- * - If MOCK_SERVICES=true (or non-production default), logs with [MOCK Email]
- * - If MOCK_SERVICES=false or NODE_ENV=production, throws/fails loudly.
- */
 export async function sendEmail(options: SendEmailOptions): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   const isMockAllowed = process.env.MOCK_SERVICES !== "false" && process.env.NODE_ENV !== "production";
@@ -119,10 +110,6 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailRes
     return { success: false, error: error.message || error };
   }
 }
-
-// ============================================================================
-// TYPED EMAIL SENDERS (GRADEDGE TEMPLATES)
-// ============================================================================
 
 export async function sendWelcomeEmail({ to, name }: { to: string; name: string }) {
   const built = await templates.buildWelcomeEmail({ to, name });

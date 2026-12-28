@@ -87,7 +87,7 @@ export default function AboutPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16">
-        {/* ── 1. FOUNDER STATEMENT and ETHICAL CONVICTION ────────────────────── */}
+
         <div className="border border-tone-rule bg-cream p-8 sm:p-10 rounded-[2px] shadow-xs relative overflow-hidden">
           <div className="max-w-3xl space-y-4 relative z-10">
             <div className="flex items-center gap-2">
@@ -116,7 +116,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* ── 2. PHILOSOPHY: SHORT CYCLES and WRITTEN FEEDBACK ───────────────── */}
         <div className="space-y-6 max-w-3xl">
           <SectionLabel label="Methodological Philosophy" />
           <h2 className="type-h2 text-tone-heading">
@@ -141,7 +140,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* ── 3. FACULTY STANDARDS and CREDENTIALS MATRIX ────────────────────── */}
         <div className="space-y-8 pt-8 border-t border-tone-rule">
           <div className="space-y-2 max-w-2xl">
             <SectionLabel label="Academic Governance" />
@@ -176,14 +174,12 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* ── 4. SUPERVISION LIFECYCLE ─────────────────────────────────────── */}
         <div className="space-y-8 max-w-3xl pt-8 border-t border-tone-rule">
           <SectionLabel label="Supervision Lifecycle" />
           <h2 className="type-h2 text-tone-heading">A typical engagement</h2>
           <StepList steps={steps} />
         </div>
 
-        {/* ── 5. INTEGRITY CALLOUT ─────────────────────────────────────────── */}
         <div className="pt-4 max-w-3xl">
           <IntegrityCallout />
         </div>

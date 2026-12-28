@@ -8,7 +8,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    // Admin RBAC verification
+
     const admin = await requireRole("admin");
     if (!admin) {
       return NextResponse.json({ error: "Forbidden: Admin privileges required" }, { status: 403 });
@@ -50,7 +50,6 @@ export async function POST(
       return NextResponse.json({ error: "Failed to update application" }, { status: 500 });
     }
 
-    // On acceptance, email applicant with secure payment link
     if (status === "accepted") {
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gradedge.com";
       const paymentUrl =
@@ -65,7 +64,6 @@ export async function POST(
       });
     }
 
-    // Audit log admin status change
     await supabase.from("audit_log").insert({
       actor_id: admin.user.id,
       action: "application_status_updated",

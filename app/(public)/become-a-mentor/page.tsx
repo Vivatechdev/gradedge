@@ -83,7 +83,6 @@ export default async function BecomeAMentorPage() {
     <>
       <PageBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Become a Mentor" }]} />
 
-      {/* Solid navy header with no photo */}
       <section data-tone="navy" className="tone-navy bg-navy text-white border-b border-tone-rule">
         <div className="site-container max-w-4xl py-14 md:py-20 space-y-5">
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gold block">
@@ -104,7 +103,7 @@ export default async function BecomeAMentorPage() {
       </section>
 
       <div className="site-container max-w-4xl py-12 md:py-16 space-y-14">
-        {/* What the role is */}
+
         <section className="space-y-3">
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-tone-heading">
             What the role is
@@ -114,7 +113,6 @@ export default async function BecomeAMentorPage() {
           </p>
         </section>
 
-        {/* How it works: stages as a simple connected line, titles only */}
         <section className="space-y-5 pt-8 border-t border-tone-rule">
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-tone-heading">
             How it works
@@ -136,7 +134,6 @@ export default async function BecomeAMentorPage() {
           </div>
         </section>
 
-        {/* Pay */}
         <section className="p-6 sm:p-8 bg-paper border border-tone-rule rounded-[2px] space-y-2">
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold block">
             Compensation
@@ -149,7 +146,6 @@ export default async function BecomeAMentorPage() {
           </p>
         </section>
 
-        {/* Who we look for & What to have ready */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-4 border-t border-tone-rule">
           <section className="space-y-4">
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -174,7 +170,6 @@ export default async function BecomeAMentorPage() {
           </section>
         </div>
 
-        {/* Short FAQ */}
         <section className="space-y-5 pt-8 border-t border-tone-rule">
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-tone-heading">
             Common questions
@@ -191,7 +186,6 @@ export default async function BecomeAMentorPage() {
           </div>
         </section>
 
-        {/* Final CTA */}
         <section className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-tone-rule p-6 sm:p-8 rounded-[2px]">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-medium text-tone-heading">

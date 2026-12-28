@@ -19,7 +19,7 @@ export default function PublicLayout({
         {children}
       </main>
       <PublicFooter />
-      {/* No cookie banner: we use only strictly necessary session cookies. */}
+
     </div>
   );
 }

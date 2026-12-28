@@ -32,12 +32,11 @@ export function evaluatePasswordStrength(password: string = ""): {
     };
   }
 
-  let points = 1; // Passed 10 characters minimum
+  let points = 1;
 
   if (password.length >= 12) points += 1;
   if (password.length >= 14) points += 1;
 
-  // Character diversity
   const hasLower = /[a-z]/.test(password);
   const hasUpper = /[A-Z]/.test(password);
   const hasDigit = /[0-9]/.test(password);

@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 export type SectionTone = "paper" | "cream" | "white" | "navy" | "navy-deep";
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
-  /** Required tone driving CSS variables for all child components */
+
   tone: SectionTone;
-  /** HTML semantic element to render, default is "section" */
+
   as?: "section" | "div" | "article" | "aside" | "header" | "footer" | "main";
-  /** If true, wraps children in a standard .site-container (max-w 1180px) */
+
   container?: boolean;
 }
 
@@ -106,7 +106,6 @@ export const Section = forwardRef<HTMLElement, SectionProps>(
     const Component = as as React.ElementType;
     const toneData = TONE_STYLES[tone];
 
-    // Inline CSS variable bindings ensure cascade regardless of class precedence
     const toneVars = {
       "--tone-bg": toneData.bg,
       "--tone-heading": toneData.heading,

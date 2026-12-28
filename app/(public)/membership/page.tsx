@@ -105,7 +105,7 @@ export default async function MembershipPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl">
-        {/* Comparison Table / Column Grid */}
+
         <section className="space-y-6">
           <SectionLabel number={1} label="Available Tiers" />
           <h2 className="type-h2 text-tone-heading">Compare membership plans</h2>
@@ -164,7 +164,6 @@ export default async function MembershipPage() {
           </p>
         </section>
 
-        {/* What membership includes */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Membership Standards" />
           <h2 className="type-h2 text-tone-heading">What every membership tier guarantees</h2>
@@ -196,7 +195,6 @@ export default async function MembershipPage() {
           </div>
         </section>
 
-        {/* FAQ */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={3} label="Subscription Questions" />
           <h2 className="type-h2 text-tone-heading">Frequently asked questions</h2>

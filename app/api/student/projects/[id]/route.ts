@@ -11,7 +11,6 @@ export async function GET(
     const { id } = await params;
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch project and verify ownership
     const { data: project, error: pErr } = await supabase
       .from("projects")
       .select("id, title, brief, status, due_date, created_at, student_id, services(title, description), mentors:profiles!projects_mentor_id_fkey(id, full_name, email)")
@@ -23,7 +22,6 @@ export async function GET(
       return NextResponse.json({ error: "Project not found or unauthorized" }, { status: 404 });
     }
 
-    // 2. Fetch milestones, files, threads, sessions, and billing in parallel
     const [
       { data: milestones },
       { data: files },
@@ -90,7 +88,6 @@ export async function PATCH(
     const { id } = await params;
     const supabase = createServiceRoleClient();
 
-    // Verify ownership strictly
     const { data: project } = await supabase
       .from("projects")
       .select("id, student_id")
@@ -105,7 +102,6 @@ export async function PATCH(
     const body = await req.json();
     const { milestoneId, candidateNotes, requestedStatus } = body;
 
-    // RULE: Students cannot mark items as done that require mentor approval
     if (requestedStatus === "done") {
       return NextResponse.json(
         { error: "Milestone completion requires faculty mentor verification and approval." },

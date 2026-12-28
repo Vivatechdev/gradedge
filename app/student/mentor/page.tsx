@@ -71,7 +71,6 @@ export default function StudentMentorPage() {
   const [activeChangeRequest, setActiveChangeRequest] = useState<ChangeRequest | null>(null);
   const [associatedProjectId, setAssociatedProjectId] = useState<string | null>(null);
 
-  // Modal State
   const [showChangeModal, setShowChangeModal] = useState(false);
   const [changeReason, setChangeReason] = useState("Change of research topic / discipline");
   const [preferredDisciplines, setPreferredDisciplines] = useState("");
@@ -156,7 +155,7 @@ export default function StudentMentorPage() {
       }}
     >
       <div className="space-y-6 max-w-4xl">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Academic Faculty</span>
@@ -182,7 +181,6 @@ export default function StudentMentorPage() {
           )}
         </div>
 
-        {/* Pending Change Request Banner */}
         {activeChangeRequest && (
           <div className="p-4 bg-gold/10 border border-gold/30 rounded-[2px] flex items-start gap-3">
             <Clock className="h-4 w-4 text-gold shrink-0 mt-0.5" />
@@ -209,9 +207,9 @@ export default function StudentMentorPage() {
             <Skeleton className="h-20 w-full" />
           </div>
         ) : mentor ? (
-          /* ASSIGNED MENTOR VIEW */
+
           <div className="space-y-6">
-            {/* Primary Profile Card */}
+
             <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-4">
@@ -256,7 +254,6 @@ export default function StudentMentorPage() {
                 </Link>
               </div>
 
-              {/* Bio */}
               <div className="border-t border-tone-rule pt-4 space-y-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-tone-heading">
                   Academic Background
@@ -266,7 +263,6 @@ export default function StudentMentorPage() {
                 </p>
               </div>
 
-              {/* Disciplines and Software Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 bg-paper-light border border-tone-rule rounded-[2px] space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-tone-heading">
@@ -303,7 +299,6 @@ export default function StudentMentorPage() {
                 </div>
               </div>
 
-              {/* Response Window Callout */}
               <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-center justify-between text-xs text-tone-muted">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-gold shrink-0" />
@@ -321,7 +316,6 @@ export default function StudentMentorPage() {
               </div>
             </div>
 
-            {/* Next Session Card */}
             <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -397,7 +391,7 @@ export default function StudentMentorPage() {
             </div>
           </div>
         ) : (
-          /* UNASSIGNED HONEST EMPTY STATE */
+
           <div className="bg-white border border-tone-rule rounded-[2px] p-8 text-center max-w-2xl mx-auto space-y-6">
             <div className="h-16 w-16 mx-auto rounded-full bg-paper-light border border-tone-rule flex items-center justify-center text-gold">
               <Users className="h-8 w-8" />
@@ -444,7 +438,6 @@ export default function StudentMentorPage() {
         )}
       </div>
 
-      {/* Mentor Change Request Modal */}
       <Modal
         isOpen={showChangeModal}
         onClose={() => setShowChangeModal(false)}

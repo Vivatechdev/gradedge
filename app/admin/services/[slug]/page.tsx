@@ -42,7 +42,7 @@ export default function AdminServiceEditorPage({
       }}
     >
       <div className="space-y-6 max-w-5xl">
-        {/* Header Breadcrumb and Actions */}
+
         <div className="border-b border-tone-rule pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-tone-muted">
@@ -71,7 +71,6 @@ export default function AdminServiceEditorPage({
           </div>
         )}
 
-        {/* Tab Navigation */}
         <div className="flex flex-wrap gap-1 border-b border-tone-rule pb-2 text-xs">
           {(
             [
@@ -98,7 +97,7 @@ export default function AdminServiceEditorPage({
         </div>
 
         <form onSubmit={handleSave} className="space-y-6">
-          {/* TAB 1: OVERVIEW */}
+
           {activeTab === "overview" && (
             <div className="space-y-6">
               <Card background="white">
@@ -215,7 +214,6 @@ export default function AdminServiceEditorPage({
             </div>
           )}
 
-          {/* TAB 2: CONTENT and DELIVERABLES */}
           {activeTab === "content" && (
             <div className="space-y-6">
               <Card background="white">
@@ -300,7 +298,6 @@ export default function AdminServiceEditorPage({
             </div>
           )}
 
-          {/* TAB 3: PROCESS */}
           {activeTab === "process" && (
             <Card background="white">
               <CardHeader>
@@ -355,7 +352,6 @@ export default function AdminServiceEditorPage({
             </Card>
           )}
 
-          {/* TAB 4: SAMPLE FEEDBACK */}
           {activeTab === "sample" && (
             <Card background="white">
               <CardHeader>
@@ -462,7 +458,6 @@ export default function AdminServiceEditorPage({
             </Card>
           )}
 
-          {/* TAB 5: FAQS and INTEGRITY */}
           {activeTab === "faqs" && (
             <div className="space-y-6">
               <Card background="cream" topRuleGold>
@@ -523,7 +518,6 @@ export default function AdminServiceEditorPage({
             </div>
           )}
 
-          {/* TAB 6: SEO */}
           {activeTab === "seo" && (
             <Card background="white">
               <CardHeader>

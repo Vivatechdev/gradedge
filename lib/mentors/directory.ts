@@ -21,10 +21,6 @@ export interface PrivateMentorDirectoryRecord {
   created_at: string;
 }
 
-/**
- * Feeds the private mentor directory to internal mentor assignment logic.
- * Never exposed on public routes.
- */
 export async function getAvailableMentorsForAssignment(discipline?: string) {
   const adminSb = createServiceRoleClient();
   let query = adminSb

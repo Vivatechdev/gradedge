@@ -41,7 +41,7 @@ export default function StudentAnalyticsPage() {
   return (
     <DashboardShell role="student" title="Writing Velocity and Burndown" user={student}>
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -62,7 +62,6 @@ export default function StudentAnalyticsPage() {
           </div>
         </div>
 
-        {/* 3 Top Metrics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-1">
@@ -128,7 +127,6 @@ export default function StudentAnalyticsPage() {
           </Card>
         </div>
 
-        {/* Chapter-by-Chapter Burndown Breakdown */}
         <Card className="bg-white border-tone-rule">
           <CardHeader className="border-b border-tone-rule pb-4">
             <CardTitle className="font-serif text-lg text-tone-heading">

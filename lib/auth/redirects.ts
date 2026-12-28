@@ -1,7 +1,4 @@
-/**
- * Validates that a post-auth redirect path is a safe relative path
- * starting with a single slash (never a full URL, protocol-relative //, or /\).
- */
+
 export function sanitizeNextPath(
   rawNext: string | null | undefined,
   fallback = "/student"

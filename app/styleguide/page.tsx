@@ -107,7 +107,7 @@ function StyleguideContent() {
 
   return (
     <div className="min-h-screen bg-paper text-tone-body pb-24">
-      {/* Top styleguide header */}
+
       <header className="border-b border-tone-rule bg-white py-4 px-6 sticky top-0 z-30">
         <div className="site-container flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -126,7 +126,7 @@ function StyleguideContent() {
       </header>
 
       <div className="site-container pt-12 space-y-20">
-        {/* Intro */}
+
         <div className="border-b border-tone-rule pb-8">
           <SectionLabel number={1} label="Foundations" />
           <h1 className="type-h1 mt-2">Design Tokens and Editorial Aesthetics</h1>
@@ -137,7 +137,6 @@ function StyleguideContent() {
           </p>
         </div>
 
-        {/* 1. BRAND PALETTE */}
         <section className="space-y-6">
           <SectionLabel number={2} label="Color Palette" />
           <h2 className="type-h2">Named Color Tokens</h2>
@@ -205,7 +204,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 2. TYPOGRAPHY SCALE */}
         <section className="space-y-6">
           <SectionLabel number={3} label="Typography" />
           <h2 className="type-h2">Type Hierarchy and Optical Sizing</h2>
@@ -270,7 +268,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 3. LOGO VARIANTS */}
         <section className="space-y-6">
           <SectionLabel number={4} label="Brand Identity" />
           <h2 className="type-h2">Logo Component and Clear Space</h2>
@@ -302,7 +299,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 4. BUTTONS */}
         <section className="space-y-6">
           <SectionLabel number={5} label="Interactive Controls" />
           <h2 className="type-h2">Button Variants and States</h2>
@@ -339,7 +335,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 5. FORM CONTROLS */}
         <section className="space-y-6">
           <SectionLabel number={6} label="Forms" />
           <h2 className="type-h2">Form Fields, Labels and Inline Validation</h2>
@@ -418,7 +413,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 6. CARDS and EDITORIAL CONTAINERS */}
         <section className="space-y-6">
           <SectionLabel number={7} label="Containers" />
           <h2 className="type-h2">Cards and Content Surfaces</h2>
@@ -471,7 +465,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 7. DENSE DATA TABLE */}
         <section className="space-y-6">
           <SectionLabel number={8} label="Data Display" />
           <h2 className="type-h2">Dense Data Table with Responsive Collapse</h2>
@@ -488,7 +481,6 @@ function StyleguideContent() {
           />
         </section>
 
-        {/* 8. BADGES and STATUS TAGS */}
         <section className="space-y-6">
           <SectionLabel number={9} label="Indicators" />
           <h2 className="type-h2">Badges and Status Tags</h2>
@@ -504,13 +496,12 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 9. ACCORDION and TABS */}
         <section className="space-y-6">
           <SectionLabel number={10} label="Disclosure and Navigation" />
           <h2 className="type-h2">Tabs and Native FAQ Accordion</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Interactive Tabs */}
+
             <div className="bg-white p-6 border border-tone-rule rounded-[2px]">
               <span className="type-micro block mb-4">Accessible Tabbed View</span>
               <Tabs defaultValue="overview">
@@ -543,7 +534,6 @@ function StyleguideContent() {
               </Tabs>
             </div>
 
-            {/* Native Accordion (Details/Summary) */}
             <div className="bg-white p-6 border border-tone-rule rounded-[2px]">
               <span className="type-micro block mb-4">FAQ Accordion (Native Semantics)</span>
               <Accordion>
@@ -567,7 +557,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 10. OVERLAYS: MODAL, DRAWER, TOAST and TOOLTIP */}
         <section className="space-y-6">
           <SectionLabel number={11} label="Overlays and Feedback" />
           <h2 className="type-h2">Dialogs, Drawers and System Toasts</h2>
@@ -613,7 +602,6 @@ function StyleguideContent() {
               </span>
             </Tooltip>
 
-            {/* Dropdown Menu */}
             <DropdownMenu
               trigger={
                 <Button variant="secondary" size="sm">
@@ -630,7 +618,6 @@ function StyleguideContent() {
             </DropdownMenu>
           </div>
 
-          {/* Modal instance */}
           <Modal
             isOpen={modalOpen}
             onClose={() => setModalOpen(false)}
@@ -666,7 +653,6 @@ function StyleguideContent() {
             </ModalFooter>
           </Modal>
 
-          {/* Drawer instance */}
           <Drawer
             isOpen={drawerOpen}
             onClose={() => setDrawerOpen(false)}
@@ -704,7 +690,6 @@ function StyleguideContent() {
           </Drawer>
         </section>
 
-        {/* 11. EDITORIAL COMPONENTS */}
         <section className="space-y-6">
           <SectionLabel number={12} label="Editorial Layouts" />
           <h2 className="type-h2">Pull Quotes, Margin Notes and Step Lists</h2>
@@ -758,7 +743,6 @@ function StyleguideContent() {
           </div>
         </section>
 
-        {/* 12. UTILITY COMPONENTS */}
         <section className="space-y-6">
           <SectionLabel number={13} label="Utilities" />
           <h2 className="type-h2">Breadcrumbs, Pagination, Avatars and Skeletons</h2>

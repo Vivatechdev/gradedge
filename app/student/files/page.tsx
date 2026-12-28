@@ -31,7 +31,6 @@ export default function StudentFilesPage() {
   const [projects, setProjects] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Upload Form State
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
   const [versionLabel, setVersionLabel] = useState("v1.0");
@@ -40,10 +39,8 @@ export default function StudentFilesPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
-  // Drag and drop state
   const [isDragging, setIsDragging] = useState(false);
 
-  // Inline PDF Preview Modal State
   const [previewFile, setPreviewFile] = useState<{ url: string; name: string } | null>(null);
 
   const loadFiles = async () => {
@@ -125,7 +122,6 @@ export default function StudentFilesPage() {
         type: "success",
       });
 
-      // Reset form
       setUploadFile(null);
       setNotes("");
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -138,7 +134,6 @@ export default function StudentFilesPage() {
     }
   };
 
-  // Group files by project
   const groupedFiles: Record<string, any[]> = {};
   for (const f of files) {
     const key = f.projectTitle || "Independent Drafts";
@@ -157,7 +152,7 @@ export default function StudentFilesPage() {
       }}
     >
       <div className="space-y-8">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 space-y-1">
           <span className="type-micro text-gold">Manuscript and Empirical Repository</span>
           <h1 className="font-serif text-2xl font-medium text-tone-heading">
@@ -168,7 +163,6 @@ export default function StudentFilesPage() {
           </p>
         </div>
 
-        {/* UPLOAD PANEL (Drag and Drop + Versioning) */}
         <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-5 shadow-xs">
           <div className="flex items-center gap-2 border-b border-tone-rule pb-3">
             <UploadCloud className="w-4 h-4 text-gold" />
@@ -178,7 +172,7 @@ export default function StudentFilesPage() {
           </div>
 
           <form onSubmit={handleUploadSubmit} className="space-y-4 text-xs font-sans">
-            {/* Drag and Drop Zone */}
+
             <div
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -214,9 +208,8 @@ export default function StudentFilesPage() {
               </span>
             </div>
 
-            {/* Upload Parameters Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Project Link */}
+
               <div className="space-y-1">
                 <label className="font-semibold text-tone-heading block">Assign to Project</label>
                 <select
@@ -233,7 +226,6 @@ export default function StudentFilesPage() {
                 </select>
               </div>
 
-              {/* Version Label */}
               <div className="space-y-1">
                 <label className="font-semibold text-tone-heading block">Version Label</label>
                 <input
@@ -245,7 +237,6 @@ export default function StudentFilesPage() {
                 />
               </div>
 
-              {/* Share with Mentor Toggle */}
               <div className="space-y-1 flex flex-col justify-end">
                 <label className="flex items-center gap-2 cursor-pointer select-none pb-2">
                   <input
@@ -261,7 +252,6 @@ export default function StudentFilesPage() {
               </div>
             </div>
 
-            {/* Optional Notes */}
             <div className="space-y-1">
               <label className="font-semibold text-tone-heading block">
                 Draft Notes / Change Log (Optional)
@@ -275,7 +265,6 @@ export default function StudentFilesPage() {
               />
             </div>
 
-            {/* Progress Bar */}
             {isUploading && (
               <div className="space-y-1 pt-1">
                 <div className="flex justify-between text-[10px] text-tone-muted">
@@ -305,7 +294,6 @@ export default function StudentFilesPage() {
           </form>
         </div>
 
-        {/* ORGANIZED FILES LIST */}
         <div className="space-y-6">
           <div className="flex items-center justify-between border-b border-tone-rule pb-2">
             <h2 className="font-serif text-lg font-medium text-tone-heading">
@@ -385,7 +373,6 @@ export default function StudentFilesPage() {
                         </span>
                       </div>
 
-                      {/* File Actions */}
                       <div className="flex items-center gap-2 shrink-0">
                         {f.isPdf && f.signedUrl && (
                           <Button
@@ -417,7 +404,6 @@ export default function StudentFilesPage() {
           )}
         </div>
 
-        {/* INLINE PDF PREVIEW MODAL */}
         {previewFile && (
           <div className="fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">

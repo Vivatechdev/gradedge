@@ -56,7 +56,7 @@ export default function MentorSchedulePage() {
       title="Consultation Schedule"
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -78,9 +78,8 @@ export default function MentorSchedulePage() {
           </div>
         </div>
 
-        {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Upcoming Sessions (7 cols) */}
+
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted">
@@ -136,7 +135,6 @@ export default function MentorSchedulePage() {
             ))}
           </div>
 
-          {/* Availability Settings (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted block">
               Weekly Office Hours Availability

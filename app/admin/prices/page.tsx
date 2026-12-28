@@ -28,7 +28,7 @@ interface PriceItemRow {
   itemId: string;
   itemType: string;
   label: string;
-  prices: Record<SupportedCurrency, number>; // in minor units
+  prices: Record<SupportedCurrency, number>;
 }
 
 export default function AdminPricesPage() {
@@ -37,10 +37,9 @@ export default function AdminPricesPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Regional discount copy tool state
   const [showDiscountModal, setShowDiscountModal] = useState(false);
   const [targetCurrency, setTargetCurrency] = useState<SupportedCurrency>("NGN");
-  const [discountPercent, setDiscountPercent] = useState<number>(30); // 30% regional discount default
+  const [discountPercent, setDiscountPercent] = useState<number>(30);
   const [selectedItemId, setSelectedItemId] = useState<string>("all");
 
   const loadPrices = async () => {
@@ -86,11 +85,6 @@ export default function AdminPricesPage() {
     );
   };
 
-  /**
-   * Helper: "Copy from USD with a regional discount %"
-   * Applies purchasing-power-parity conversion:
-   * Converted = USD_Major * ExchangeRate * (1 - discount% / 100)
-   */
   const handleApplyRegionalDiscount = () => {
     const meta = CURRENCY_METADATA[targetCurrency];
     const rate = meta.approximateExchangeFromUsd;
@@ -106,7 +100,6 @@ export default function AdminPricesPage() {
         const usdMajor = usdMinor / 100;
         const rawConvertedMajor = usdMajor * rate * discountFactor;
 
-        // Clean rounding: if high-denomination currency (NGN, KES), round to nearest 100 or 500
         let cleanMajor = rawConvertedMajor;
         if (targetCurrency === "NGN") {
           cleanMajor = Math.round(rawConvertedMajor / 500) * 500;
@@ -193,7 +186,7 @@ export default function AdminPricesPage() {
       title="Currency and Regional Pricing"
     >
       <div className="space-y-6 max-w-7xl font-sans">
-        {/* Header Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-tone-rule pb-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Financial Administration</span>
@@ -228,7 +221,6 @@ export default function AdminPricesPage() {
           </div>
         </div>
 
-        {/* Currency Legend Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 bg-white p-3 border border-tone-rule rounded-[2px] text-xs">
           {SUPPORTED_CURRENCIES.map((code) => {
             const meta = CURRENCY_METADATA[code];
@@ -253,7 +245,6 @@ export default function AdminPricesPage() {
           })}
         </div>
 
-        {/* Pricing Matrix Table */}
         <div className="bg-white border border-tone-rule rounded-[2px] overflow-hidden shadow-xs">
           <div className="p-3.5 border-b border-tone-rule bg-paper/60 flex items-center justify-between">
             <span className="font-serif text-sm font-semibold text-tone-heading">
@@ -382,7 +373,6 @@ export default function AdminPricesPage() {
           )}
         </div>
 
-        {/* Regional Discount Modal */}
         {showDiscountModal && (
           <div className="fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-md p-6 space-y-5 shadow-2xl">
@@ -400,7 +390,6 @@ export default function AdminPricesPage() {
                   Automatically populates target regional prices from the base USD rate, using standard purchasing-power exchange benchmarks and your designated discount percentage.
                 </p>
 
-                {/* Target Currency */}
                 <div className="space-y-1">
                   <label className="font-semibold text-tone-heading block">
                     Target Currency:
@@ -418,7 +407,6 @@ export default function AdminPricesPage() {
                   </select>
                 </div>
 
-                {/* Scope Selection */}
                 <div className="space-y-1">
                   <label className="font-semibold text-tone-heading block">
                     Apply To:
@@ -437,7 +425,6 @@ export default function AdminPricesPage() {
                   </select>
                 </div>
 
-                {/* Discount Percentage Slider and Input */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold text-tone-heading">
                     <span>Regional Discount:</span>

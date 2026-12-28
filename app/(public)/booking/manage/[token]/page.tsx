@@ -29,7 +29,6 @@ export default function ManageBookingPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Reschedule state
   const [isRescheduling, setIsRescheduling] = useState(false);
   const [daySlots, setDaySlots] = useState<DaySlots[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -37,7 +36,6 @@ export default function ManageBookingPage() {
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
   const [submittingAction, setSubmittingAction] = useState(false);
 
-  // Cancellation state
   const [isCancelling, setIsCancelling] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
 
@@ -191,7 +189,7 @@ export default function ManageBookingPage() {
             </div>
           ) : booking ? (
             <div className="space-y-6">
-              {/* Notifications */}
+
               {successMessage && (
                 <div className="p-4 bg-forest/10 border-l-2 border-forest rounded-[4px] text-xs font-sans text-tone-heading">
                   {successMessage}
@@ -204,7 +202,6 @@ export default function ManageBookingPage() {
                 </div>
               )}
 
-              {/* Current Appointment Card */}
               <div className="p-5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] space-y-3 font-sans text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] uppercase font-bold text-tone-muted">Status</span>
@@ -250,7 +247,6 @@ export default function ManageBookingPage() {
                 )}
               </div>
 
-              {/* Status Notice if within 6 hours */}
               {booking.status === "confirmed" && !canModify && hoursUntilStart !== null && (
                 <div className="p-4 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] text-xs font-sans text-tone-muted leading-relaxed">
                   <strong>6-Hour Notice Policy:</strong> Your appointment is scheduled in{" "}
@@ -261,7 +257,6 @@ export default function ManageBookingPage() {
                 </div>
               )}
 
-              {/* Action Buttons if canModify */}
               {booking.status === "confirmed" && canModify && !isRescheduling && !isCancelling && (
                 <div className="flex flex-wrap gap-3 pt-2">
                   <button
@@ -285,7 +280,6 @@ export default function ManageBookingPage() {
                 </div>
               )}
 
-              {/* ── CANCELLATION DIALOG ────────────────────────────────────── */}
               {isCancelling && (
                 <form
                   onSubmit={handleCancelSubmit}
@@ -331,7 +325,6 @@ export default function ManageBookingPage() {
                 </form>
               )}
 
-              {/* ── RESCHEDULE PICKER ──────────────────────────────────────── */}
               {isRescheduling && (
                 <div className="p-5 border border-gold/40 bg-[#FAF8F4] rounded-[4px] space-y-4 font-sans">
                   <span className="font-serif text-base font-semibold text-tone-heading block">
@@ -346,7 +339,7 @@ export default function ManageBookingPage() {
                     <div className="text-xs text-tone-muted">No replacement slots available.</div>
                   ) : (
                     <div className="space-y-4">
-                      {/* Day row */}
+
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {daySlots.slice(0, 8).map((day) => (
                           <button
@@ -368,7 +361,6 @@ export default function ManageBookingPage() {
                         ))}
                       </div>
 
-                      {/* Time slot buttons */}
                       <div className="space-y-1.5">
                         <span className="text-[11px] font-semibold text-tone-muted block">
                           Available Times:

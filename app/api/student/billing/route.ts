@@ -8,7 +8,6 @@ export async function GET() {
     const { user } = await requireUser();
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch membership
     const { data: memberships, error: memErr } = await supabase
       .from("memberships")
       .select("id, status, current_period_end, paystack_subscription_code, membership_plans(id, name, description, price_minor, currency, interval, perks)")
@@ -20,7 +19,6 @@ export async function GET() {
 
     const membership = memberships?.[0] || null;
 
-    // 2. Fetch payments history
     const { data: payments, error: payErr } = await supabase
       .from("payments")
       .select("id, amount_minor, currency, status, purpose, paid_at, created_at, provider_reference, invoices(id, number, pdf_url)")
@@ -29,7 +27,6 @@ export async function GET() {
 
     if (payErr) throw payErr;
 
-    // Generate signed download URLs for invoices
     const formattedPayments = await Promise.all(
       (payments || []).map(async (p: any) => {
         const inv = p.invoices?.[0] || null;
@@ -98,7 +95,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Membership not found" }, { status: 404 });
       }
 
-      // If subscription code present, disable on provider
       if (membership.paystack_subscription_code) {
         try {
           await paymentProvider.cancelSubscription({

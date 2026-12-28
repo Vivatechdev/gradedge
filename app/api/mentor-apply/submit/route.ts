@@ -50,7 +50,6 @@ export async function POST(request: NextRequest) {
 
     const d = parsed.data;
 
-    // 1. Verify CAPTCHA via adapter
     const captchaRes = await getCaptchaAdapter().verify(d.captcha_token, ip);
     if (!captchaRes.success) {
       return NextResponse.json(
@@ -61,7 +60,6 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServiceRoleClient();
 
-    // 2. Enforce one active application & reapply_after window
     const { data: existingApps } = await supabase
       .from("mentor_applications")
       .select("id, status, reapply_after")
@@ -101,7 +99,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 3. Verify required documents (degree_certificate and cv) are uploaded
     const { data: docs } = await supabase
       .from("application_documents")
       .select("type")
@@ -121,7 +118,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 4. Duplicate detection across other users -> application_flags
     const { data: otherApps } = await supabase
       .from("mentor_applications")
       .select("id, primary_email, phone, full_name, highest_degree")
@@ -167,7 +163,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 5. Persist final submission fields
     const nowIso = new Date().toISOString();
     const { error: updateErr } = await supabase
       .from("mentor_applications")
@@ -221,7 +216,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: updateErr.message }, { status: 500 });
     }
 
-    // Save final answers and referees (NEVER email referees)
     for (const [question_key, answer_text] of Object.entries(d.answers)) {
       await supabase.from("application_answers").upsert(
         { application_id: draft.id, question_key, answer_text },
@@ -252,7 +246,6 @@ export async function POST(request: NextRequest) {
       details: { flagCount: flags.length },
     });
 
-    // 6. Send confirmation email ONLY to the applicant (never to referees)
     const { html, text } = renderBrandedLayout({
       title: "Mentor Application Received",
       bodyHtml: `<p>Dear ${d.display_first_name},</p>

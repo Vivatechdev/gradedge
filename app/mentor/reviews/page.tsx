@@ -72,7 +72,7 @@ export default function MentorReviewsPage() {
       title="Manuscript Reviews"
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -90,7 +90,6 @@ export default function MentorReviewsPage() {
           </div>
         </div>
 
-        {/* 2-Column Review Workbench */}
         {REVIEW_QUEUE.length === 0 || !selectedReview ? (
           <Card className="bg-white border-tone-rule">
             <CardContent className="p-8 text-center text-xs text-stone-500 font-sans">
@@ -99,7 +98,7 @@ export default function MentorReviewsPage() {
           </Card>
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Submissions Queue (5 cols) */}
+
           <div className="lg:col-span-5 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted block">
               Current Submission Queue
@@ -137,7 +136,6 @@ export default function MentorReviewsPage() {
               );
             })}
 
-            {/* Turnaround Standards Card */}
             <Card className="bg-paper border-tone-rule mt-4">
               <CardContent className="p-4 space-y-2 text-xs font-sans">
                 <span className="font-serif font-semibold text-tone-heading block">
@@ -158,7 +156,6 @@ export default function MentorReviewsPage() {
             </Card>
           </div>
 
-          {/* Right Column: Active Review Workbench (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule/80 pb-4">
@@ -179,7 +176,7 @@ export default function MentorReviewsPage() {
               </CardHeader>
 
               <CardContent className="p-5 space-y-6">
-                {/* Manuscript Download and Inspect Actions */}
+
                 <div className="p-3.5 bg-paper rounded-[2px] border border-tone-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <span className="text-xs font-semibold text-tone-heading block flex items-center gap-1.5">
@@ -200,7 +197,6 @@ export default function MentorReviewsPage() {
                   </Button>
                 </div>
 
-                {/* Interactive Redline and Track Changes Workbench */}
                 <div className="space-y-2">
                   <RedlineDiffViewer
                     candidateName={selectedReview.candidateName}
@@ -209,7 +205,6 @@ export default function MentorReviewsPage() {
                   />
                 </div>
 
-                {/* Rubric Assessment Scoring */}
                 <div className="space-y-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-tone-heading block">
                     Doctoral Rubric Assessment
@@ -246,7 +241,6 @@ export default function MentorReviewsPage() {
                   </div>
                 </div>
 
-                {/* Editorial Feedback and Redline Notes */}
                 <div className="space-y-2">
                   <label className="text-xs font-semibold uppercase tracking-wider text-tone-heading block">
                     Faculty Redlining Notes and Required Revisions
@@ -262,7 +256,6 @@ export default function MentorReviewsPage() {
                   </span>
                 </div>
 
-                {/* Submit Actions */}
                 <div className="pt-4 border-t border-tone-rule flex flex-col sm:flex-row items-center justify-end gap-3">
                   <Button variant="outline" size="sm" onClick={handleRequestRevision}>
                     <AlertCircle className="w-3.5 h-3.5 mr-1 text-amber-600" />

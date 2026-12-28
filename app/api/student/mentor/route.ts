@@ -7,7 +7,6 @@ export async function GET() {
     const { user } = await requireUser();
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch matching and response window settings
     const { data: settingsData } = await supabase
       .from("settings")
       .select("key, value")
@@ -25,7 +24,6 @@ export async function GET() {
       }
     });
 
-    // 2. Find student's assigned mentor through active projects or confirmed bookings
     const { data: projectWithMentor } = await supabase
       .from("projects")
       .select("id, title, mentor_id")
@@ -39,7 +37,7 @@ export async function GET() {
     let associatedProjectId = projectWithMentor?.[0]?.id || null;
 
     if (!mentorId) {
-      // Check bookings
+
       const { data: bookingWithMentor } = await supabase
         .from("bookings")
         .select("id, mentor_id")
@@ -56,7 +54,7 @@ export async function GET() {
     let nextSession = null;
 
     if (mentorId) {
-      // Fetch mentor profile and mentor details
+
       const { data: profileData } = await supabase
         .from("profiles")
         .select("id, full_name, email, avatar_url")
@@ -86,7 +84,6 @@ export async function GET() {
         };
       }
 
-      // Fetch next session with this mentor
       const nowIso = new Date().toISOString();
       const { data: upcomingSessions } = await supabase
         .from("bookings")
@@ -112,7 +109,6 @@ export async function GET() {
       }
     }
 
-    // 3. Fetch any existing mentor change request
     const { data: changeRequests } = await supabase
       .from("mentor_change_requests")
       .select("id, reason, preferred_disciplines, additional_notes, status, created_at")
@@ -167,7 +163,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Also trigger in-app notification confirming submission
     await supabase.from("notifications").insert({
       user_id: user.id,
       type: "mentor",

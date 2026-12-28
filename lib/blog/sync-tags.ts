@@ -11,7 +11,6 @@ export async function syncPostTags(postId: string, rawTags: string[]): Promise<v
     )
   );
 
-  // Clear existing post_tags
   await supabase.from("blog_post_tags").delete().eq("post_id", postId);
 
   if (cleanTags.length === 0) return;

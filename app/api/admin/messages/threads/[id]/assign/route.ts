@@ -19,7 +19,6 @@ export async function PATCH(
 
     const supabase = createServiceRoleClient();
 
-    // Fetch mentor details
     const { data: mentorProfile, error: mErr } = await supabase
       .from("profiles")
       .select("id, full_name, email, institution, bio, title")
@@ -30,7 +29,6 @@ export async function PATCH(
       return NextResponse.json({ error: "Selected mentor profile not found" }, { status: 404 });
     }
 
-    // Update thread
     const { data: thread, error: tErr } = await supabase
       .from("message_threads")
       .update({
@@ -45,7 +43,6 @@ export async function PATCH(
       return NextResponse.json({ error: "Failed to update thread" }, { status: 500 });
     }
 
-    // Fetch student info
     const { data: studentProfile } = await supabase
       .from("profiles")
       .select("id, full_name, email")
@@ -55,7 +52,6 @@ export async function PATCH(
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gradedge.com";
     const threadUrl = `${siteUrl}/student/messages?thread=${thread.id}`;
 
-    // Send email notification to student
     if (studentProfile?.email) {
       const mentorFirstName = mentorProfile.full_name?.split(" ")[0] || "Mentor";
       await sendMentorAssignedEmail({
@@ -71,7 +67,6 @@ export async function PATCH(
       });
     }
 
-    // Create in-app notification
     await createNotification({
       userId: thread.student_id,
       type: "mentor_assigned",
@@ -80,7 +75,6 @@ export async function PATCH(
       link: `/student/messages?thread=${thread.id}`,
     });
 
-    // Audit log
     await supabase.from("audit_log").insert({
       actor_id: user.id,
       action: "thread_mentor_assigned",

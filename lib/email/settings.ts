@@ -115,9 +115,6 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, TemplateConfig> =
   },
 };
 
-/**
- * Get configured template settings (admin overrides with fallback to defaults)
- */
 export async function getTemplateConfig(key: EmailTemplateKey): Promise<TemplateConfig> {
   const fallback = DEFAULT_EMAIL_TEMPLATES[key] || { subject: "GradEdge Academic Solutions", intro: "" };
 
@@ -147,9 +144,6 @@ export async function getTemplateConfig(key: EmailTemplateKey): Promise<Template
   return fallback;
 }
 
-/**
- * Save updated template configurations (Admin only)
- */
 export async function saveTemplateConfigs(configs: Record<string, TemplateConfig>): Promise<boolean> {
   try {
     const supabase = createServiceRoleClient();

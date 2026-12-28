@@ -58,7 +58,7 @@ export function ServiceSelector() {
     >
       {!isCompleted ? (
         <div className="space-y-6">
-          {/* Progress Header */}
+
           <div className="flex items-center justify-between border-b border-tone-rule pb-4">
             <div className="space-y-1">
               <span className="type-micro text-tone-muted">
@@ -80,7 +80,6 @@ export function ServiceSelector() {
             )}
           </div>
 
-          {/* Options Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
             {currentQuestion.options.map((option) => {
               const isSelected = answers[currentQuestion.id] === option.id;
@@ -123,7 +122,7 @@ export function ServiceSelector() {
           </div>
         </div>
       ) : (
-        /* Completed Results */
+
         <div className="space-y-8">
           <div className="border-b border-tone-rule pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>

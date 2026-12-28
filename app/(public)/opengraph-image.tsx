@@ -27,7 +27,7 @@ export default function Image() {
           position: "relative",
         }}
       >
-        {/* Gold top rule */}
+
         <div
           style={{
             position: "absolute",
@@ -39,7 +39,6 @@ export default function Image() {
           }}
         />
 
-        {/* Logo wordmark */}
         <div
           style={{
             position: "absolute",
@@ -50,7 +49,7 @@ export default function Image() {
             gap: 12,
           }}
         >
-          {/* Gold square mark */}
+
           <div
             style={{
               width: 14,
@@ -72,7 +71,6 @@ export default function Image() {
           </span>
         </div>
 
-        {/* Headline */}
         <h1
           style={{
             fontFamily: "Georgia, serif",
@@ -90,7 +88,6 @@ export default function Image() {
           <span style={{ color: "#C8963E" }}>We help you finish it.</span>
         </h1>
 
-        {/* Tagline */}
         <p
           style={{
             fontFamily: "system-ui, sans-serif",
@@ -105,7 +102,6 @@ export default function Image() {
           postgraduate researchers worldwide.
         </p>
 
-        {/* Bottom rule line */}
         <div
           style={{
             position: "absolute",

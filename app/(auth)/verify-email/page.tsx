@@ -99,7 +99,6 @@ function VerifyEmailContent() {
           </ul>
         </div>
 
-        {/* Resend Form */}
         <div className="pt-2 space-y-2">
           <label htmlFor="verify_email" className="block text-xs font-semibold text-tone-heading">
             Confirmation Email Address:

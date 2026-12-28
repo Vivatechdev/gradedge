@@ -10,11 +10,6 @@ export interface LogoProps {
   href?: string;
 }
 
-/**
- * GradEdge Brand Logo Component
- * Note: When final SVGs are placed in /public/brand/ (logo-symbol.svg, logo-full.svg, logo-full-white.svg, logo-mono.svg),
- * update USE_SVG_ASSETS to true.
- */
 const USE_SVG_ASSETS = false;
 
 export function Logo({ variant = "full", className, href = "/" }: LogoProps) {
@@ -54,8 +49,7 @@ export function Logo({ variant = "full", className, href = "/" }: LogoProps) {
       )}
     </div>
   ) : (
-    // Temporary text wordmark in Fraunces with small gold square mark, clearly isolated.
-    // Minimum clear space equal to height of letter E and minimum width 96px.
+
     <div
       className={cn(
         "inline-flex items-baseline select-none min-w-[96px] tracking-tight group",

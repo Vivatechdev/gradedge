@@ -34,7 +34,6 @@ export default async function CheckoutItemPage({
       ? PPP_MEMBERSHIP_PLANS.find((p) => p.slug === (planSlug || "foundation")) || PPP_MEMBERSHIP_PLANS[0]
       : null;
 
-  // Look up matching service and package
   const matchedService = serviceSlug ? getServiceBySlug(serviceSlug) : null;
   let matchedPackage = matchedService?.packages.find(
     (p) => p.id === decodedItem || p.name.toLowerCase() === decodedItem.toLowerCase()

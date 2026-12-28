@@ -45,7 +45,7 @@ export default function MentorPortalPage() {
       }}
     >
       <div className="space-y-8">
-        {/* Banner Greeting */}
+
         <div className="border-b border-tone-rule pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="type-micro uppercase tracking-wider text-gold font-semibold">
@@ -68,7 +68,6 @@ export default function MentorPortalPage() {
           </div>
         </div>
 
-        {/* Quick Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="bg-white border-tone-rule">
             <CardHeader className="pb-2">
@@ -123,9 +122,8 @@ export default function MentorPortalPage() {
           </Card>
         </div>
 
-        {/* Two-Column Section: Assigned Candidates and Scheduled Sessions */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Candidates List (2 Cols) */}
+
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-lg font-medium text-tone-heading">
@@ -191,7 +189,6 @@ export default function MentorPortalPage() {
             </div>
           </div>
 
-          {/* Scheduled Sessions (1 Col) */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-lg font-medium text-tone-heading">

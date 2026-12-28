@@ -33,12 +33,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const pathname = usePathname();
     const [pending, setPending] = useState(false);
 
-    // Reset internal pending state when route changes
     useEffect(() => {
       setPending(false);
     }, [pathname]);
 
-    // Safety timeout so pending state never gets stuck
     useEffect(() => {
       if (!pending) return;
       const timer = setTimeout(() => setPending(false), 5000);

@@ -116,7 +116,7 @@ export default function StudentResourcesPage() {
   return (
     <DashboardShell role="student" title="Resource Vault" user={student}>
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -128,7 +128,6 @@ export default function StudentResourcesPage() {
           </div>
         </div>
 
-        {/* Search and Category Filter Toolbar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border border-tone-rule rounded-[2px]">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
@@ -164,7 +163,6 @@ export default function StudentResourcesPage() {
           </div>
         </div>
 
-        {/* Resources Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredResources.map((res) => (
             <Card key={res.id} className="bg-white border-tone-rule flex flex-col justify-between hover:border-gold/60 transition-all">

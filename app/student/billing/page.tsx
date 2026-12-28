@@ -99,7 +99,7 @@ export default function StudentBillingPage() {
       }}
     >
       <div className="space-y-8">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-4 space-y-1">
           <span className="type-micro text-gold">Financial Desk</span>
           <h1 className="font-serif text-2xl font-medium text-tone-heading">
@@ -110,7 +110,6 @@ export default function StudentBillingPage() {
           </p>
         </div>
 
-        {/* ACTIVE MEMBERSHIP SECTION */}
         <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-5 shadow-xs">
           <div className="flex items-center justify-between border-b border-tone-rule pb-3">
             <div className="flex items-center gap-2">
@@ -168,7 +167,6 @@ export default function StudentBillingPage() {
                 </div>
               </div>
 
-              {/* Plan Perks */}
               {plan?.perks && plan.perks.length > 0 && (
                 <div className="pt-2 border-t border-tone-rule space-y-1.5">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-tone-heading block">
@@ -182,7 +180,6 @@ export default function StudentBillingPage() {
                 </div>
               )}
 
-              {/* Plan Actions */}
               <div className="pt-4 border-t border-tone-rule flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Button variant="secondary" size="sm" href="/pricing">
@@ -218,7 +215,6 @@ export default function StudentBillingPage() {
           )}
         </div>
 
-        {/* PAYMENT HISTORY and DOWNLOADABLE INVOICES */}
         <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-5 shadow-xs">
           <div className="flex items-center justify-between border-b border-tone-rule pb-3">
             <div className="flex items-center gap-2">
@@ -243,7 +239,7 @@ export default function StudentBillingPage() {
             </p>
           ) : (
             <>
-              {/* Mobile Payment Cards */}
+
               <div className="md:hidden space-y-3">
                 {data.payments.map((p) => {
                   const statusVariant =
@@ -302,7 +298,6 @@ export default function StudentBillingPage() {
                 })}
               </div>
 
-              {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
@@ -371,7 +366,6 @@ export default function StudentBillingPage() {
           )}
         </div>
 
-        {/* CANCELLATION MODAL (Transparent, zero guilt-trips) */}
         {showCancelModal && membership && (
           <div className="fixed inset-0 z-50 bg-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-md p-6 space-y-4 shadow-2xl">

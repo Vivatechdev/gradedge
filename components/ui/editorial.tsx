@@ -1,8 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-// --- SECTION LABEL ---
-// Small numbered label such as "01 / Services" with micro-label uppercase letter-spacing
 export interface SectionLabelProps {
   number?: string | number;
   label: string;
@@ -22,8 +20,6 @@ export function SectionLabel({ number, label, className }: SectionLabelProps) {
   );
 }
 
-// --- PULL QUOTE ---
-// University press editorial pull quote with left rule and Fraunces typography
 export interface PullQuoteProps {
   quote: string;
   attribution?: string;
@@ -52,8 +48,6 @@ export function PullQuote({ quote, attribution, role, className }: PullQuoteProp
   );
 }
 
-// --- MARGIN NOTE ---
-// Editorial side note / marginalia for research notes and commentary
 export interface MarginNoteProps {
   calloutNumber?: string | number;
   children: React.ReactNode;
@@ -78,8 +72,6 @@ export function MarginNote({ calloutNumber, children, className }: MarginNotePro
   );
 }
 
-// --- STEP LIST ---
-// List with large serif numerals (01, 02, 03...)
 export interface StepItem {
   number?: string | number;
   title: string;

@@ -23,7 +23,6 @@ export function AuthShell({
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  // Monitor tab visibility to pause animations when hidden
   useEffect(() => {
     const handleVisibilityChange = () => {
       setIsPageVisible(!document.hidden);
@@ -32,7 +31,6 @@ export function AuthShell({
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
-  // Monitor prefers-reduced-motion
   useEffect(() => {
     if (typeof window !== "undefined") {
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,7 +46,7 @@ export function AuthShell({
 
   return (
     <div className="min-h-screen bg-paper flex flex-col min-[900px]:flex-row text-tone-body selection:bg-gold/20 selection:text-navy">
-      {/* Google Font Caveat for handwritten notes */}
+
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
 
@@ -245,30 +243,27 @@ export function AuthShell({
         }
       `}</style>
 
-      {/* ── LEFT PANEL (Desktop >= 900px, hidden below 900px) ───────────────── */}
       <aside className="hidden min-[900px]:flex min-[900px]:w-[48%] min-[900px]:max-w-[580px] lg:w-[48%] xl:w-[46%] p-4 min-h-screen shrink-0">
         <div className="bg-[#14263F] text-white rounded-[6px] p-8 lg:p-10 xl:p-12 flex flex-col justify-between w-full h-full relative overflow-hidden shadow-sm border border-[#14263F]">
-          {/* Subtle background ambient warmth */}
+
           <div
             className="absolute -top-32 -left-32 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
 
-          {/* 1. White GradEdge Logo */}
           <div className="relative z-10">
             <Logo variant="full-white" href="/" />
           </div>
 
-          {/* 2. Animated Manuscript Card Showing Feedback Cycle (16-second loop) */}
           <div
             className={cn(
               "relative z-10 my-6 w-full max-w-[440px] mx-auto",
               (!isPageVisible || prefersReducedMotion) && "auth-paused"
             )}
           >
-            {/* The Manuscript Card Container */}
+
             <div className="anim-manuscript-card bg-[#FAF8F4] text-[#14263F] rounded-[4px] p-5 sm:p-6 border border-[#E4DFD5] shadow-[8px_8px_0_#0D1B2D,0_12px_24px_rgba(10,22,38,0.35)] relative transition-all">
-              {/* Handwritten Sticky Tab Note at card's edge */}
+
               <div
                 className="anim-sticky-tab absolute -right-3 sm:-right-4 top-10 z-30 bg-[#FFFDE7] border border-[#FDE047]/70 rounded-[2px] px-3 py-1 shadow-md origin-top-right pointer-events-none"
                 style={{ fontFamily: "'Caveat', cursive, sans-serif" }}
@@ -279,7 +274,6 @@ export function AuthShell({
                 </span>
               </div>
 
-              {/* Card Header: Manuscript Title and Status Tag Cross-fade */}
               <div className="flex items-center justify-between border-b border-[#E4DFD5] pb-3 mb-4">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -288,31 +282,29 @@ export function AuthShell({
                   </span>
                 </div>
 
-                {/* Status Tag Container */}
                 <div className="relative h-6 w-28 flex items-center justify-end">
-                  {/* Tag 1: You write */}
+
                   <span className="anim-tag-write absolute right-0 text-[10px] sm:text-[11px] font-sans font-semibold px-2 py-0.5 rounded-[3px] bg-[#14263F]/5 text-[#14263F] border border-[#14263F]/15">
                     You write
                   </span>
-                  {/* Tag 2: Mentor reviews */}
+
                   <span className="anim-tag-review absolute right-0 text-[10px] sm:text-[11px] font-sans font-semibold px-2 py-0.5 rounded-[3px] bg-[#C8963E]/15 text-[#926014] border border-[#C8963E]/30">
                     Mentor reviews
                   </span>
-                  {/* Tag 3: You revise */}
+
                   <span className="anim-tag-revise absolute right-0 text-[10px] sm:text-[11px] font-sans font-semibold px-2 py-0.5 rounded-[3px] bg-[#14263F] text-white border border-[#14263F]">
                     You revise
                   </span>
                 </div>
               </div>
 
-              {/* Manuscript Document Content Area */}
               <div className="relative bg-white border border-[#E4DFD5]/80 rounded-[3px] p-3.5 sm:p-4 mb-4 min-h-[148px] flex flex-col justify-between overflow-hidden">
-                {/* Sentence 1: Student's draft with highlighter and strikethrough */}
+
                 <div className="relative text-xs sm:text-[13px] font-sans text-[#14263F] leading-relaxed">
                   <div className="anim-sentence-student relative inline-block">
                     <span>Data was analysed with </span>
                     <span className="relative inline-block px-1">
-                      {/* Yellow highlighter sweep */}
+
                       <span
                         className="anim-highlight-sweep absolute inset-0 bg-[#FEF08A] rounded-[1px] origin-left -z-0"
                         aria-hidden="true"
@@ -321,7 +313,6 @@ export function AuthShell({
                     </span>
                     <span>.</span>
 
-                    {/* Red Strikethrough Line */}
                     <span
                       className="anim-red-strike absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-[#DC2626] origin-left z-20 pointer-events-none"
                       aria-hidden="true"
@@ -329,9 +320,8 @@ export function AuthShell({
                   </div>
                 </div>
 
-                {/* Feedback and Revision Stack (Min-height preserves zero layout shift) */}
                 <div className="relative min-h-[64px] flex items-center mt-2.5">
-                  {/* Mentor Comment Card (Fades in 30-62%) */}
+
                   <div className="anim-mentor-card absolute inset-x-0 top-0 bg-[#FAF8F4] border-l-2 border-gold border-t border-r border-b border-[#E4DFD5] rounded-r-[3px] p-2.5 shadow-xs">
                     <span className="text-[9px] uppercase font-sans font-bold tracking-wider text-[#C8963E] block mb-0.5">
                       Mentor comment
@@ -341,7 +331,6 @@ export function AuthShell({
                     </p>
                   </div>
 
-                  {/* Revised Sentence (Types in 62-92% under gold left border) */}
                   <div className="anim-revised-sentence absolute inset-x-0 top-0 border-l-2 border-[#C8963E] bg-gold/5 pl-2.5 pr-2 py-1.5 rounded-r-[2px]">
                     <span className="text-[9px] uppercase font-sans font-bold tracking-wider text-[#C8963E] block mb-0.5">
                       Revision
@@ -353,7 +342,6 @@ export function AuthShell({
                 </div>
               </div>
 
-              {/* Card Footer: Chapter Progress Bar */}
               <div className="pt-2 border-t border-[#E4DFD5]/80">
                 <div className="flex items-center justify-between text-[11px] font-sans text-tone-muted mb-1.5">
                   <span className="font-medium text-[#14263F]">Chapter 3 progress</span>
@@ -366,7 +354,7 @@ export function AuthShell({
                     </span>
                   </div>
                 </div>
-                {/* Progress Track and Animated Fill */}
+
                 <div className="w-full h-1.5 bg-[#E4DFD5] rounded-full overflow-hidden">
                   <div className="anim-progress-fill h-full bg-gold rounded-full" />
                 </div>
@@ -374,7 +362,6 @@ export function AuthShell({
             </div>
           </div>
 
-          {/* 3. Headline and Three Lines */}
           <div className="relative z-10 mt-2">
             <h2 className="font-serif text-2xl lg:text-[26px] xl:text-[28px] font-medium leading-tight text-white mb-4">
               A second pair of eyes on your thesis.
@@ -395,15 +382,13 @@ export function AuthShell({
         </div>
       </aside>
 
-      {/* ── RIGHT PANEL (Centered Form) ─────────────────────────────────────── */}
       <main className="flex-1 flex flex-col justify-center items-center px-4 py-8 sm:px-6 lg:px-12 bg-paper">
         <div className={cn("w-full max-w-[440px] space-y-6", className)}>
-          {/* Logo on top below 900px */}
+
           <div className="min-[900px]:hidden flex justify-center mb-6">
             <Logo variant="full" href="/" />
           </div>
 
-          {/* Optional Tabs Switching Between "Create account" and "Log in" */}
           {activeTab && (
             <nav
               aria-label="Account navigation"
@@ -436,7 +421,6 @@ export function AuthShell({
             </nav>
           )}
 
-          {/* Form Header */}
           <div className="space-y-1.5 text-left">
             <h1 className="font-serif text-2xl sm:text-3xl font-medium text-tone-heading">
               {title}
@@ -448,12 +432,10 @@ export function AuthShell({
             )}
           </div>
 
-          {/* Form Card */}
           <div className="bg-white border border-[#E4DFD5] p-6 sm:p-8 rounded-[4px] shadow-xs">
             {children}
           </div>
 
-          {/* Subtle return link */}
           <div className="text-center pt-2">
             <Link
               href="/"
@@ -468,5 +450,4 @@ export function AuthShell({
   );
 }
 
-// Re-export AuthSplitLayout for backward compatibility
 export const AuthSplitLayout = AuthShell;

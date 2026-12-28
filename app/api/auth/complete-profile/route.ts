@@ -104,7 +104,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Send plain short welcome email via Resend once profile is complete
     const fullName = updatedProfile?.full_name || user.user_metadata?.full_name || "Scholar";
     if (user.email) {
       sendWelcomeEmail({

@@ -59,24 +59,19 @@ export function MentorApplicationStatusClient() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Reply state
   const [replyText, setReplyText] = useState("");
   const [replyFile, setReplyFile] = useState<File | null>(null);
 
-  // ID Verification state
   const [idConsent, setIdConsent] = useState(false);
   const [idDocFile, setIdDocFile] = useState<File | null>(null);
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
 
-  // Agreement state
   const [sigName, setSigName] = useState("");
   const [agreeChecked, setAgreeChecked] = useState(false);
 
-  // Training & Quiz state
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizResult, setQuizResult] = useState<any>(null);
 
-  // Profile & Payout state
   const [displayFirstName, setDisplayFirstName] = useState("");
   const [headline, setHeadline] = useState("");
   const [bio, setBio] = useState("");
@@ -92,7 +87,6 @@ export function MentorApplicationStatusClient() {
   const [accountNumber, setAccountNumber] = useState("");
   const [taxId, setTaxId] = useState("");
 
-  // Withdraw state
   const [withdrawReason, setWithdrawReason] = useState("");
 
   const loadStatus = useCallback(async () => {
@@ -387,7 +381,7 @@ export function MentorApplicationStatusClient() {
 
   return (
     <div className="space-y-8">
-      {/* Header & Primary Next Action */}
+
       <div className="p-6 sm:p-8 bg-paper border border-tone-rule rounded-[2px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold block">
@@ -445,7 +439,6 @@ export function MentorApplicationStatusClient() {
         </div>
       )}
 
-      {/* 8-Stage Checklist */}
       <section className="p-6 sm:p-8 bg-white border border-tone-rule rounded-[2px] space-y-4">
         <h2 className="font-serif text-xl font-medium text-tone-heading">Onboarding Checklist</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -482,7 +475,6 @@ export function MentorApplicationStatusClient() {
         </div>
       </section>
 
-      {/* Admin Messages & Reply (info_needed or any thread messages) */}
       {(app.status === "info_needed" || (data?.messages || []).length > 0) && (
         <section
           id="action-messages"
@@ -544,7 +536,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* ID Verification (ONLY for shortlisted/id_pending/id_failed; NEVER shown to declined) */}
       {!isDeclined && ["shortlisted", "id_pending", "id_failed"].includes(app.status) && (
         <section
           id="action-idv"
@@ -614,7 +605,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* Agreement Signing */}
       {!isDeclined && ["id_verified", "agreement_sent"].includes(app.status) && data?.agreement && (
         <section
           id="action-agreement"
@@ -661,7 +651,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* Training & Quiz */}
       {!isDeclined && app.status === "training" && data?.training && (
         <section
           id="action-training"
@@ -748,7 +737,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* Profile Setup */}
       {!isDeclined && app.status === "profile_setup" && (
         <section
           id="action-profile"
@@ -855,7 +843,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* Payout Setup */}
       {!isDeclined && app.status === "payout_setup" && (
         <section
           id="action-payout"
@@ -931,7 +918,6 @@ export function MentorApplicationStatusClient() {
         </section>
       )}
 
-      {/* Emails Sent Log */}
       <section className="p-6 sm:p-8 bg-white border border-tone-rule rounded-[2px] space-y-3">
         <h2 className="font-serif text-xl font-medium text-tone-heading">Emails Sent to You</h2>
         {(data?.emails || []).length === 0 ? (
@@ -950,7 +936,6 @@ export function MentorApplicationStatusClient() {
         )}
       </section>
 
-      {/* Withdraw & Data Deletion */}
       {!isWithdrawn && (
         <section className="p-6 bg-paper border border-tone-rule rounded-[2px] space-y-3">
           <h2 className="font-serif text-lg font-medium text-tone-heading">

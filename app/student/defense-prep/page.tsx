@@ -93,7 +93,7 @@ export default function StudentDefensePrepPage() {
   return (
     <DashboardShell role="student" title="Oral Defense Prep" user={student}>
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -119,7 +119,6 @@ export default function StudentDefensePrepPage() {
           </div>
         </div>
 
-        {/* Readiness Metric Banner */}
         <div className="p-5 bg-navy-deep text-white rounded-[2px] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -143,9 +142,8 @@ export default function StudentDefensePrepPage() {
           </div>
         </div>
 
-        {/* 2-Column Interrogation Workbench */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Question List (5 cols) */}
+
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-tone-muted">
@@ -154,7 +152,6 @@ export default function StudentDefensePrepPage() {
               <span className="text-[11px] text-stone-500 font-sans">4 Core Modules</span>
             </div>
 
-            {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
               {["all", "methodology", "theory", "contribution", "limitations"].map((cat) => (
                 <button
@@ -172,7 +169,6 @@ export default function StudentDefensePrepPage() {
               ))}
             </div>
 
-            {/* Questions List */}
             <div className="space-y-2.5">
               {filteredQuestions.map((q) => {
                 const isSelected = selectedQuestion.id === q.id;
@@ -200,7 +196,6 @@ export default function StudentDefensePrepPage() {
               })}
             </div>
 
-            {/* Slide Deck Audit Card */}
             <Card className="bg-paper border-tone-rule">
               <CardContent className="p-4 space-y-2 text-xs font-sans">
                 <span className="font-serif font-semibold text-tone-heading block">
@@ -221,7 +216,6 @@ export default function StudentDefensePrepPage() {
             </Card>
           </div>
 
-          {/* Practice and Rubric Workspace (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             <Card className="bg-white border-tone-rule">
               <CardHeader className="border-b border-tone-rule pb-4">
@@ -237,7 +231,7 @@ export default function StudentDefensePrepPage() {
               </CardHeader>
 
               <CardContent className="p-5 space-y-5 text-xs font-sans">
-                {/* Examiner Psychology and Focus */}
+
                 <div className="p-3.5 bg-paper rounded-[2px] border border-tone-rule space-y-1">
                   <span className="font-semibold text-navy block text-xs">
                     Examiner Intent and Trap to Avoid:
@@ -247,7 +241,6 @@ export default function StudentDefensePrepPage() {
                   </p>
                 </div>
 
-                {/* Recommended Response Structure */}
                 <div className="space-y-1.5">
                   <span className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Ideal Response Framework:
@@ -257,7 +250,6 @@ export default function StudentDefensePrepPage() {
                   </div>
                 </div>
 
-                {/* Candidate Notes and Rehearsal Draft */}
                 <div className="space-y-2">
                   <label className="font-semibold uppercase tracking-wider text-tone-heading text-[11px] block">
                     Your Defense Formulation and Key References:
@@ -281,11 +273,10 @@ export default function StudentDefensePrepPage() {
           </div>
         </div>
 
-        {/* Printable Defense Study Guide Modal */}
         {printModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
             <div className="bg-white max-w-3xl w-full rounded-[2px] border border-tone-rule shadow-2xl overflow-hidden my-8">
-              {/* Modal Action Bar (Hidden when printed) */}
+
               <div className="print:hidden p-4 bg-navy-deep text-white flex items-center justify-between border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <Award className="w-5 h-5 text-gold" />
@@ -312,9 +303,8 @@ export default function StudentDefensePrepPage() {
                 </div>
               </div>
 
-              {/* Printable Body */}
               <div className="p-8 space-y-6 text-stone-900 font-sans print:p-0">
-                {/* Academic Header */}
+
                 <div className="border-b-2 border-tone-heading pb-4 flex justify-between items-start">
                   <div>
                     <span className="text-[10px] uppercase font-bold tracking-widest text-gold block">
@@ -333,7 +323,6 @@ export default function StudentDefensePrepPage() {
                   </div>
                 </div>
 
-                {/* Question Items in Document */}
                 <div className="space-y-6">
                   {VIVA_QUESTIONS.map((q, idx) => (
                     <div key={q.id} className="space-y-2 border-b border-stone-200 pb-5 last:border-none">
@@ -368,7 +357,6 @@ export default function StudentDefensePrepPage() {
                   ))}
                 </div>
 
-                {/* Footer Disclaimers */}
                 <div className="pt-4 border-t border-stone-200 text-[10px] text-stone-400 flex justify-between items-center">
                   <span>Confidential Doctoral Study Asset &bull; GradEdge Academic Coaching</span>
                   <span>Page 1 of 1</span>

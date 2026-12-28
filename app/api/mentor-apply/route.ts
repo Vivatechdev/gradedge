@@ -24,7 +24,6 @@ export async function GET() {
 
     const supabase = createServiceRoleClient();
 
-    // Fetch existing applications for this user (most recent first)
     const { data: apps } = await supabase
       .from("mentor_applications")
       .select("*")
@@ -104,7 +103,6 @@ export async function PATCH(request: NextRequest) {
     const d = parsed.data;
     const supabase = createServiceRoleClient();
 
-    // Check existing applications for one-active-application & reapply_after enforcement
     const { data: existingApps } = await supabase
       .from("mentor_applications")
       .select("id, status, reapply_after")
@@ -228,7 +226,6 @@ export async function PATCH(request: NextRequest) {
       });
     }
 
-    // Sync extra qualifications if provided
     if (d.qualifications !== undefined) {
       await supabase.from("application_qualifications").delete().eq("application_id", appId);
       if (d.qualifications.length > 0) {
@@ -245,7 +242,6 @@ export async function PATCH(request: NextRequest) {
       }
     }
 
-    // Sync scenario answers if provided
     if (d.answers !== undefined) {
       for (const [question_key, answer_text] of Object.entries(d.answers)) {
         await supabase.from("application_answers").upsert(
@@ -259,7 +255,6 @@ export async function PATCH(request: NextRequest) {
       }
     }
 
-    // Sync referees if provided (stored ONLY for internal records; NEVER emailed)
     if (d.referees !== undefined) {
       await supabase.from("application_referees").delete().eq("application_id", appId);
       if (d.referees.length > 0) {

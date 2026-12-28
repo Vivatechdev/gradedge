@@ -42,7 +42,7 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
 
   return (
     <div className={cn("border border-tone-rule bg-white rounded-[2px] overflow-hidden shadow-xs", className)}>
-      {/* Header Bar */}
+
       <div className="bg-cream/80 border-b border-tone-rule px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-gold shrink-0" />
@@ -56,7 +56,7 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-tone-rule">
-        {/* Left: Reviewer Queries List (5 Cols) */}
+
         <div className="lg:col-span-5 bg-paper/50 divide-y divide-tone-rule">
           <div className="p-4 bg-cream/50 border-b border-tone-rule">
             <span className="text-xs font-semibold text-tone-heading block">
@@ -92,7 +92,6 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
           })}
         </div>
 
-        {/* Right: Rebuttal Strategy and Actionable Response (7 Cols) */}
         <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 bg-white">
           <div className="space-y-2 border-b border-tone-rule pb-4">
             <span className="type-micro text-gold font-semibold">
@@ -107,7 +106,7 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
           </div>
 
           <div className="space-y-4">
-            {/* Strategy */}
+
             <div className="space-y-1">
               <span className="type-micro text-tone-muted block font-semibold">
                 GradEdge Advisory Strategy:
@@ -117,7 +116,6 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
               </p>
             </div>
 
-            {/* Formal Response */}
             <div className="space-y-1">
               <span className="type-micro text-navy block font-semibold">
                 Formal Letter to Editor and Reviewers:
@@ -127,7 +125,6 @@ export function JournalSubmissionVisualizer({ className }: { className?: string 
               </p>
             </div>
 
-            {/* Manuscript Change */}
             <div className="p-3 bg-paper border border-tone-rule rounded-[2px] flex items-start gap-2.5 text-xs text-tone-muted">
               <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
               <div>

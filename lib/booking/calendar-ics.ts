@@ -1,8 +1,4 @@
-/**
- * RFC 5545 iCalendar (.ics) Generator
- * Creates standards-compliant calendar files compatible with Google Calendar,
- * Apple Calendar, Microsoft Outlook, and mobile devices.
- */
+
 
 interface CalendarEventOptions {
   uid: string;

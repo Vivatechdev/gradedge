@@ -125,7 +125,6 @@ export default async function HealthSubFieldPage({
     }
   }
 
-  // Fallback
   if (!subfield) {
     const fallbackTitle = slug
       .replace(/-/g, " ")
@@ -166,7 +165,7 @@ export default async function HealthSubFieldPage({
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl">
-        {/* Discipline description */}
+
         <section className="space-y-4">
           <SectionLabel number={1} label="Specialty Scope" />
           <h2 className="type-h2 text-tone-heading">Field overview</h2>
@@ -175,7 +174,6 @@ export default async function HealthSubFieldPage({
           </div>
         </section>
 
-        {/* How we support researchers in this area */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Clinical Mentoring Focus" />
           <h2 className="type-h2 text-tone-heading">How we support researchers in this area</h2>

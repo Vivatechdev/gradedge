@@ -251,7 +251,7 @@ export default async function SubjectDetailPage({
       />
 
       <div className="site-container py-12 md:py-16 space-y-16 max-w-4xl">
-        {/* Research in this field */}
+
         <section className="space-y-4">
           <SectionLabel number={1} label="Field Scope" />
           <h2 className="type-h2 text-tone-heading">Research in this field</h2>
@@ -260,7 +260,6 @@ export default async function SubjectDetailPage({
           </div>
         </section>
 
-        {/* Methodologies and Software */}
         <section className="space-y-6 pt-8 border-t border-tone-rule">
           <SectionLabel number={2} label="Methodological Coverage" />
           <h2 className="type-h2 text-tone-heading">Common research approaches and software</h2>
@@ -296,7 +295,6 @@ export default async function SubjectDetailPage({
           </div>
         </section>
 
-        {/* Related services */}
         {services.length > 0 && (
           <section className="space-y-4 pt-8 border-t border-tone-rule">
             <h3 className="type-h3 text-tone-heading">Recommended services for this field</h3>

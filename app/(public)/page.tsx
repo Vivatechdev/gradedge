@@ -11,8 +11,6 @@ import {
 } from "@/components/ui/editorial";
 import { HomeServicesTabs } from "@/components/marketing/home-services-tabs";
 
-// ─── Metadata ────────────────────────────────────────────────────────────────
-
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://getgradedge.com"
@@ -42,8 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── JSON-LD ─────────────────────────────────────────────────────────────────
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -53,8 +49,6 @@ const jsonLd = {
     "GradEdge coaches undergraduate, Masters and PhD students and academic researchers through every stage of the research cycle. Services include dissertation and thesis mentoring, research design, data analysis, academic editing and presentation coaching.",
   sameAs: [] as string[],
 };
-
-// ─── Types ───────────────────────────────────────────────────────────────────
 
 interface Testimonial {
   id: string;
@@ -80,8 +74,6 @@ interface FaqItem {
   answer: string;
 }
 
-// ─── Data fetching ───────────────────────────────────────────────────────────
-
 async function getHomeData(): Promise<{
   testimonials: Testimonial[];
   recentPosts: BlogPost[];
@@ -89,7 +81,6 @@ async function getHomeData(): Promise<{
 }> {
   const empty = { testimonials: [], recentPosts: [], faqItems: [] };
 
-  // Guard: if env vars aren't set (local dev, no Supabase), return empty
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -133,20 +124,17 @@ async function getHomeData(): Promise<{
   }
 }
 
-// ─── Page ────────────────────────────────────────────────────────────────────
-
 export default async function HomePage() {
   const { testimonials, recentPosts, faqItems } = await getHomeData();
 
   return (
     <>
-      {/* JSON-LD */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <Section
         tone="paper"
         aria-label="Introduction"
@@ -154,7 +142,7 @@ export default async function HomePage() {
       >
         <div className="site-container py-12 sm:py-16 md:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-14 items-center">
-            {/* Left Column */}
+
             <div>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[50px] text-tone-heading font-semibold leading-[1.1] tracking-tight">
                 Thesis mentoring from{" "}
@@ -179,7 +167,6 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              {/* Plain scope row separated by hairlines */}
               <div className="mt-8 pt-6 border-t border-tone-rule max-w-[560px]">
                 <div className="flex flex-wrap items-center text-sm text-tone-body font-medium">
                   <span className="pr-3">Proposal</span>
@@ -198,14 +185,13 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Three-image mosaic with floating cards */}
             <div
               className="relative h-[480px] lg:h-[600px] w-full"
               aria-label="Overview of thesis mentoring and research coaching in practice"
             >
-              {/* Mosaic grid: 14px gaps, 4px corners */}
+
               <div className="grid grid-cols-2 grid-rows-2 gap-[14px] h-full w-full">
-                {/* Tall left image */}
+
                 <div className="row-span-2 h-full w-full rounded-[4px] overflow-hidden">
                   <Photo
                     src="/images/home/hero.jpg"
@@ -217,7 +203,6 @@ export default async function HomePage() {
                   />
                 </div>
 
-                {/* Top right image */}
                 <div className="h-full w-full rounded-[4px] overflow-hidden">
                   <Photo
                     src="/images/home/how-we-work.jpg"
@@ -228,7 +213,6 @@ export default async function HomePage() {
                   />
                 </div>
 
-                {/* Bottom right image */}
                 <div className="h-full w-full rounded-[4px] overflow-hidden">
                   <Photo
                     src="/images/home/integrity.jpg"
@@ -240,7 +224,6 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Floating Card 1: Mentor-review card */}
               <div className="absolute top-3 sm:top-6 left-2 sm:left-4 lg:-left-6 z-20 w-[calc(100%-16px)] max-w-[270px] sm:max-w-[300px] bg-white border border-tone-rule rounded-[4px] p-3 sm:p-4 shadow-[0_10px_30px_rgba(20,38,63,0.12)]">
                 <div className="text-[0.72rem] sm:text-[0.78rem] text-tone-muted font-semibold border-b border-tone-rule pb-1.5 mb-2">
                   Chapter 3 · Methodology Review
@@ -257,7 +240,6 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Floating Card 2: Milestone card with three progress bars */}
               <div className="absolute bottom-3 sm:bottom-6 right-2 sm:right-4 lg:-right-6 z-20 w-[calc(100%-16px)] max-w-[210px] sm:max-w-[230px] bg-white border border-tone-rule rounded-[4px] p-3.5 sm:p-4 shadow-[0_10px_30px_rgba(20,38,63,0.12)]">
                 <strong className="block text-tone-heading font-semibold text-xs sm:text-sm mb-2.5">
                   Research milestones
@@ -298,7 +280,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 01: WHERE STUDENTS GET STUCK ──────────────────────────── */}
       <Section tone="white" aria-labelledby="stuck-heading" className="border-b border-tone-rule">
         <div className="site-container py-16 md:py-20">
           <SectionLabel label="Where researchers get stuck" />
@@ -309,7 +290,6 @@ export default async function HomePage() {
             We know the moments that stall a dissertation.
           </h2>
 
-          {/* Editorial Wide Image Band (16:9) */}
           <div className="mb-10 max-w-3xl rounded-[3px] overflow-hidden shadow-[0_4px_20px_rgba(20,38,63,0.06)] border border-tone-rule">
             <Photo
               src="/images/home/stuck.jpg"
@@ -339,7 +319,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 02: HOW WE WORK ───────────────────────────────────────── */}
       <Section
         tone="cream"
         aria-labelledby="how-heading"
@@ -354,7 +333,6 @@ export default async function HomePage() {
             Short cycles. Written feedback. Real progress.
           </h2>
 
-          {/* Two-column layout: Sticky 3:2 image on left, scrolling steps on right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <PhotoFrame offset={8}>
@@ -374,7 +352,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 03: SERVICES ──────────────────────────────────────────── */}
       <Section id="services" tone="white" aria-labelledby="services-heading" className="border-b border-tone-rule">
         <div className="site-container py-16 md:py-20">
           <SectionLabel label="What we do" />
@@ -385,10 +362,8 @@ export default async function HomePage() {
             Support matched to where you are in your research.
           </h2>
 
-          {/* Interactive Services Tabs (2-column list of rows, stage tags, hover indicators) */}
           <HomeServicesTabs />
 
-          {/* Accelerator Program highlight block with 16:9 library photograph */}
           <div data-tone="navy-deep" className="tone-navy-deep mt-14 bg-navy-deep border-t-2 border-t-gold text-tone-body rounded-[2px] overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-8 md:p-12">
               <div className="lg:col-span-7 space-y-4">
@@ -420,7 +395,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 04: INTEGRITY BLOCK ───────────────────────────────────── */}
       <Section
         tone="paper"
         aria-labelledby="integrity-heading"
@@ -481,7 +455,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 05: THE TEAM ──────────────────────────────────────────── */}
       <Section
         tone="cream"
         aria-labelledby="team-heading"
@@ -538,7 +511,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ── SECTION 06: TESTIMONIALS (conditional) ────────────────────────── */}
       {testimonials.length > 0 && (
         <Section
           tone="white"
@@ -587,7 +559,6 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* ── SECTION 07: BLOG PREVIEW (conditional) ────────────────────────── */}
       {recentPosts.length > 0 && (
         <Section
           tone="paper"
@@ -673,7 +644,6 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* ── SECTION 08: FAQ PREVIEW (conditional) ─────────────────────────── */}
       {faqItems.length > 0 && (
         <Section
           tone="cream"
@@ -719,7 +689,6 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* ── SECTION 09: CLOSING CTA ───────────────────────────────────────── */}
       <Section tone="navy" aria-label="Book a consultation">
         <div className="site-container py-16 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -757,8 +726,6 @@ export default async function HomePage() {
     </>
   );
 }
-
-// ─── Inline data ─────────────────────────────────────────────────────────────
 
 const stuckItems = [
   {
@@ -809,8 +776,6 @@ const howWeWorkSteps = [
       "Everything in your final submission was written by you. Our job is to make you capable of writing it well, not to write it for you.",
   },
 ];
-
-// ─── Arrow icon ───────────────────────────────────────────────────────────────
 
 function ArrowIcon() {
   return (

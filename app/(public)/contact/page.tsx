@@ -63,7 +63,7 @@ export default function ContactPage() {
 
       <div className="site-container py-12 md:py-16 max-w-4xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Form */}
+
           <div className="md:col-span-7">
             {submitted ? (
               <div className="bg-white p-8 border border-tone-rule rounded-[2px] space-y-4">
@@ -89,7 +89,6 @@ export default function ContactPage() {
                   </div>
                 )}
 
-                {/* Honeypot field for bot suppression */}
                 <input
                   type="text"
                   name="website"
@@ -154,7 +153,6 @@ export default function ContactPage() {
             )}
           </div>
 
-          {/* Context Sidebar */}
           <div className="md:col-span-5 space-y-6">
             <div className="p-6 bg-paper border border-tone-rule rounded-[2px] space-y-3">
               <h3 className="font-serif text-lg text-tone-heading font-semibold">

@@ -17,16 +17,13 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Scoring rubric state
   const [rubric, setRubric] = useState<Record<string, any>>({});
 
-  // Action modal state
   const [pendingAction, setPendingAction] = useState<MentorApplicationStatus | null>(null);
   const [actionMessage, setActionMessage] = useState("");
   const [actionReason, setActionReason] = useState("");
   const [internalNotes, setInternalNotes] = useState("");
 
-  // ID verification decision
   const [idReason, setIdReason] = useState("");
   const [profileBioEdit, setProfileBioEdit] = useState("");
   const [profileNotes, setProfileNotes] = useState("");
@@ -254,7 +251,7 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
 
   return (
     <div className="space-y-6">
-      {/* Header & Back */}
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Button href="/admin/mentor-applications" variant="link" size="sm">
@@ -282,7 +279,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </div>
       )}
 
-      {/* Duplicate Flags */}
       {(data.flags || []).length > 0 && (
         <section className="p-4 bg-red-50 border border-red-300 rounded-[2px] space-y-2">
           <h2 className="text-sm font-semibold text-red-900">Duplicate / Fraud Flags</h2>
@@ -294,7 +290,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </section>
       )}
 
-      {/* Action Buttons */}
       <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-3">
         <h2 className="font-serif text-lg font-medium text-tone-heading">Review Actions</h2>
         <div className="flex flex-wrap gap-2">
@@ -365,7 +360,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         )}
       </section>
 
-      {/* ID Verification Review (compare against degree certificate) */}
       {(data.idVerifications || []).length > 0 && (
         <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-4">
           <h2 className="font-serif text-lg font-medium text-tone-heading">
@@ -420,7 +414,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </section>
       )}
 
-      {/* Profile Review (Approve / Edit / Request Changes) */}
       {(app.profile_bio || ["profile_setup", "payout_setup", "pending_activation"].includes(app.status)) && (
         <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-3">
           <div className="flex items-center justify-between">
@@ -455,7 +448,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </section>
       )}
 
-      {/* Documents & Signed URLs */}
       <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-3">
         <h2 className="font-serif text-lg font-medium text-tone-heading">
           Submitted Documents & Agreement
@@ -485,7 +477,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </div>
       </section>
 
-      {/* Profile, Qualifications & Experience */}
       <section className="p-5 bg-white border border-tone-rule rounded-[2px] grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
         <div>
           <h3 className="font-semibold text-tone-heading mb-1">Qualifications</h3>
@@ -502,7 +493,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         </div>
       </section>
 
-      {/* Four Scenario Answers + Scoring Rubric */}
       <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-lg font-medium text-tone-heading">
@@ -593,7 +583,6 @@ export function MentorApplicationDetail({ applicationId }: { applicationId: stri
         })}
       </section>
 
-      {/* Internal Notes & Timeline */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section className="p-5 bg-white border border-tone-rule rounded-[2px] space-y-3">
           <h2 className="font-serif text-lg font-medium text-tone-heading">Internal Notes</h2>

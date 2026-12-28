@@ -18,7 +18,6 @@ export function GlossarySearch({ terms }: { terms: GlossaryTerm[] }) {
       )
     : terms;
 
-  // Group by first letter
   const alphabet = Array.from(
     new Set(filtered.map((t) => t.term[0].toUpperCase()))
   ).sort();
@@ -39,7 +38,6 @@ export function GlossarySearch({ terms }: { terms: GlossaryTerm[] }) {
         />
       </div>
 
-      {/* Alphabet shortcut list */}
       <nav aria-label="Alphabetical index" className="flex flex-wrap gap-2 py-3 border-y border-tone-rule">
         {"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter) => {
           const hasLetter = alphabet.includes(letter);

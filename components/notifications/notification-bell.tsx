@@ -20,7 +20,7 @@ export function NotificationBell({
   const href = role === "admin" ? "/admin/notifications" : role === "mentor" ? "/mentor/reviews" : "/student/notifications";
 
   useEffect(() => {
-    // 1. Initial fetch from unread count endpoint
+
     let isMounted = true;
     async function loadCount() {
       try {
@@ -37,7 +37,6 @@ export function NotificationBell({
     }
     loadCount();
 
-    // 2. Setup Supabase Realtime subscription
     if (!userId) return;
 
     try {
@@ -81,7 +80,7 @@ export function NotificationBell({
         supabase.removeChannel(channel);
       };
     } catch (err) {
-      // Realtime fallback
+
       return () => {
         isMounted = false;
       };

@@ -53,7 +53,7 @@ export default async function ServicesIndexPage() {
       />
 
       <div className="site-container py-12 md:py-16 space-y-20 max-w-5xl">
-        {/* ── 3-QUESTION SERVICE SELECTOR TOOL ─────────────────────────────────── */}
+
         <section aria-labelledby="selector-heading" className="space-y-4">
           <div className="space-y-1">
             <span className="type-micro text-gold">Recommendation Tool</span>
@@ -68,9 +68,8 @@ export default async function ServicesIndexPage() {
           <ServiceSelector />
         </section>
 
-        {/* ── 5 CATEGORY SERVICE GROUPS ────────────────────────────────────────── */}
         <div className="space-y-16">
-          {/* Milestone Quick Jump Strip */}
+
           <div className="border border-tone-rule bg-cream/50 p-4 rounded-[2px] space-y-2">
             <span className="type-micro text-tone-muted block">Browse by Research Milestone</span>
             <div className="flex flex-wrap items-center gap-2">
@@ -93,7 +92,7 @@ export default async function ServicesIndexPage() {
 
               return (
                 <section key={catKey} id={`category-${catKey}`} className="scroll-mt-24 space-y-6">
-                {/* Category Header */}
+
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-tone-rule pb-3 gap-2">
                   <div className="space-y-1">
                     <SectionLabel number={index + 1} label={catMeta.name} />
@@ -108,7 +107,6 @@ export default async function ServicesIndexPage() {
                   </Link>
                 </div>
 
-                {/* Services in Category */}
                 <div className="divide-y divide-tone-rule border-b border-tone-rule">
                   {catServices.map((svc) => (
                     <div
@@ -158,7 +156,6 @@ export default async function ServicesIndexPage() {
         </p>
       </div>
 
-      {/* ── FLAGSHIP ACCELERATOR BLOCK ───────────────────────────────────────── */}
         <div
           data-tone="navy-deep"
           className="tone-navy-deep bg-navy-deep border-t-2 border-t-gold p-8 md:p-12 text-tone-body rounded-[2px] space-y-6"

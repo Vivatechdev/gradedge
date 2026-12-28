@@ -58,7 +58,7 @@ export default function StudentAcceleratorPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-4 space-y-1">
           <span className="type-micro text-gold">Intensive Cohort Program</span>
           <h1 className="font-serif text-2xl font-medium text-tone-heading">
@@ -74,7 +74,7 @@ export default function StudentAcceleratorPage() {
             <Skeleton className="h-40 w-full" />
           </div>
         ) : !application ? (
-          /* NO APPLICATION YET */
+
           <EmptyState
             icon={<GraduationCap className="w-8 h-8 text-tone-muted" />}
             title="You have not submitted an Accelerator application"
@@ -86,9 +86,9 @@ export default function StudentAcceleratorPage() {
             }
           />
         ) : isPaid && application.status === "accepted" ? (
-          /* ACCEPTED and PAID -> PROGRAM HOME PLACEHOLDER */
+
           <div className="space-y-6">
-            {/* Program Home Banner */}
+
             <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-tone-rule pb-4">
                 <div className="space-y-1">
@@ -126,7 +126,6 @@ export default function StudentAcceleratorPage() {
               </div>
             </div>
 
-            {/* Timetable / Schedule of Live Sessions */}
             <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between border-b border-tone-rule pb-3">
                 <div className="flex items-center gap-2">
@@ -166,7 +165,6 @@ export default function StudentAcceleratorPage() {
               </div>
             </div>
 
-            {/* "Lessons will appear here" Empty State (Phase 2 notice) */}
             <div className="border border-dashed border-tone-rule bg-paper p-8 text-center rounded-[2px] space-y-2">
               <BookOpen className="w-6 h-6 text-tone-muted mx-auto" />
               <h4 className="font-serif text-base font-medium text-tone-heading">
@@ -178,7 +176,7 @@ export default function StudentAcceleratorPage() {
             </div>
           </div>
         ) : (
-          /* APPLICATION STATUS REVIEW (With plain language explanations) */
+
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 sm:p-8 space-y-6 shadow-xs max-w-2xl">
             <div className="border-b border-tone-rule pb-4 space-y-2">
               <div className="flex items-center justify-between">
@@ -210,7 +208,6 @@ export default function StudentAcceleratorPage() {
               </h2>
             </div>
 
-            {/* Plain-Language Status Explanation */}
             <div className="p-4 bg-paper border border-tone-rule rounded-[2px] text-xs space-y-2 leading-relaxed">
               <span className="font-semibold text-tone-heading block">Status Explanation:</span>
               {application.status === "submitted" && (
@@ -252,7 +249,6 @@ export default function StudentAcceleratorPage() {
               )}
             </div>
 
-            {/* Application Summary Intake Copy */}
             <div className="space-y-3 text-xs pt-2">
               <span className="font-semibold text-tone-heading uppercase tracking-wider text-[10px] block">
                 Submitted Application Summary:

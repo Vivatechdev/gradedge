@@ -12,7 +12,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing x-paystack-signature header." }, { status: 400 });
     }
 
-    // 1. Verify HMAC SHA512 signature using paymentProvider
     const { isValid, event: parsedEvent } = await paymentProvider.handleWebhook(rawBody, signature);
 
     if (!isValid || !parsedEvent) {
@@ -22,7 +21,6 @@ export async function POST(req: Request) {
     const { event, data } = parsedEvent;
     const supabase = createServiceRoleClient();
 
-    // 2. Log webhook reception in audit log
     await supabase.from("audit_log").insert({
       action: "webhook_received",
       entity: "payment",
@@ -33,7 +31,6 @@ export async function POST(req: Request) {
       },
     });
 
-    // 3. Process events
     switch (event) {
       case "charge.success": {
         const reference = (data as any)?.reference;
@@ -128,7 +125,7 @@ export async function POST(req: Request) {
       }
 
       default: {
-        // Unhandled event logged quietly
+
         break;
       }
     }

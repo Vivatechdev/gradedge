@@ -64,7 +64,6 @@ export default function BookPaidSessionPage() {
     startsAt: string;
   } | null>(null);
 
-  // Fetch real-time prices for selected currency
   useEffect(() => {
     async function fetchLivePrices() {
       try {
@@ -241,7 +240,6 @@ export default function BookPaidSessionPage() {
               </div>
             )}
 
-            {/* Service Choice Cards */}
             <div className="space-y-2 text-left">
               <span className="text-xs font-semibold text-tone-heading block uppercase tracking-wider">
                 1. Select Coaching Service
@@ -275,7 +273,6 @@ export default function BookPaidSessionPage() {
               </div>
             </div>
 
-            {/* Time Slot Picker */}
             <div className="space-y-3 text-left pt-2 border-t border-[#E4DFD5]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-tone-heading block uppercase tracking-wider">
@@ -289,7 +286,7 @@ export default function BookPaidSessionPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {/* Days */}
+
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {daySlots.slice(0, 8).map((day) => (
                       <button
@@ -311,7 +308,6 @@ export default function BookPaidSessionPage() {
                     ))}
                   </div>
 
-                  {/* Times */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {(activeDay?.slots || []).map((slot) => (
                       <button
@@ -332,7 +328,6 @@ export default function BookPaidSessionPage() {
               )}
             </div>
 
-            {/* Notes */}
             <div className="space-y-1.5 text-left pt-2 border-t border-[#E4DFD5]">
               <label htmlFor="notes" className="text-xs font-semibold text-tone-heading block">
                 Session Focus and Goals (Optional)
@@ -347,12 +342,10 @@ export default function BookPaidSessionPage() {
               />
             </div>
 
-            {/* Mentor Assignment Policy */}
             <div className="p-3.5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] text-[11px] text-tone-muted text-left leading-relaxed">
               <strong>Mentor Matching:</strong> Mentors are assigned by our academic leadership based on your discipline, methodology, and software tools. You will be shown your assigned mentor and meeting details immediately upon payment confirmation.
             </div>
 
-            {/* Submit */}
             <div className="pt-2 flex items-center justify-between border-t border-[#E4DFD5]">
               <Link href="/student" className="text-xs text-tone-muted hover:text-navy">
                 &larr; Return to Workspace

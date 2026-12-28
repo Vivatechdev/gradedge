@@ -205,7 +205,7 @@ export function ServiceDetailView({
 
   return (
     <div className="relative">
-      {/* ── 1. IN-PAGE STICKY ANCHOR NAVIGATION BAR ───────────────────────── */}
+
       <nav
         aria-label="Service sections"
         className="sticky top-16 z-30 bg-paper/95 backdrop-blur-xs border-y border-tone-rule shadow-xs"
@@ -234,12 +234,11 @@ export function ServiceDetailView({
         </div>
       </nav>
 
-      {/* ── MAIN CONTENT CONTAINER WITH TWO-COLUMN DESKTOP LAYOUT ───────────── */}
       <div className="site-container py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* ════ LEFT COLUMN: WIDE EDITORIAL CONTENT (8 Cols) ══════════════ */}
+
           <div className="lg:col-span-8 space-y-16">
-            {/* ── SECTION 1: OVERVIEW and HERO ──────────────────────────────── */}
+
             <section id="overview" className="scroll-mt-32 space-y-8">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
@@ -261,7 +260,6 @@ export function ServiceDetailView({
                 </p>
               </div>
 
-              {/* Hero Image (3:2) */}
               <div className="rounded-[2px] overflow-hidden border border-tone-rule shadow-sm">
                 <Photo
                   src={service.hero_image}
@@ -272,7 +270,6 @@ export function ServiceDetailView({
                 />
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button variant="accent" size="lg" href={`/book?service=${service.slug}`}>
                   Book a free 20-min consultation
@@ -282,7 +279,6 @@ export function ServiceDetailView({
                 </Button>
               </div>
 
-              {/* At-A-Glance 4-Fact Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-cream/70 border border-tone-rule rounded-[2px] text-xs">
                 <div className="space-y-1">
                   <span className="type-micro text-tone-muted block">Format</span>
@@ -304,7 +300,6 @@ export function ServiceDetailView({
                 </div>
               </div>
 
-              {/* Category Guarantee Strip */}
               <div className="p-4 bg-white border border-tone-rule rounded-[2px] flex items-start gap-3 shadow-xs">
                 <ShieldCheck className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div className="space-y-1">
@@ -318,7 +313,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 2: BESPOKE INTERACTIVE MODULE (POLYMORPHIC LAB) ──── */}
             <section id="interactive-lab" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
@@ -333,13 +327,11 @@ export function ServiceDetailView({
                 </p>
               </div>
 
-              {/* Dynamic Interactive Visualizer Module */}
               <div className="pt-2">
                 {renderVisualizer()}
               </div>
             </section>
 
-            {/* ── SECTION 3: IS THIS FOR YOU? (CANDIDATE ALIGNMENT) ────────── */}
             <section id="is-this-for-you" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="space-y-2">
                 <span className="type-micro text-tone-muted">Candidate Alignment</span>
@@ -375,7 +367,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 4: WHAT YOU GET (DOCUMENTED DELIVERABLES) ────────── */}
             <section id="what-you-get" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="space-y-2">
                 <span className="type-micro text-tone-muted">Tangible Deliverables</span>
@@ -415,7 +406,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 5: HOW IT WORKS (WORKFLOW) ───────────────────────── */}
             <section id="how-it-works" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="space-y-2">
                 <span className="type-micro text-tone-muted">Structured Workflow</span>
@@ -452,7 +442,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 6: WHAT MENTOR FEEDBACK LOOKS LIKE ───────────────── */}
             <section id="example" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div className="space-y-1">
@@ -468,7 +457,6 @@ export function ServiceDetailView({
                 <strong>Confidentiality Notice:</strong> The sample below is an instructional demonstration of our line-level annotations. Under our Scholar Privacy Policy, client dissertations and empirical datasets are never displayed publicly.
               </div>
 
-              {/* Annotated Mock-up Card */}
               <div className="bg-paper border border-tone-rule shadow-sm rounded-[2px] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-wrap items-center justify-between border-b border-tone-rule pb-3 text-xs">
                   <div>
@@ -482,7 +470,6 @@ export function ServiceDetailView({
                   <span className="font-mono text-gold text-[11px]">Milestone Review Annotation</span>
                 </div>
 
-                {/* Draft vs Annotated Revision */}
                 <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-tone-muted block mb-1">
@@ -503,7 +490,6 @@ export function ServiceDetailView({
                   </div>
                 </div>
 
-                {/* Mentor Margin Note */}
                 <div className="p-4 bg-white border border-tone-rule rounded-[2px] text-xs space-y-1.5 shadow-xs">
                   <span className="font-semibold text-tone-heading block text-[11px]">
                     Mentor Margin Annotation:
@@ -513,7 +499,6 @@ export function ServiceDetailView({
                   </p>
                 </div>
 
-                {/* Takeaway */}
                 <div className="flex items-center gap-2 pt-2 text-xs text-tone-body">
                   <strong className="text-tone-heading">Core takeaway:</strong>
                   <span>{service.sample_feedback.actionable_takeaway}</span>
@@ -521,7 +506,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 7: TOOLS AND METHODS ────────────────────────────── */}
             <section className="space-y-4 pt-8 border-t border-tone-rule">
               <span className="type-micro text-tone-muted">Methodology and Software</span>
               <h3 className="font-serif text-xl text-tone-heading font-medium">
@@ -539,7 +523,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 8: WHAT WE WON'T DO (INTEGRITY PLEDGE) ───────────── */}
             <section className="space-y-4 pt-8 border-t border-tone-rule">
               <div className="p-6 sm:p-8 bg-cream border border-gold/40 rounded-[2px] space-y-4">
                 <div className="flex items-center justify-between">
@@ -577,7 +560,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 9: PACKAGES and PRICING COMPARISON TABLE ───────────── */}
             <section id="packages" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="space-y-2">
@@ -591,7 +573,6 @@ export function ServiceDetailView({
                 </div>
               </div>
 
-              {/* Comparison Table */}
               <div className="border border-tone-rule rounded-[2px] overflow-hidden bg-white">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
@@ -668,7 +649,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 10: SERVICE FAQS WITH ACCORDION SEMANTICS ────────── */}
             <section id="faq" className="scroll-mt-32 space-y-6 pt-8 border-t border-tone-rule">
               <div className="space-y-2">
                 <span className="type-micro text-tone-muted">Inquiries</span>
@@ -697,7 +677,6 @@ export function ServiceDetailView({
               </div>
             </section>
 
-            {/* ── SECTION 11: RELATED SERVICES and BLOG POSTS ────────────────── */}
             <section className="space-y-8 pt-8 border-t border-tone-rule">
               <div className="space-y-4">
                 <span className="type-micro text-tone-muted">Complementary Support</span>
@@ -781,7 +760,6 @@ export function ServiceDetailView({
             </section>
           </div>
 
-          {/* ════ RIGHT COLUMN: STICKY SIDEBAR (4 Cols Desktop) ══════════════ */}
           <aside className="lg:col-span-4 hidden lg:block sticky top-28 space-y-6">
             <div className="bg-white border border-tone-rule rounded-[2px] p-6 shadow-sm space-y-6">
               <div className="border-b border-tone-rule pb-4 space-y-1">
@@ -823,7 +801,6 @@ export function ServiceDetailView({
         </div>
       </div>
 
-      {/* ── MOBILE FIXED BOTTOM ACTION BAR ─────────────────────────────────── */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-tone-rule px-4 py-3 shadow-lg flex items-center justify-between gap-4">
         <div>
           <span className="text-[10px] text-tone-muted block uppercase tracking-wider">Starting from</span>

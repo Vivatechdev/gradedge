@@ -58,7 +58,7 @@ export default function MentorMenteesPage() {
       title="Doctoral Mentees"
     >
       <div className="space-y-6">
-        {/* Header Bar */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-medium text-tone-heading">
@@ -80,7 +80,6 @@ export default function MentorMenteesPage() {
           </div>
         </div>
 
-        {/* Search and Filter Toolbar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border border-tone-rule rounded-[2px]">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
@@ -110,13 +109,12 @@ export default function MentorMenteesPage() {
           </div>
         </div>
 
-        {/* Scholar Cards Grid */}
         <div className="grid grid-cols-1 gap-5">
           {filteredMentees.map((mentee) => (
             <Card key={mentee.id} className="bg-white border-tone-rule hover:border-gold/60 transition-all">
               <CardContent className="p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                  {/* Scholar Bio and Project */}
+
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-serif text-lg font-semibold text-tone-heading">
@@ -143,7 +141,6 @@ export default function MentorMenteesPage() {
                     </p>
                   </div>
 
-                  {/* Quick Action Buttons */}
                   <div className="flex sm:flex-col lg:items-end gap-2 shrink-0">
                     <Button variant="accent" href="/mentor/reviews" size="sm" className="w-full sm:w-auto">
                       <FileText className="w-3.5 h-3.5 mr-1.5" />
@@ -156,7 +153,6 @@ export default function MentorMenteesPage() {
                   </div>
                 </div>
 
-                {/* Milestone Progress and Metrics Bar */}
                 <div className="pt-3 border-t border-tone-rule/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
                   <div>
                     <div className="flex items-center justify-between mb-1">

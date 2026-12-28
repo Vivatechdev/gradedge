@@ -41,7 +41,6 @@ export function PaginatedTable<T extends Record<string, any>>({
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
-  // 1. Search filter
   const filteredData = useMemo(() => {
     if (!searchQuery.trim()) return data;
     const query = searchQuery.toLowerCase().trim();
@@ -59,7 +58,6 @@ export function PaginatedTable<T extends Record<string, any>>({
     });
   }, [data, searchQuery, searchKeys]);
 
-  // 2. Sorting
   const sortedData = useMemo(() => {
     if (!sortKey) return filteredData;
 
@@ -83,7 +81,6 @@ export function PaginatedTable<T extends Record<string, any>>({
     });
   }, [filteredData, sortKey, sortDirection]);
 
-  // 3. Pagination math
   const totalItems = sortedData.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const safeCurrentPage = Math.min(currentPage, totalPages);
@@ -114,7 +111,7 @@ export function PaginatedTable<T extends Record<string, any>>({
       aria-label={caption || "Data table"}
       className={`space-y-3.5 ${className}`}
     >
-      {/* Controls Bar: Search and Page Size */}
+
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-tone-muted" aria-hidden="true" />
@@ -153,7 +150,6 @@ export function PaginatedTable<T extends Record<string, any>>({
         </div>
       </div>
 
-      {/* Table Container */}
       <div className="overflow-x-auto border border-tone-rule rounded-[2px] bg-white">
         <table className="w-full text-left text-xs border-collapse">
           {caption && <caption className="sr-only">{caption}</caption>}
@@ -218,7 +214,6 @@ export function PaginatedTable<T extends Record<string, any>>({
         </table>
       </div>
 
-      {/* Pagination Footer */}
       <div
         className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-tone-muted pt-1"
         aria-live="polite"

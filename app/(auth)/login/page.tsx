@@ -101,7 +101,7 @@ function LoginForm() {
       }
       activeTab="login"
     >
-      {/* Target Role Guidance Notice */}
+
       {targetRole !== "student" && (
         <div className="mb-5 p-3 bg-navy/5 border border-navy/20 rounded-[2px] text-xs font-sans text-navy flex items-center gap-2">
           <span>ℹ️</span>
@@ -111,7 +111,6 @@ function LoginForm() {
         </div>
       )}
 
-      {/* Alert Banners */}
       {successNotice && (
         <div
           role="status"
@@ -131,7 +130,7 @@ function LoginForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        {/* Email */}
+
         <div>
           <label
             htmlFor="email"
@@ -151,7 +150,6 @@ function LoginForm() {
           />
         </div>
 
-        {/* Password */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label
@@ -189,7 +187,6 @@ function LoginForm() {
           </div>
         </div>
 
-        {/* Submit */}
         <div className="pt-2">
           <button
             type="submit"
@@ -207,7 +204,6 @@ function LoginForm() {
         </div>
       </form>
 
-      {/* OAuth Divider */}
       <div className="my-6 flex items-center gap-3">
         <div className="flex-1 h-px bg-tone-rule" />
         <span className="text-[11px] font-sans uppercase tracking-widest text-tone-muted">
@@ -216,10 +212,8 @@ function LoginForm() {
         <div className="flex-1 h-px bg-tone-rule" />
       </div>
 
-      {/* Google OAuth Button */}
       <GoogleSignInButton returnTo={returnTo || undefined} />
 
-      {/* Register link */}
       <div className="mt-6 pt-4 border-t border-tone-rule text-center text-xs font-sans text-tone-muted">
         Don&apos;t have an account?{" "}
         <Link

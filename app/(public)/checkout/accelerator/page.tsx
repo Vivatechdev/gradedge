@@ -30,7 +30,6 @@ export default async function AcceleratorCheckoutPage({
     "Private workspace repository audit and ethics protocol guidance",
   ];
 
-  // Full program pricing: $1,200 (120,000 cents) or ₦1,200,000 (120,000,000 kobo)
   const priceUsdMinor = 120000;
   const priceNgnMinor = 120000000;
 

@@ -52,11 +52,9 @@ export default function AdminBlogCmsPage() {
   const [uploading, setUploading] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  // Filters
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
-  // Editor State
   const [editingId, setEditingId] = useState<string | null>(null);
   const [slugLocked, setSlugLocked] = useState(false);
   const [editorTab, setEditorTab] = useState<"write" | "preview">("write");
@@ -79,7 +77,6 @@ export default function AdminBlogCmsPage() {
   const [seoDescription, setSeoDescription] = useState("");
   const [canonicalUrl, setCanonicalUrl] = useState("");
 
-  // Inline category creation
   const [showNewCatModal, setShowNewCatModal] = useState(false);
   const [newCatName, setNewCatName] = useState("");
   const [newCatDesc, setNewCatDesc] = useState("");
@@ -356,7 +353,7 @@ export default function AdminBlogCmsPage() {
   return (
     <DashboardShell role="admin" title="Editorial Blog CMS">
       <div className="space-y-6 max-w-6xl">
-        {/* Header Bar */}
+
         <div className="border-b border-tone-rule pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-gold">
@@ -385,7 +382,6 @@ export default function AdminBlogCmsPage() {
           </div>
         </div>
 
-        {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b border-tone-rule pb-3">
           <button
             type="button"
@@ -425,7 +421,6 @@ export default function AdminBlogCmsPage() {
           </button>
         </div>
 
-        {/* Feedback Banner */}
         {feedback && (
           <div
             className={`p-3.5 rounded-[2px] border text-xs flex items-center gap-2 ${
@@ -443,7 +438,6 @@ export default function AdminBlogCmsPage() {
           </div>
         )}
 
-        {/* VIEW 1: POSTS LIST */}
         {view === "posts" && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -521,7 +515,7 @@ export default function AdminBlogCmsPage() {
                 </div>
               ) : (
                 <>
-                  {/* Mobile Cards */}
+
                   <div className="md:hidden divide-y divide-tone-rule">
                     {filteredPosts.map((post) => (
                       <div key={post.id} className="p-4 space-y-3">
@@ -588,7 +582,6 @@ export default function AdminBlogCmsPage() {
                     ))}
                   </div>
 
-                  {/* Desktop Table */}
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left text-xs font-sans">
                       <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
@@ -673,7 +666,6 @@ export default function AdminBlogCmsPage() {
           </div>
         )}
 
-        {/* VIEW 2: ARTICLE EDITOR */}
         {view === "editor" && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -708,7 +700,7 @@ export default function AdminBlogCmsPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Main Content Column */}
+
               <div className="lg:col-span-8 space-y-6">
                 <Card background="white">
                   <CardHeader>
@@ -785,7 +777,6 @@ export default function AdminBlogCmsPage() {
                       />
                     </div>
 
-                    {/* Markdown Editor with Toolbar & Live Preview */}
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <label className="font-medium text-tone-heading">
@@ -858,7 +849,6 @@ export default function AdminBlogCmsPage() {
                   </CardContent>
                 </Card>
 
-                {/* SEO & Metadata */}
                 <Card background="white">
                   <CardHeader>
                     <CardTitle className="text-base font-serif text-tone-heading">
@@ -904,9 +894,8 @@ export default function AdminBlogCmsPage() {
                 </Card>
               </div>
 
-              {/* Sidebar Settings Column */}
               <div className="lg:col-span-4 space-y-6">
-                {/* Category, Tags & Publishing */}
+
                 <Card background="white" topRuleGold>
                   <CardHeader>
                     <CardTitle className="text-base font-serif text-tone-heading">
@@ -1022,7 +1011,6 @@ export default function AdminBlogCmsPage() {
                   </CardContent>
                 </Card>
 
-                {/* Featured Image & Upload */}
                 <Card background="white">
                   <CardHeader>
                     <CardTitle className="text-base font-serif text-tone-heading">
@@ -1118,7 +1106,6 @@ export default function AdminBlogCmsPage() {
           </div>
         )}
 
-        {/* VIEW 3: CATEGORIES MANAGER */}
         {view === "categories" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5">
@@ -1201,7 +1188,6 @@ export default function AdminBlogCmsPage() {
           </div>
         )}
 
-        {/* Inline Modal for Quick Category Creation while inside Editor */}
         {showNewCatModal && (
           <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white border border-tone-rule rounded-[4px] w-full max-w-md p-6 space-y-4 shadow-xl">

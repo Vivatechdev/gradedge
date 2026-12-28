@@ -13,23 +13,18 @@ export const SUPPORTED_CURRENCIES: SupportedCurrency[] = [
 export const DEFAULT_CURRENCY: SupportedCurrency = "USD";
 export const CURRENCY_COOKIE_NAME = "gradedge_currency";
 
-/**
- * Country to Currency Mapping
- * Maps 2-letter ISO 3166-1 alpha-2 country codes (from x-vercel-ip-country or cf-ipcountry)
- * to one of the 7 supported currencies.
- */
 export const COUNTRY_TO_CURRENCY_MAP: Record<string, SupportedCurrency> = {
-  // Nigeria -> NGN
+
   NG: "NGN",
-  // Ghana -> GHS
+
   GH: "GHS",
-  // Kenya -> KES
+
   KE: "KES",
-  // South Africa -> ZAR
+
   ZA: "ZAR",
-  // United Kingdom -> GBP
+
   GB: "GBP",
-  // Eurozone countries -> EUR
+
   AT: "EUR", // Austria
   BE: "EUR", // Belgium
   CY: "EUR", // Cyprus
@@ -49,7 +44,7 @@ export const COUNTRY_TO_CURRENCY_MAP: Record<string, SupportedCurrency> = {
   SK: "EUR", // Slovakia
   SI: "EUR", // Slovenia
   ES: "EUR", // Spain
-  // United States and default -> USD
+
   US: "USD",
 };
 
@@ -58,8 +53,8 @@ export interface CurrencyMetadata {
   symbol: string;
   name: string;
   locale: string;
-  paystackDirectSupported: boolean; // Directly chargeable on Paystack account
-  approximateExchangeFromUsd: number; // Benchmark rate for admin copy tool and approximation display
+  paystackDirectSupported: boolean;
+  approximateExchangeFromUsd: number;
 }
 
 export const CURRENCY_METADATA: Record<SupportedCurrency, CurrencyMetadata> = {
@@ -121,19 +116,12 @@ export const CURRENCY_METADATA: Record<SupportedCurrency, CurrencyMetadata> = {
   },
 };
 
-/**
- * Resolve currency for a given country code string:
- * Nigeria ("NG") -> "NGN"; all other countries -> "USD".
- */
 export function resolveCurrencyFromCountry(countryCode?: string | null): SupportedCurrency {
   if (!countryCode) return DEFAULT_CURRENCY;
   const upper = countryCode.trim().toUpperCase();
   return upper === "NG" ? "NGN" : "USD";
 }
 
-/**
- * Validate whether a string is one of the supported currencies
- */
 export function isSupportedCurrency(curr: string): curr is SupportedCurrency {
   return SUPPORTED_CURRENCIES.includes(curr.toUpperCase() as SupportedCurrency);
 }

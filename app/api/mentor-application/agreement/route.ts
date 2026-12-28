@@ -46,7 +46,6 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // If still at id_verified, move through agreement_sent first
   if (app.status === "id_verified") {
     await transitionApplicationStatus({
       applicationId: app.id,
@@ -134,7 +133,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: signedRes.error }, { status: signedRes.status });
   }
 
-  // Advance automatically from agreement_signed -> training
   const trainingRes = await transitionApplicationStatus({
     applicationId: app.id,
     toStatus: "training",

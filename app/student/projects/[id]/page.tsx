@@ -52,7 +52,6 @@ export default function ProjectDetailPage({
   const [notesText, setNotesText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
 
-  // Milestone interactive actions
   const [activeRedlineMilestone, setActiveRedlineMilestone] = useState<any | null>(null);
   const [uploadingMilestone, setUploadingMilestone] = useState<any | null>(null);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
@@ -128,7 +127,6 @@ export default function ProjectDetailPage({
         body: formData,
       });
 
-      // Optimistic update for student workspace
       const newFileObj = {
         id: `file-${Date.now()}`,
         file_name: uploadFile.name,
@@ -176,7 +174,7 @@ export default function ProjectDetailPage({
       }}
     >
       <div className="space-y-6">
-        {/* Back Link */}
+
         <div>
           <Link
             href="/student/projects"
@@ -187,7 +185,6 @@ export default function ProjectDetailPage({
           </Link>
         </div>
 
-        {/* Project Header */}
         <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
           {loading ? (
             <Skeleton className="h-20 w-full" />
@@ -221,7 +218,6 @@ export default function ProjectDetailPage({
             </div>
           )}
 
-          {/* Tab Navigation */}
           <div className="flex items-center gap-2 border-b border-tone-rule pt-4 overflow-x-auto text-xs">
             {[
               { id: "overview", label: "Overview" },
@@ -246,7 +242,6 @@ export default function ProjectDetailPage({
           </div>
         </div>
 
-        {/* Tab 1: OVERVIEW */}
         {activeTab === "overview" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-2 space-y-6">
@@ -297,7 +292,6 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tab 2: MILESTONES */}
         {activeTab === "milestones" && (
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-6 shadow-xs">
             <div className="border-b border-tone-rule pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -380,7 +374,6 @@ export default function ProjectDetailPage({
                         </div>
                       </div>
 
-                      {/* Milestone Actions & Candidate Notes */}
                       <div className="pt-2 pl-8 space-y-3">
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                           {m.hasReview && (
@@ -457,7 +450,6 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tab 3: FILES */}
         {activeTab === "files" && (
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between border-b border-tone-rule pb-3">
@@ -509,7 +501,6 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tab 4: MESSAGES */}
         {activeTab === "messages" && (
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
             <div className="border-b border-tone-rule pb-3 flex items-center justify-between">
@@ -548,7 +539,6 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tab 5: SESSIONS */}
         {activeTab === "sessions" && (
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
             <div className="border-b border-tone-rule pb-3 flex items-center justify-between">
@@ -592,7 +582,6 @@ export default function ProjectDetailPage({
           </div>
         )}
 
-        {/* Tab 6: BILLING */}
         {activeTab === "billing" && (
           <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4 shadow-xs">
             <div className="border-b border-tone-rule pb-3">
@@ -628,7 +617,6 @@ export default function ProjectDetailPage({
         )}
       </div>
 
-      {/* ── MODAL 1: REDLINE DIFF & FACULTY CRITIQUE VIEWER ── */}
       {activeRedlineMilestone && (
         <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-5xl max-h-[90vh] flex flex-col shadow-xl">
@@ -670,7 +658,6 @@ export default function ProjectDetailPage({
         </div>
       )}
 
-      {/* ── MODAL 2: UPLOAD REVISED MANUSCRIPT DRAFT ── */}
       {uploadingMilestone && (
         <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white border border-tone-rule rounded-[2px] w-full max-w-lg shadow-xl">

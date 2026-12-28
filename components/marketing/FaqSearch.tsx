@@ -22,7 +22,6 @@ export function FaqSearch({ faqs }: { faqs: FaqItemType[] }) {
       )
     : faqs;
 
-  // Group by category
   const categories = Array.from(new Set(filtered.map((f) => f.category)));
 
   return (

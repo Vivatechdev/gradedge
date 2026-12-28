@@ -69,7 +69,6 @@ export default async function BlogIndexPage() {
     <>
       <PageBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
 
-      {/* Compact Editorial Masthead (no oversized hero banner) */}
       <section className="border-b border-tone-rule bg-paper">
         <div className="site-container max-w-5xl py-10 md:py-14 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -106,7 +105,6 @@ export default async function BlogIndexPage() {
             </div>
           </div>
 
-          {/* Category Filter Strip */}
           {categories.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-2">
               <Link
@@ -130,7 +128,7 @@ export default async function BlogIndexPage() {
       </section>
 
       <div className="site-container max-w-5xl py-10 md:py-14 space-y-14">
-        {/* Featured / Lead Article */}
+
         {featuredPost && (
           <section>
             <Link
@@ -189,7 +187,6 @@ export default async function BlogIndexPage() {
           </section>
         )}
 
-        {/* Latest Articles Grid */}
         {gridPosts.length > 0 ? (
           <section className="space-y-6">
             <SectionLabel number={1} label="Latest Articles" />
@@ -241,7 +238,6 @@ export default async function BlogIndexPage() {
           )
         )}
 
-        {/* Newsletter Signup */}
         <div className="bg-paper border border-tone-rule p-6 sm:p-8 rounded-[4px] space-y-4">
           <SectionLabel number={2} label="The Research Briefing" />
           <h3 className="type-h3 text-tone-heading">Receive new articles in your inbox</h3>

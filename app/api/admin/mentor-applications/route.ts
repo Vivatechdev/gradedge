@@ -21,7 +21,6 @@ export async function GET(req: NextRequest) {
 
   const adminSb = createServiceRoleClient();
 
-  // Build fast indexed query
   let query = adminSb
     .from("mentor_applications")
     .select(
@@ -115,7 +114,6 @@ export async function GET(req: NextRequest) {
     flagMap[f.application_id] = (flagMap[f.application_id] || 0) + 1;
   }
 
-  // Lightweight status counts for board header
   const { data: allStatuses } = await adminSb
     .from("mentor_applications")
     .select("status")

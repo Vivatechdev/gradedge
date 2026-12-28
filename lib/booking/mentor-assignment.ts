@@ -13,10 +13,6 @@ export interface MentorAssignmentResult {
   notes?: string;
 }
 
-/**
- * Replaceable Mentor Assignment Logic
- * Matches mentors based on discipline compatibility, verified availability, and lowest current workload.
- */
 export async function assignMentorForBooking(
   params: MentorAssignmentParams
 ): Promise<MentorAssignmentResult> {
@@ -33,14 +29,13 @@ export async function assignMentorForBooking(
   try {
     const supabase = createServiceRoleClient();
 
-    // 1. Query available active mentors
     const { data: mentors, error: mentorError } = await supabase
       .from("mentors")
       .select("id, profile_id, discipline, subjects, status, rating")
       .eq("status", "active");
 
     if (mentorError || !mentors || mentors.length === 0) {
-      // Fallback to any profile with role = 'mentor' or 'admin'
+
       const { data: fallbackProfiles } = await supabase
         .from("profiles")
         .select("id, role")
@@ -62,7 +57,6 @@ export async function assignMentorForBooking(
       };
     }
 
-    // 2. Filter mentors who have no overlapping bookings during requested slot
     const slotStart = new Date(startsAt).toISOString();
     const slotEnd = new Date(endsAt).toISOString();
 
@@ -84,7 +78,6 @@ export async function assignMentorForBooking(
       };
     }
 
-    // 3. Discipline match: Check if fieldOfStudy matches mentor discipline or subjects
     if (fieldOfStudy) {
       const normalizedField = fieldOfStudy.toLowerCase();
       const disciplineMatches = availableMentors.filter((m: any) => {
@@ -98,7 +91,7 @@ export async function assignMentorForBooking(
       });
 
       if (disciplineMatches.length > 0) {
-        // Pick discipline-matched mentor with highest rating / lowest workload
+
         return {
           mentorId: disciplineMatches[0].profile_id,
           assignedMethod: "discipline_match",
@@ -107,7 +100,6 @@ export async function assignMentorForBooking(
       }
     }
 
-    // 4. Default to first available qualified mentor
     return {
       mentorId: availableMentors[0].profile_id,
       assignedMethod: "availability_pool",

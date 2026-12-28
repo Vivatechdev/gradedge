@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
 }
 
 async function handleCronReminders(request: NextRequest) {
-  // Fail closed: require valid CRON_SECRET
+
   const authHeader = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
@@ -32,7 +32,7 @@ async function handleCronReminders(request: NextRequest) {
   };
 
   try {
-    // 1. Release expired pending_payment bookings older than 15 minutes
+
     const { data: expiredBookings, error: releaseError } = await supabase
       .from("bookings")
       .update({
@@ -48,7 +48,6 @@ async function handleCronReminders(request: NextRequest) {
       results.releasedHolds = expiredBookings.length;
     }
 
-    // 2. Send 24-hour reminders: starts_at between 23h and 25h from now, reminder_24h_sent = false
     const window24hStart = new Date(now.getTime() + 23 * 60 * 60 * 1000).toISOString();
     const window24hEnd = new Date(now.getTime() + 25 * 60 * 60 * 1000).toISOString();
 
@@ -84,7 +83,6 @@ async function handleCronReminders(request: NextRequest) {
       }
     }
 
-    // 3. Send 1-hour reminders: starts_at between 45m and 75m from now, reminder_1h_sent = false
     const window1hStart = new Date(now.getTime() + 45 * 60 * 1000).toISOString();
     const window1hEnd = new Date(now.getTime() + 75 * 60 * 1000).toISOString();
 

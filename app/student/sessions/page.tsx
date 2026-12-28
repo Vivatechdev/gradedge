@@ -93,7 +93,7 @@ export default function StudentSessionsPage() {
       }}
     >
       <div className="space-y-6">
-        {/* Header Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-tone-rule pb-5">
           <div className="space-y-1">
             <span className="type-micro text-gold">Advisory Schedule</span>
@@ -110,7 +110,6 @@ export default function StudentSessionsPage() {
           </Button>
         </div>
 
-        {/* Tab Controls */}
         <div className="flex items-center gap-2 border-b border-tone-rule text-xs">
           <button
             type="button"
@@ -136,7 +135,6 @@ export default function StudentSessionsPage() {
           </button>
         </div>
 
-        {/* Sessions List */}
         {loading ? (
           <div className="space-y-4">
             <Skeleton className="h-28 w-full" />
@@ -205,7 +203,6 @@ export default function StudentSessionsPage() {
                       )}
                     </div>
 
-                    {/* Actions */}
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       {s.meeting_url && s.status === "confirmed" && (
                         <a

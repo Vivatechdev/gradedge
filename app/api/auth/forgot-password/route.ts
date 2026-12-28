@@ -18,7 +18,6 @@ export async function POST(request: Request) {
 
     const { email } = result.data;
 
-    // Rate limit forgot-password attempts
     const rateLimit = await checkRateLimit("forgot-password", email);
     if (!rateLimit.allowed) {
       const minutes = Math.ceil((rateLimit.retryAfterSeconds || 900) / 60);
@@ -37,7 +36,6 @@ export async function POST(request: Request) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
     const adminSupabase = createServiceRoleClient();
 
-    // Generate recovery token via Admin API and dispatch branded reset email via Resend
     const { data: linkData, error } = await adminSupabase.auth.admin.generateLink({
       type: "recovery",
       email,
@@ -60,7 +58,6 @@ export async function POST(request: Request) {
       }).catch((err) => console.error("[Password Reset Email Error]", err));
     }
 
-    // Always return safe friendly message (anti-enumeration)
     return NextResponse.json({
       success: true,
       message:

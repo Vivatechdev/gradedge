@@ -77,7 +77,6 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
   const minNoticeDate = new Date(now.getTime() + settings.minNoticeHours * 60 * 60 * 1000);
   const maxAdvanceDate = new Date(now.getTime() + settings.maxAdvanceDays * 24 * 60 * 60 * 1000);
 
-  // Default recurring advisor availability: Monday–Friday, 9:00 AM – 5:00 PM WAT (08:00 – 16:00 UTC)
   const defaultRules = [1, 2, 3, 4, 5].map((weekday) => ({
     weekday,
     start_time: "08:00:00",
@@ -92,7 +91,6 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
     try {
       const supabase = createServiceRoleClient();
 
-      // Fetch availability rules
       let rulesQuery = supabase.from("availability_rules").select("*");
       if (options.mentorId) {
         rulesQuery = rulesQuery.or(`mentor_id.eq.${options.mentorId},mentor_id.is.null`);
@@ -102,7 +100,6 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
         rules = dbRules;
       }
 
-      // Fetch exceptions in range
       const { data: dbExceptions } = await supabase
         .from("availability_exceptions")
         .select("*")
@@ -112,7 +109,6 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
         exceptions = dbExceptions;
       }
 
-      // Fetch existing bookings in range (excluding cancelled or expired pending_payment)
       const { data: dbBookings } = await supabase
         .from("bookings")
         .select("starts_at, ends_at, status, expires_at")
@@ -130,20 +126,17 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
     }
   }
 
-  const stepMinutes = settings.sessionDurationMinutes + settings.bufferMinutes; // 30 mins
+  const stepMinutes = settings.sessionDurationMinutes + settings.bufferMinutes;
   const daySlotsMap = new Map<string, TimeSlot[]>();
 
-  // Iterate over each day in requested window
   for (let i = 0; i < daysToFetch; i++) {
     const targetDay = new Date(now.getTime() + i * 24 * 60 * 60 * 1000);
     const dayIso = targetDay.toISOString().slice(0, 10);
-    const weekday = targetDay.getUTCDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+    const weekday = targetDay.getUTCDay();
 
-    // Check if entire day is unavailable exception
     const fullDayException = exceptions.find((ex) => ex.date === dayIso && ex.is_unavailable && !ex.start_time);
     if (fullDayException) continue;
 
-    // Find rules for this weekday
     const dayRules = rules.filter((r) => r.weekday === weekday);
     if (dayRules.length === 0) continue;
 
@@ -159,20 +152,19 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
       while (currentSlotStart.getTime() + settings.sessionDurationMinutes * 60 * 1000 <= ruleEnd.getTime()) {
         const currentSlotEnd = new Date(currentSlotStart.getTime() + settings.sessionDurationMinutes * 60 * 1000);
 
-        // Verify minimum notice and maximum advance
         if (currentSlotStart >= minNoticeDate && currentSlotStart <= maxAdvanceDate) {
-          // Check collision with existing bookings
+
           const hasCollision = existingBookings.some((b) => {
             const bStart = new Date(b.starts_at).getTime();
             const bEnd = new Date(b.ends_at).getTime();
             const sStart = currentSlotStart.getTime();
             const sEnd = currentSlotEnd.getTime();
-            // Overlap check [sStart, sEnd) with [bStart, bEnd)
+
             return sStart < bEnd && sEnd > bStart;
           });
 
           if (!hasCollision) {
-            // Format slot in visitor timezone
+
             const timeSlot = formatSlotForTimezone(currentSlotStart, currentSlotEnd, visitorTimezone);
 
             const dayGroupKey = timeSlot.localDateIso;
@@ -183,13 +175,11 @@ export async function getAvailableSlots(options: GenerateSlotsOptions = {}): Pro
           }
         }
 
-        // Advance by duration + buffer (30 minutes)
         currentSlotStart = new Date(currentSlotStart.getTime() + stepMinutes * 60 * 1000);
       }
     }
   }
 
-  // Format into DaySlots array sorted by date
   const result: DaySlots[] = Array.from(daySlotsMap.entries())
     .map(([dateIso, slots]) => ({
       dateIso,
@@ -248,7 +238,7 @@ export function formatSlotForTimezone(startUtc: Date, endUtc: Date, timezone: st
       timezoneShort: shortTz,
     };
   } catch {
-    // Fallback if timezone is invalid
+
     return {
       startsAtUtc: startUtc.toISOString(),
       endsAtUtc: endUtc.toISOString(),
@@ -262,9 +252,6 @@ export function formatSlotForTimezone(startUtc: Date, endUtc: Date, timezone: st
   }
 }
 
-/**
- * Find next available slots after a collision or chosen time
- */
 export async function getNextAvailableSlots(
   afterUtc: string,
   count: number = 3,

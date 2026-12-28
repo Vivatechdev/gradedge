@@ -39,7 +39,6 @@ const DEFAULT_SIZES: Record<PhotoAspectRatio, string> = {
   "full": "(max-width: 768px) 100vw, 600px",
 };
 
-// Subtle warm-grey placeholder blur data URL
 const WARM_BLUR_DATA_URL =
   "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23E4DFD5'/%3E%3C/svg%3E";
 
@@ -94,7 +93,7 @@ export function Photo({
             )}
           </>
         ) : (
-          /* Neutral flat warm-grey frame fallback (#E4DFD5) with editorial placeholder caption */
+
           <div
             className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#E4DFD5] border border-tone-rule/80 select-none"
             role="img"
@@ -129,9 +128,6 @@ export function Photo({
   );
 }
 
-/**
- * PhotoFrame: Editorial variant with a subtle gold offset rule behind the image
- */
 export function PhotoFrame({
   children,
   className,
@@ -143,7 +139,7 @@ export function PhotoFrame({
 }) {
   return (
     <div className={cn("relative", className)}>
-      {/* Decorative gold rule offset behind */}
+
       <div
         className="absolute inset-0 border border-gold/70 rounded-[2px] pointer-events-none"
         style={{
@@ -151,7 +147,7 @@ export function PhotoFrame({
         }}
         aria-hidden="true"
       />
-      {/* Main photo container */}
+
       <div className="relative z-10">{children}</div>
     </div>
   );

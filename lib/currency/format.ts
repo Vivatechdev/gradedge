@@ -5,15 +5,6 @@ import {
   isSupportedCurrency,
 } from "./config";
 
-/**
- * Universal Price Formatter
- * Formats minor units (cents / kobo / pesewas) using Intl.NumberFormat
- *
- * @param amountMinor Integer amount in minor units (e.g. 7500 for $75.00)
- * @param currency ISO currency code (NGN, USD, GBP, EUR, GHS, ZAR, KES; defaults to USD)
- * @param locale Optional IETF BCP 47 language tag
- * @returns Formatted currency string with correct local symbol
- */
 export function formatPrice(
   amountMinor: number,
   currency: string = DEFAULT_CURRENCY,
@@ -25,11 +16,8 @@ export function formatPrice(
   const targetLocale = locale || meta.locale || "en-US";
   const amountMajor = Math.floor(amountMinor) / 100;
 
-  // Determine whether to display fractional cents/kobo
   const hasDecimals = amountMajor % 1 !== 0;
 
-  // Specific canonical symbol formatting where standard Intl.NumberFormat might omit
-  // or abbreviate symbols in certain non-local environments
   if (curr === "NGN") {
     const formattedNum = new Intl.NumberFormat(targetLocale, {
       minimumFractionDigits: hasDecimals ? 2 : 0,

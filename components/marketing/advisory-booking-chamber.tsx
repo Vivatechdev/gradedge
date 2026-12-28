@@ -42,17 +42,14 @@ export function AdvisoryBookingChamber({
   const serviceOptions = getAllServices().map((s) => ({ slug: s.slug, title: s.title }));
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
-  // Timezone selection and detection
   const [timezone, setTimezone] = useState(initialProfile?.timezone || "UTC");
   const [detectedTz, setDetectedTz] = useState("UTC");
 
-  // Availability data
   const [loadingSlots, setLoadingSlots] = useState(true);
   const [daySlots, setDaySlots] = useState<DaySlots[]>([]);
   const [selectedDayIso, setSelectedDayIso] = useState<string>("");
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
 
-  // Step 2 Form details (pre-filled from authenticated profile)
   const [fullName, setFullName] = useState(initialProfile?.fullName || "");
   const [email, setEmail] = useState(initialProfile?.email || "");
   const [studyLevel, setStudyLevel] = useState(initialProfile?.studyLevel || "masters");
@@ -60,7 +57,6 @@ export function AdvisoryBookingChamber({
   const [deadline, setDeadline] = useState("");
   const [message, setMessage] = useState("");
 
-  // Submission, Limit, and Conflict State
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [limitNotice, setLimitNotice] = useState<{ reason: string; message: string } | null>(
@@ -75,7 +71,6 @@ export function AdvisoryBookingChamber({
     manageUrl: string;
   } | null>(null);
 
-  // Detect browser timezone on mount
   useEffect(() => {
     try {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -88,7 +83,6 @@ export function AdvisoryBookingChamber({
     }
   }, []);
 
-  // Fetch available slots whenever timezone changes
   useEffect(() => {
     let active = true;
     setLoadingSlots(true);
@@ -101,7 +95,7 @@ export function AdvisoryBookingChamber({
         if (data.days && Array.isArray(data.days)) {
           setDaySlots(data.days);
           if (data.days.length > 0) {
-            // Default to first day with available slots
+
             const firstWithSlots = data.days.find((d: DaySlots) => d.slots.length > 0) || data.days[0];
             setSelectedDayIso(firstWithSlots.dateIso);
           }
@@ -122,7 +116,6 @@ export function AdvisoryBookingChamber({
 
   const activeDayObj = daySlots.find((d) => d.dateIso === selectedDayIso) || daySlots[0];
 
-  // Submit Booking (Step 2 -> Step 3)
   const handleSubmitBooking = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSlot) {
@@ -163,7 +156,7 @@ export function AdvisoryBookingChamber({
       }
 
       if (res.status === 409) {
-        // Double-booking collision handled gracefully
+
         setErrorMessage(data.error || "Someone just took that time. Here are the next ones.");
         if (data.nextSlots && Array.isArray(data.nextSlots)) {
           setConflictSlots(data.nextSlots);
@@ -196,7 +189,7 @@ export function AdvisoryBookingChamber({
 
   return (
     <div className="bg-white border border-[#E4DFD5] rounded-[4px] shadow-sm overflow-hidden">
-      {/* ── STEP HEADER BAR ──────────────────────────────────────────────── */}
+
       <div className="border-b border-[#E4DFD5] px-6 py-4 bg-[#FAF8F4] flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-[10px] uppercase font-sans font-bold tracking-wider text-[#C8963E] block">
@@ -209,7 +202,6 @@ export function AdvisoryBookingChamber({
           </h2>
         </div>
 
-        {/* Calm Step Indicator */}
         <div className="flex items-center gap-2 text-xs font-sans">
           <span
             className={cn(
@@ -246,7 +238,6 @@ export function AdvisoryBookingChamber({
         </div>
       </div>
 
-      {/* ── LIMIT REACHED NOTICE ────────────────────────────────────────── */}
       {limitNotice ? (
         <div className="p-6 sm:p-10 space-y-5 text-center">
           <div className="max-w-lg mx-auto space-y-2">
@@ -283,10 +274,10 @@ export function AdvisoryBookingChamber({
         </div>
       ) : (
         <>
-      {/* ── STEP 1: CHOOSE DAY AND TIME ──────────────────────────────────── */}
+
       {step === 1 && (
         <div className="p-6 sm:p-8 space-y-6">
-          {/* Timezone Selector Banner */}
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px]">
             <div className="space-y-0.5">
               <span className="text-xs font-semibold text-tone-heading block">
@@ -316,7 +307,6 @@ export function AdvisoryBookingChamber({
             </div>
           </div>
 
-          {/* Loading State */}
           {loadingSlots ? (
             <div className="py-16 text-center space-y-3">
               <div className="w-6 h-6 border-2 border-gold border-t-transparent rounded-full animate-spin mx-auto" />
@@ -333,7 +323,7 @@ export function AdvisoryBookingChamber({
             </div>
           ) : (
             <div className="space-y-6">
-              {/* Day Selector Row */}
+
               <div className="space-y-2">
                 <span className="text-xs font-semibold text-tone-heading block uppercase tracking-wider">
                   Select Consultation Day
@@ -377,7 +367,6 @@ export function AdvisoryBookingChamber({
                 </div>
               </div>
 
-              {/* Time Slots for Selected Day */}
               <div className="space-y-2 pt-2 border-t border-[#E4DFD5]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-tone-heading block uppercase tracking-wider">
@@ -419,7 +408,6 @@ export function AdvisoryBookingChamber({
                 )}
               </div>
 
-              {/* Proceed to Step 2 */}
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E4DFD5]">
                 <div className="text-xs text-tone-muted font-sans text-center sm:text-left">
                   {selectedSlot ? (
@@ -446,10 +434,9 @@ export function AdvisoryBookingChamber({
         </div>
       )}
 
-      {/* ── STEP 2: DETAILS and TOPIC FOCUS ────────────────────────────────── */}
       {step === 2 && (
         <form onSubmit={handleSubmitBooking} className="p-6 sm:p-8 space-y-6">
-          {/* Slot Summary Pill */}
+
           <div className="p-3.5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] flex items-center justify-between">
             <div className="text-xs font-sans">
               <span className="text-tone-muted block text-[10px] uppercase font-bold text-gold">
@@ -468,7 +455,6 @@ export function AdvisoryBookingChamber({
             </button>
           </div>
 
-          {/* Conflict Error Notice (Graceful Exclusion Handling) */}
           {errorMessage && (
             <div
               role="alert"
@@ -499,7 +485,6 @@ export function AdvisoryBookingChamber({
             </div>
           )}
 
-          {/* Profile Fields (Pre-filled from account, editable) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1 text-left">
               <label htmlFor="full_name" className="text-xs font-medium text-tone-heading block">
@@ -596,12 +581,10 @@ export function AdvisoryBookingChamber({
             />
           </div>
 
-          {/* Academic Integrity and Free Notice */}
           <div className="p-3.5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] text-[11px] text-tone-muted font-sans leading-relaxed">
             <strong>Honest Advisory Policy:</strong> This 20-minute call is free with zero obligation. We evaluate your methodology and tell you honestly whether we have the right specialist. We do not write thesis chapters for students.
           </div>
 
-          {/* Action Buttons */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#E4DFD5]">
             <button
               type="button"
@@ -622,7 +605,6 @@ export function AdvisoryBookingChamber({
         </form>
       )}
 
-      {/* ── STEP 3: CONFIRMATION and CALENDAR ──────────────────────────────── */}
       {step === 3 && confirmedBooking && (
         <div className="p-6 sm:p-10 space-y-6 text-center">
           <div className="w-12 h-12 bg-forest/10 text-forest border border-forest/30 rounded-full flex items-center justify-center mx-auto">
@@ -638,7 +620,6 @@ export function AdvisoryBookingChamber({
             </p>
           </div>
 
-          {/* Booking Card Details */}
           <div className="max-w-md mx-auto p-5 bg-[#FAF8F4] border border-[#E4DFD5] rounded-[4px] text-left space-y-3 font-sans">
             <div>
               <span className="text-[10px] uppercase font-bold text-gold block">Appointment Time</span>
@@ -671,7 +652,6 @@ export function AdvisoryBookingChamber({
             </div>
           </div>
 
-          {/* What to bring */}
           <div className="max-w-lg mx-auto text-left p-4 border border-[#E4DFD5] rounded-[4px] space-y-2 font-sans text-xs text-tone-muted">
             <span className="font-semibold text-tone-heading block">How to prepare for the call:</span>
             <ul className="list-disc pl-4 space-y-1">

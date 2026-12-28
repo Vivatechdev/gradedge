@@ -14,13 +14,10 @@ export interface CronRunResult {
   error?: string;
 }
 
-/**
- * Validates request authorization using CRON_SECRET or Vercel cron headers.
- */
 export function verifyCronAuth(request: NextRequest): boolean {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
-    // Fail closed: CRON_SECRET must be configured
+
     return false;
   }
 
@@ -28,15 +25,12 @@ export function verifyCronAuth(request: NextRequest): boolean {
   return authHeader === `Bearer ${cronSecret}`;
 }
 
-/**
- * Executes a cron task with error boundary, execution timing, and persistent run logging to cron_runs.
- */
 export async function executeCronJob(
   jobName: string,
   request: NextRequest,
   taskFn: () => Promise<Record<string, any>>
 ): Promise<NextResponse> {
-  // 1. Authorization check
+
   if (!verifyCronAuth(request)) {
     return NextResponse.json({ error: "Unauthorized cron invocation" }, { status: 401 });
   }
@@ -47,7 +41,6 @@ export async function executeCronJob(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
   );
 
-  // 2. Initial log insertion
   if (isDbAvailable) {
     try {
       const supabase = createServiceRoleClient();
@@ -67,11 +60,10 @@ export async function executeCronJob(
   }
 
   try {
-    // 3. Execute the idempotent job
+
     const details = await taskFn();
     const durationMs = Date.now() - startTime;
 
-    // 4. Update log to success
     if (isDbAvailable && logId) {
       try {
         const supabase = createServiceRoleClient();

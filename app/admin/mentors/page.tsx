@@ -18,7 +18,6 @@ export default function AdminMentorsPage() {
   const pageSize = 25;
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Selected mentor modal for probation / pause / offboard
   const [editingMentor, setEditingMentor] = useState<any>(null);
   const [probationNotes, setProbationNotes] = useState("");
   const [actionReason, setActionReason] = useState("");
@@ -103,7 +102,6 @@ export default function AdminMentorsPage() {
           </div>
         )}
 
-        {/* Filters */}
         <div className="p-4 bg-white border border-tone-rule rounded-[2px] grid grid-cols-1 sm:grid-cols-4 gap-3">
           <input
             type="text"
@@ -152,7 +150,6 @@ export default function AdminMentorsPage() {
           />
         </div>
 
-        {/* Table */}
         <div className="bg-white border border-tone-rule rounded-[2px] overflow-x-auto">
           {loading ? (
             <div className="p-6 text-sm text-tone-muted">Loading mentors...</div>
@@ -223,7 +220,6 @@ export default function AdminMentorsPage() {
           )}
         </div>
 
-        {/* Pagination */}
         <div className="flex items-center justify-between text-sm text-tone-muted">
           <span>
             Page {page} ({total} total mentors)
@@ -250,7 +246,6 @@ export default function AdminMentorsPage() {
           </div>
         </div>
 
-        {/* Manage Probation / Pause / Offboard Panel */}
         {editingMentor && (
           <div className="p-6 bg-paper border border-gold rounded-[2px] space-y-4">
             <div className="flex items-center justify-between">

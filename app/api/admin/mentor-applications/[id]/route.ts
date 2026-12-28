@@ -60,7 +60,6 @@ export async function GET(
       .order("attempted_at", { ascending: false }),
   ]);
 
-  // Generate 1-hour signed URLs for private documents
   const docsWithUrls = await Promise.all(
     (documents || []).map(async (d: any) => {
       const { data: signed } = await adminSb.storage

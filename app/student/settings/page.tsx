@@ -66,7 +66,6 @@ function SettingsContent() {
   const [savingPrefs, setSavingPrefs] = useState(false);
   const [downloadingData, setDownloadingData] = useState(false);
 
-  // Profile Form State
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [institution, setInstitution] = useState("");
@@ -75,7 +74,6 @@ function SettingsContent() {
   const [timezone, setTimezone] = useState("UTC");
   const [phone, setPhone] = useState("");
 
-  // Notification Preferences State
   const [prefs, setPrefs] = useState({
     email_sessions: true,
     email_messages: true,
@@ -83,12 +81,10 @@ function SettingsContent() {
     marketing: false,
   });
 
-  // Password State
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
-  // Delete Account Modal State
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
   const [deleteReason, setDeleteReason] = useState("");
@@ -316,7 +312,7 @@ function SettingsContent() {
       }}
     >
       <div className="space-y-6 max-w-4xl">
-        {/* Header */}
+
         <div className="border-b border-tone-rule pb-4 space-y-1">
           <span className="type-micro text-gold">Researcher Profile</span>
           <h1 className="font-serif text-2xl font-medium text-tone-heading">
@@ -327,7 +323,6 @@ function SettingsContent() {
           </p>
         </div>
 
-        {/* Tab Navigation */}
         <div className="flex border-b border-tone-rule gap-1">
           <button
             type="button"
@@ -384,7 +379,7 @@ function SettingsContent() {
           </div>
         ) : (
           <>
-            {/* TAB 1: PROFILE */}
+
             {activeTab === "profile" && (
               <form onSubmit={handleSaveProfile} className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-6">
                 <div>
@@ -474,7 +469,6 @@ function SettingsContent() {
               </form>
             )}
 
-            {/* TAB 2: SECURITY and PASSWORD */}
             {activeTab === "security" && (
               <form onSubmit={handleUpdatePassword} className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-6">
                 <div>
@@ -526,7 +520,6 @@ function SettingsContent() {
               </form>
             )}
 
-            {/* TAB 3: NOTIFICATIONS */}
             {activeTab === "notifications" && (
               <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-6">
                 <div>
@@ -622,10 +615,9 @@ function SettingsContent() {
               </div>
             )}
 
-            {/* TAB 4: DATA and PRIVACY */}
             {activeTab === "data" && (
               <div className="space-y-6">
-                {/* Download Data Card */}
+
                 <div className="bg-white border border-tone-rule rounded-[2px] p-6 space-y-4">
                   <div className="flex items-start gap-3">
                     <div className="p-2 bg-paper-light border border-tone-rule rounded-[2px] text-navy">
@@ -654,7 +646,6 @@ function SettingsContent() {
                   </div>
                 </div>
 
-                {/* Delete Account Card */}
                 <div className="bg-white border border-error/30 rounded-[2px] p-6 space-y-4">
                   <div className="flex items-start gap-3">
                     <div className="p-2 bg-error/10 border border-error/20 rounded-[2px] text-error">
@@ -697,7 +688,6 @@ function SettingsContent() {
         )}
       </div>
 
-      {/* Delete Confirmation Modal */}
       <Modal
         isOpen={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
