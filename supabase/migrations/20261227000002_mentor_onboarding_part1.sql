@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.mentor_applications (
   institution text NOT NULL DEFAULT '',
   institution_country text NOT NULL DEFAULT '',
   degree_year integer,
-  current_role text NOT NULL DEFAULT '',
+  "current_role" text NOT NULL DEFAULT '',
   employer text NOT NULL DEFAULT '',
   profile_links jsonb NOT NULL DEFAULT '[]'::jsonb,
   disciplines text[] NOT NULL DEFAULT '{}',
