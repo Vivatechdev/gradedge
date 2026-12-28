@@ -1,17 +1,91 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { PageBreadcrumb, PageHero } from "@/components/marketing/page-components";
 import { AdvisoryBookingChamber } from "@/components/marketing/advisory-booking-chamber";
-import { ShieldCheck, CalendarCheck, Clock, Award } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { isProfileComplete } from "@/lib/auth/server";
+import { isVerifiedUser } from "@/lib/auth/redirects";
+import { ShieldCheck, CalendarCheck, Award } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Book a Free 20-Minute Advisory Consultation — GradEdge",
   description:
-    "Schedule a confidential 20-minute call with an academic advisor. We discuss your dissertation status, bottlenecks, and mentor availability.",
+    "Schedule a confidential 20-minute call with an academic advisor. Create a free account first, then pick a time.",
   path: "/book",
 });
 
-export default function BookConsultationPage() {
+export default async function BookConsultationPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/register?next=/book&reason=book");
+  }
+
+  if (!isVerifiedUser(user)) {
+    const emailParam = user.email ? `email=${encodeURIComponent(user.email)}&` : "";
+    redirect(`/verify-email?${emailParam}next=/book`);
+  }
+
+  const adminSupabase = createServiceRoleClient();
+  const { data: profile } = await adminSupabase
+    .from("profiles")
+    .select("role, full_name, email, study_level, field_of_study, institution, timezone, terms_accepted_at, profile_completed_at")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profile?.role === "student" && !isProfileComplete(profile)) {
+    redirect("/complete-profile?returnTo=/book");
+  }
+
+  // Check free consultation limits (supports optional max_free_calls override column if migrated)
+  const now = new Date();
+  let maxFreeCalls = 2;
+  const { data: limitRow } = await adminSupabase
+    .from("profiles")
+    .select("max_free_calls")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (typeof (limitRow as any)?.max_free_calls === "number") {
+    maxFreeCalls = (limitRow as any).max_free_calls;
+  }
+  const { data: existingFreeBookings } = await adminSupabase
+    .from("bookings")
+    .select("id, status, starts_at")
+    .eq("student_id", user.id)
+    .eq("session_type", "consultation")
+    .neq("status", "cancelled");
+
+  const activeConsultations = existingFreeBookings ?? [];
+  const hasUpcoming = activeConsultations.some(
+    (b: any) => b.status === "confirmed" && new Date(b.starts_at) > now
+  );
+
+  let limitReached: { reason: "upcoming" | "total"; message: string } | null = null;
+  if (hasUpcoming) {
+    limitReached = {
+      reason: "upcoming",
+      message:
+        "You already have an upcoming free call scheduled. You can manage it in your sessions or book a paid session instead.",
+    };
+  } else if (activeConsultations.length >= maxFreeCalls) {
+    limitReached = {
+      reason: "total",
+      message:
+        "You have reached your free consultation limit. Book a paid session or send a support request for further assistance.",
+    };
+  }
+
+  const validStudyLevels = ["undergraduate", "masters", "phd", "researcher", "other"];
+  const rawLevel = (profile?.study_level || "").toLowerCase();
+  const studyLevel = validStudyLevels.includes(rawLevel) ? rawLevel : "masters";
+
   const expectations = [
     {
       title: "We discuss your current milestone",
@@ -37,13 +111,21 @@ export default function BookConsultationPage() {
       <PageHero
         sectionLabel="Initial Advisory"
         headline="Book a free 20-minute consultation."
-        standfirst="Tell us about your project. We will evaluate your methodology and tell you honestly whether we can help."
+        standfirst="Create a free account first, then pick a time. We will evaluate your methodology and tell you honestly whether we can help."
       />
 
       <div className="site-container py-12 md:py-16 max-w-4xl space-y-12">
         {/* Interactive Advisory Booking Chamber */}
         <section>
-          <AdvisoryBookingChamber />
+          <AdvisoryBookingChamber
+            initialProfile={{
+              fullName: profile?.full_name || user.user_metadata?.full_name || "",
+              email: profile?.email || user.email || "",
+              studyLevel,
+              timezone: profile?.timezone || "UTC",
+            }}
+            limitReached={limitReached}
+          />
         </section>
 
         {/* What to expect */}

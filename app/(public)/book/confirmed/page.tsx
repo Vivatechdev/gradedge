@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
 import { PageBreadcrumb } from "@/components/marketing/page-components";
 import { Button } from "@/components/ui/button";
+import { Checklist } from "@/components/ui/checklist";
 
 export const metadata: Metadata = buildMetadata({
   title: "Consultation Call Confirmed",
@@ -35,20 +36,14 @@ export default function BookingConfirmedPage() {
           <h2 className="font-serif text-base text-tone-heading font-semibold border-b border-tone-rule pb-2">
             How to prepare for your 20-minute call
           </h2>
-          <ul className="space-y-2 text-xs text-tone-muted leading-relaxed">
-            <li className="flex items-start gap-2">
-              <span className="text-gold font-bold">&check;</span>
-              <span>Have your working thesis or dissertation title ready.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gold font-bold">&check;</span>
-              <span>Identify your primary bottleneck (e.g., proposal revision, data analysis, literature review).</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gold font-bold">&check;</span>
-              <span>Know your degree deadline and any upcoming committee defense dates.</span>
-            </li>
-          </ul>
+          <Checklist
+            items={[
+              "Have your working thesis or dissertation title ready.",
+              "Identify your primary bottleneck (e.g., proposal revision, data analysis, literature review).",
+              "Know your degree deadline and any upcoming committee defense dates.",
+            ]}
+            className="space-y-2 text-xs text-tone-muted leading-relaxed"
+          />
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 pt-4">

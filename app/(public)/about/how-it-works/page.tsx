@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
           <SectionLabel number={1} label="Before you book" />
           <h2 className="type-h2 text-tone-heading">Initial assessment</h2>
           <p className="type-body text-tone-body leading-relaxed">
-            Browse our services and subject areas to find the support you need. If you are not sure, book a free twenty-minute call. We will ask you about your level, your topic, and where you are stuck. We do not need a full brief for that first call.
+            Browse our services and subject areas to find the support you need. Create a free account first, then pick a time for a free twenty-minute call. We will ask you about your level, your topic, and where you are stuck. We do not need a full brief for that first call.
           </p>
         </section>
 

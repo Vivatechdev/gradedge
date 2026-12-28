@@ -366,7 +366,7 @@ export default function BookPaidSessionPage() {
                 {isSubmitting
                   ? "Holding Slot..."
                   : selectedSlot
-                  ? `Reserve ${selectedSlot.localDate.split(",")[0]} at ${selectedSlot.localTime} &rarr;`
+                  ? `Reserve ${selectedSlot.localDate.split(",")[0]} at ${selectedSlot.localTime} →`
                   : "Select a slot above"}
               </button>
             </div>

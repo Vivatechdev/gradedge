@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { ResendVerificationSchema } from "@/lib/validators";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/server";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 import { sendVerificationEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
 
     const adminSupabase = createServiceRoleClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
+    const safeNext = sanitizeNextPath(json.next, "/student");
 
     const { data: linkData, error } = await adminSupabase.auth.admin.generateLink({
       type: "magiclink",
@@ -47,7 +49,7 @@ export async function POST(request: Request) {
     } else if (linkData?.properties?.hashed_token && !linkData.user?.email_confirmed_at) {
       const verificationUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
         linkData.properties.hashed_token
-      )}&type=magiclink&next=/student`;
+      )}&type=magiclink&next=${encodeURIComponent(safeNext)}`;
 
       const userName =
         (linkData.user?.user_metadata?.full_name as string) || "Researcher";

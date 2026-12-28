@@ -8,6 +8,7 @@ import {
   CtaStrip,
 } from "@/components/marketing/page-components";
 import { SectionLabel } from "@/components/ui/editorial";
+import { Checklist } from "@/components/ui/checklist";
 
 export const dynamic = "force-dynamic";
 
@@ -269,14 +270,12 @@ export default async function SubjectDetailPage({
               <h3 className="font-serif text-lg text-tone-heading font-semibold">
                 Supported Methodologies
               </h3>
-              <ul className="space-y-2">
-                {methodology.methods.map((m, i) => (
-                  <li key={i} className="text-sm text-tone-muted flex items-start gap-2">
-                    <span className="text-gold font-bold">&check;</span>
-                    <span>{m}</span>
-                  </li>
-                ))}
-              </ul>
+              <Checklist
+                items={methodology.methods}
+                className="space-y-2"
+                itemClassName="text-sm text-tone-muted"
+                markerClassName="mt-[7px]"
+              />
             </div>
 
             <div className="space-y-3">

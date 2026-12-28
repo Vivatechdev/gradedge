@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { SiteSearchBar } from "./site-search-bar";
 import { Button } from "@/components/ui/button";
+import { MENTOR_CTA } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { Search, X, ChevronRight } from "lucide-react";
 
@@ -211,6 +212,10 @@ export function PublicHeader({
               </Link>
             )}
 
+            <Button href={MENTOR_CTA.href} variant="secondary" size="sm">
+              {MENTOR_CTA.label}
+            </Button>
+
             <Button href="/booking" variant="accent" size="sm">
               Book a free call
             </Button>
@@ -390,6 +395,11 @@ export function PublicHeader({
                   </div>
                 </div>
               )}
+              <div onClick={() => setMobileMenuOpen(false)} className="pt-1">
+                <Button href={MENTOR_CTA.href} variant="secondary" size="md" className="w-full">
+                  {MENTOR_CTA.label}
+                </Button>
+              </div>
             </section>
           </div>
 

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Logo } from "./logo";
 import { Button } from "@/components/ui/button";
+import { MENTOR_CTA } from "@/lib/nav";
 
 export function PublicFooter() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -173,6 +174,11 @@ export function PublicFooter() {
                 </Link>
               </li>
               <li>
+                <Link href={MENTOR_CTA.href} className="hover:text-white transition-colors">
+                  {MENTOR_CTA.label}
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Our Advisory Team
                 </Link>
@@ -189,6 +195,11 @@ export function PublicFooter() {
               <li>
                 <Link href="/legal/academic-integrity" className="hover:text-white transition-colors">
                   Academic Integrity Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/legal/mentor-code-of-conduct" className="hover:text-white transition-colors">
+                  Mentor Code of Conduct
                 </Link>
               </li>
               <li>

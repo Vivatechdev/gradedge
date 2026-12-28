@@ -33,7 +33,8 @@ export const ConsultationBookingSchema = z.object({
   study_level: z.enum(["undergraduate", "masters", "phd", "researcher", "other"], {
     message: "Please select your study level",
   }),
-  topic_help: z.string().min(3, "Please describe what you need help with"),
+  topic_help: z.string().min(3, "Please select what you are stuck on"),
+  deadline: z.string().max(120).optional(),
   message: z.string().max(1500).optional(),
 });
 

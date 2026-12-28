@@ -15,11 +15,6 @@ export default function AdminServicesListPage() {
     <DashboardShell
       role="admin"
       title="Services and Editorial Catalog"
-      user={{
-        name: "Platform Administrator",
-        email: "freedom.sola@gradedge.internal",
-        institution: "Academic Administration",
-      }}
     >
       <div className="space-y-8 max-w-6xl">
         <div className="border-b border-tone-rule pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

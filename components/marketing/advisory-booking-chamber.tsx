@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { type DaySlots, type TimeSlot } from "@/lib/booking/availability";
+import { getAllServices } from "@/lib/data/services-content";
+import { Check } from "lucide-react";
 
 const ACADEMIC_TIMEZONES = [
   { value: "UTC", label: "UTC (Coordinated Universal Time)" },
@@ -20,11 +22,28 @@ const ACADEMIC_TIMEZONES = [
   { value: "Australia/Sydney", label: "Australian Eastern Time (AEST / AEDT)" },
 ];
 
-export function AdvisoryBookingChamber() {
+export interface BookingChamberProps {
+  initialProfile?: {
+    fullName?: string;
+    email?: string;
+    studyLevel?: string;
+    timezone?: string;
+  };
+  limitReached?: {
+    reason: "upcoming" | "total";
+    message: string;
+  } | null;
+}
+
+export function AdvisoryBookingChamber({
+  initialProfile,
+  limitReached: initialLimitReached = null,
+}: BookingChamberProps) {
+  const serviceOptions = getAllServices().map((s) => ({ slug: s.slug, title: s.title }));
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   // Timezone selection and detection
-  const [timezone, setTimezone] = useState("UTC");
+  const [timezone, setTimezone] = useState(initialProfile?.timezone || "UTC");
   const [detectedTz, setDetectedTz] = useState("UTC");
 
   // Availability data
@@ -33,16 +52,20 @@ export function AdvisoryBookingChamber() {
   const [selectedDayIso, setSelectedDayIso] = useState<string>("");
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
 
-  // Step 2 Form details
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [studyLevel, setStudyLevel] = useState("phd");
-  const [topicHelp, setTopicHelp] = useState("");
+  // Step 2 Form details (pre-filled from authenticated profile)
+  const [fullName, setFullName] = useState(initialProfile?.fullName || "");
+  const [email, setEmail] = useState(initialProfile?.email || "");
+  const [studyLevel, setStudyLevel] = useState(initialProfile?.studyLevel || "masters");
+  const [topicHelp, setTopicHelp] = useState(serviceOptions[0]?.title || "");
+  const [deadline, setDeadline] = useState("");
   const [message, setMessage] = useState("");
 
-  // Submission and Conflict State
+  // Submission, Limit, and Conflict State
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [limitNotice, setLimitNotice] = useState<{ reason: string; message: string } | null>(
+    initialLimitReached
+  );
   const [conflictSlots, setConflictSlots] = useState<TimeSlot[]>([]);
   const [confirmedBooking, setConfirmedBooking] = useState<{
     bookingId: string;
@@ -123,11 +146,21 @@ export function AdvisoryBookingChamber() {
           email,
           study_level: studyLevel,
           topic_help: topicHelp,
+          deadline: deadline || undefined,
           message: message || undefined,
         }),
       });
 
       const data = await res.json();
+
+      if (res.status === 409 && (data.code === "UPCOMING_LIMIT_REACHED" || data.code === "TOTAL_LIMIT_REACHED")) {
+        setLimitNotice({
+          reason: data.code === "UPCOMING_LIMIT_REACHED" ? "upcoming" : "total",
+          message: data.error,
+        });
+        setIsSubmitting(false);
+        return;
+      }
 
       if (res.status === 409) {
         // Double-booking collision handled gracefully
@@ -213,6 +246,43 @@ export function AdvisoryBookingChamber() {
         </div>
       </div>
 
+      {/* ── LIMIT REACHED NOTICE ────────────────────────────────────────── */}
+      {limitNotice ? (
+        <div className="p-6 sm:p-10 space-y-5 text-center">
+          <div className="max-w-lg mx-auto space-y-2">
+            <span className="type-micro text-gold uppercase tracking-wider">Free Call Limit Reached</span>
+            <h3 className="font-serif text-xl sm:text-2xl font-medium text-tone-heading">
+              {limitNotice.reason === "upcoming"
+                ? "You already have an upcoming free consultation"
+                : "Free consultation allowance reached"}
+            </h3>
+            <p className="text-xs sm:text-sm text-tone-muted leading-relaxed">
+              {limitNotice.message}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              href="/student/book-session"
+              className="px-5 py-2.5 bg-gold text-navy font-semibold text-xs sm:text-sm rounded-[4px] hover:bg-gold/90 transition-colors"
+            >
+              Book a paid session
+            </Link>
+            <Link
+              href="/student/support-request"
+              className="px-5 py-2.5 bg-white border border-[#E4DFD5] text-navy font-semibold text-xs sm:text-sm rounded-[4px] hover:bg-paper transition-colors"
+            >
+              Send a support request
+            </Link>
+            <Link
+              href="/student/sessions"
+              className="px-5 py-2.5 text-xs text-tone-muted hover:text-navy underline"
+            >
+              View my sessions
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
       {/* ── STEP 1: CHOOSE DAY AND TIME ──────────────────────────────────── */}
       {step === 1 && (
         <div className="p-6 sm:p-8 space-y-6">
@@ -429,7 +499,7 @@ export function AdvisoryBookingChamber() {
             </div>
           )}
 
-          {/* Intake Fields */}
+          {/* Profile Fields (Pre-filled from account, editable) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1 text-left">
               <label htmlFor="full_name" className="text-xs font-medium text-tone-heading block">
@@ -441,14 +511,13 @@ export function AdvisoryBookingChamber() {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Dr. / Prof. / Candidate Name"
                 className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
               />
             </div>
 
             <div className="space-y-1 text-left">
               <label htmlFor="email" className="text-xs font-medium text-tone-heading block">
-                Academic or primary email *
+                Account email *
               </label>
               <input
                 id="email"
@@ -456,55 +525,73 @@ export function AdvisoryBookingChamber() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="scholar@university.edu"
+                className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1 text-left">
+              <label htmlFor="study_level" className="text-xs font-medium text-tone-heading block">
+                Study level *
+              </label>
+              <select
+                id="study_level"
+                value={studyLevel}
+                onChange={(e) => setStudyLevel(e.target.value)}
+                className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
+              >
+                <option value="phd">PhD / Doctoral Candidate</option>
+                <option value="masters">Master&apos;s by Research</option>
+                <option value="undergraduate">Honours / Senior Undergraduate</option>
+                <option value="researcher">Postdoctoral Researcher / Faculty</option>
+                <option value="other">Independent Scholar / Other</option>
+              </select>
+            </div>
+
+            <div className="space-y-1 text-left">
+              <label htmlFor="deadline" className="text-xs font-medium text-tone-heading block">
+                Deadline (optional)
+              </label>
+              <input
+                id="deadline"
+                type="date"
+                value={deadline}
+                onChange={(e) => setDeadline(e.target.value)}
                 className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
               />
             </div>
           </div>
 
           <div className="space-y-1 text-left">
-            <label htmlFor="study_level" className="text-xs font-medium text-tone-heading block">
-              Current study or career level *
+            <label htmlFor="topic_help" className="text-xs font-medium text-tone-heading block">
+              What are you stuck on? *
             </label>
             <select
-              id="study_level"
-              value={studyLevel}
-              onChange={(e) => setStudyLevel(e.target.value)}
+              id="topic_help"
+              required
+              value={topicHelp}
+              onChange={(e) => setTopicHelp(e.target.value)}
               className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
             >
-              <option value="phd">PhD / Doctoral Candidate</option>
-              <option value="masters">Master&apos;s by Research</option>
-              <option value="undergraduate">Honours / Senior Undergraduate</option>
-              <option value="researcher">Postdoctoral Researcher / Faculty</option>
-              <option value="other">Independent Scholar / Other</option>
+              {serviceOptions.map((svc) => (
+                <option key={svc.slug} value={svc.title}>
+                  {svc.title}
+                </option>
+              ))}
             </select>
           </div>
 
           <div className="space-y-1 text-left">
-            <label htmlFor="topic_help" className="text-xs font-medium text-tone-heading block">
-              What do you need help with? *
-            </label>
-            <input
-              id="topic_help"
-              type="text"
-              required
-              value={topicHelp}
-              onChange={(e) => setTopicHelp(e.target.value)}
-              placeholder="e.g. Chapter 3 methodology alignment, SEM syntax audit, defense preparation"
-              className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
-            />
-          </div>
-
-          <div className="space-y-1 text-left">
             <label htmlFor="message" className="text-xs font-medium text-tone-heading block">
-              Optional background or committee context
+              Short message (optional)
             </label>
             <textarea
               id="message"
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about software (R, SPSS, Python, Stata), upcoming committee reviews, or specific blockers..."
+              placeholder="Briefly describe your bottleneck, software, or upcoming milestone..."
               className="w-full border border-[#E4DFD5] bg-paper px-3 py-2 text-xs sm:text-sm rounded-[4px] focus:outline-none focus:ring-1 focus:ring-gold font-sans"
             />
           </div>
@@ -529,7 +616,7 @@ export function AdvisoryBookingChamber() {
               disabled={isSubmitting}
               className="w-full sm:w-auto px-8 py-2.5 bg-gold text-navy font-semibold text-xs sm:text-sm rounded-[4px] transition-colors hover:bg-gold/90 disabled:opacity-50 cursor-pointer shadow-xs"
             >
-              {isSubmitting ? "Confirming Consultation..." : "Confirm Free Consultation &rarr;"}
+              {isSubmitting ? "Confirming Consultation..." : "Confirm Free Consultation →"}
             </button>
           </div>
         </form>
@@ -538,8 +625,8 @@ export function AdvisoryBookingChamber() {
       {/* ── STEP 3: CONFIRMATION and CALENDAR ──────────────────────────────── */}
       {step === 3 && confirmedBooking && (
         <div className="p-6 sm:p-10 space-y-6 text-center">
-          <div className="w-12 h-12 bg-forest/10 text-forest border border-forest/30 rounded-full flex items-center justify-center mx-auto text-xl font-bold">
-            &check;
+          <div className="w-12 h-12 bg-forest/10 text-forest border border-forest/30 rounded-full flex items-center justify-center mx-auto">
+            <Check className="w-6 h-6" />
           </div>
 
           <div className="space-y-1.5 max-w-lg mx-auto">
@@ -609,6 +696,8 @@ export function AdvisoryBookingChamber() {
             </Link>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

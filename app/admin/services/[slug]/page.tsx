@@ -66,7 +66,7 @@ export default function AdminServiceEditorPage({
 
         {saveSuccess && (
           <div className="p-3 bg-cream border border-gold/40 text-tone-heading text-xs rounded-[2px] flex items-center justify-between">
-            <span>✓ Service content updated successfully in editorial database.</span>
+            <span>Service content updated successfully in editorial database.</span>
             <span className="text-[10px] text-tone-muted">Changes reflected across static routes on revalidation.</span>
           </div>
         )}

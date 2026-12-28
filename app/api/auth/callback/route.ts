@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { isProfileComplete } from "@/lib/auth/server";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -15,7 +16,7 @@ export async function GET(request: NextRequest) {
     | "email_change"
     | null;
   const next = searchParams.get("next");
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || origin || "https://getgradedge.com";
+  const baseUrl = origin || process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
 
   let authenticatedUser: any = null;
   const supabase = await createClient();
@@ -109,22 +110,22 @@ export async function GET(request: NextRequest) {
 
       // Check if profile has all required fields: study level, field of study, institution, terms_accepted_at
       const profileCompleted = isProfileComplete(existingProfile);
+      const safeNext = sanitizeNextPath(next, "/student");
 
       // If student and profile is incomplete, redirect to /complete-profile
       if (userRole === "student" && !profileCompleted) {
-        const targetNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/student";
-        return NextResponse.redirect(`${baseUrl}/complete-profile?returnTo=${encodeURIComponent(targetNext)}`);
+        return NextResponse.redirect(`${baseUrl}/complete-profile?returnTo=${encodeURIComponent(safeNext)}`);
       }
 
-      // If explicit 'next' parameter is provided (e.g. for /reset-password or same-role destination)
-      if (next && next.startsWith("/") && !next.startsWith("//")) {
+      // If explicit 'next' parameter is provided (e.g. for /reset-password, /book, or same-role destination)
+      if (next && safeNext !== "/student") {
         const allowNext =
-          next.startsWith("/reset-password") ||
-          (userRole === "admin" && next.startsWith("/admin")) ||
-          (userRole === "mentor" && next.startsWith("/mentor")) ||
-          (userRole === "student" && !next.startsWith("/admin") && !next.startsWith("/mentor"));
+          safeNext.startsWith("/reset-password") ||
+          (userRole === "admin" && safeNext.startsWith("/admin")) ||
+          (userRole === "mentor" && safeNext.startsWith("/mentor")) ||
+          (userRole === "student" && !safeNext.startsWith("/admin") && !safeNext.startsWith("/mentor"));
         if (allowNext) {
-          return NextResponse.redirect(`${baseUrl}${next}`);
+          return NextResponse.redirect(`${baseUrl}${safeNext}`);
         }
       }
 

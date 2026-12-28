@@ -60,6 +60,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}>
       <head>
+        <meta charSet="utf-8" />
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
           <script
             defer

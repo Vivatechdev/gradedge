@@ -1,14 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { PasswordStrengthMeter } from "@/components/auth/password-strength-meter";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawNext = searchParams.get("next") || searchParams.get("returnTo");
+  const nextPath = sanitizeNextPath(rawNext, "");
+  const reason = searchParams.get("reason");
+  const isBookingRedirect = reason === "book" || nextPath === "/book";
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -110,6 +116,7 @@ export default function RegisterPage() {
           terms_accepted: termsAccepted,
           terms_version: "1.0",
           marketing_opt_in: marketingOptIn,
+          next: nextPath || "/student",
         }),
       });
 
@@ -130,6 +137,15 @@ export default function RegisterPage() {
 
   return (
     <AuthShell title="Create your account" activeTab="register">
+      {isBookingRedirect && (
+        <div
+          role="status"
+          className="mb-5 p-3.5 bg-[#FAF8F4] border border-gold/50 border-l-2 border-l-gold rounded-[4px] text-xs font-sans text-tone-heading leading-relaxed"
+        >
+          Create a free account to book your call. It takes a minute, and you will go straight to the calendar.
+        </div>
+      )}
+
       {errorMessage && (
         <div
           role="alert"
@@ -140,7 +156,7 @@ export default function RegisterPage() {
       )}
 
       {/* Official Google Button */}
-      <GoogleSignInButton label="Continue with Google" />
+      <GoogleSignInButton label="Continue with Google" returnTo={nextPath || undefined} />
 
       {/* Divider */}
       <div className="my-6 flex items-center gap-3">
@@ -500,13 +516,27 @@ export default function RegisterPage() {
         <div className="pt-4 border-t border-tone-rule text-center text-xs font-sans text-tone-muted">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={nextPath ? `/login?returnTo=${encodeURIComponent(nextPath)}` : "/login"}
             className="text-navy hover:text-gold transition-colors underline font-medium"
           >
-            Sign in
+            Log in
           </Link>
         </div>
       </form>
     </AuthShell>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <AuthShell title="Create your account" activeTab="register">
+          <div className="py-12 text-center text-xs font-sans text-tone-muted">Loading registration form...</div>
+        </AuthShell>
+      }
+    >
+      <RegisterForm />
+    </Suspense>
   );
 }

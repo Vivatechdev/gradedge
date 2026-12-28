@@ -5,11 +5,15 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo") || "";
+  const returnTo = sanitizeNextPath(
+    searchParams.get("returnTo") || searchParams.get("next"),
+    ""
+  );
   const reason = searchParams.get("reason");
   const messageParam = searchParams.get("message");
 
@@ -213,13 +217,17 @@ function LoginForm() {
       </div>
 
       {/* Google OAuth Button */}
-      <GoogleSignInButton returnTo={returnTo} />
+      <GoogleSignInButton returnTo={returnTo || undefined} />
 
       {/* Register link */}
       <div className="mt-6 pt-4 border-t border-tone-rule text-center text-xs font-sans text-tone-muted">
         Don&apos;t have an account?{" "}
         <Link
-          href="/register"
+          href={
+            returnTo
+              ? `/register?next=${encodeURIComponent(returnTo)}${returnTo === "/book" ? "&reason=book" : ""}`
+              : "/register"
+          }
           className="text-navy hover:text-gold transition-colors underline font-medium"
         >
           Register

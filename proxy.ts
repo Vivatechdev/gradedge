@@ -7,6 +7,7 @@ import {
   resolveCurrencyFromCountry,
   SupportedCurrency,
 } from "@/lib/currency/config";
+import { sanitizeNextPath, isVerifiedUser } from "@/lib/auth/redirects";
 
 function applyCurrencyHeaders(request: NextRequest, res: NextResponse): NextResponse {
   const existingCookie = request.cookies.get(CURRENCY_COOKIE_NAME)?.value;
@@ -107,10 +108,52 @@ export default async function proxy(request: NextRequest) {
     }
     // If student already has a complete profile, send to /student (prevent open redirects)
     if (role === "student" && isProfileCompleted) {
-      const dest = request.nextUrl.searchParams.get("returnTo");
-      const safeDest = dest && dest.startsWith("/") && !dest.startsWith("//") ? dest : "/student";
+      const safeDest = sanitizeNextPath(request.nextUrl.searchParams.get("returnTo"), "/student");
       return NextResponse.redirect(new URL(safeDest, request.url));
     }
+    return applyCurrencyHeaders(request, response);
+  }
+
+  // Handle /book route protection: requires logged-in user + verified email + complete profile
+  if (pathname === "/book" || pathname.startsWith("/book/")) {
+    if (!user) {
+      const registerUrl = new URL("/register", request.url);
+      registerUrl.searchParams.set("next", "/book");
+      registerUrl.searchParams.set("reason", "book");
+      return NextResponse.redirect(registerUrl);
+    }
+
+    if (!isVerifiedUser(user)) {
+      const verifyUrl = new URL("/verify-email", request.url);
+      if (user.email) verifyUrl.searchParams.set("email", user.email);
+      verifyUrl.searchParams.set("next", "/book");
+      return NextResponse.redirect(verifyUrl);
+    }
+
+    if (role === "student" && !isProfileCompleted) {
+      const completeUrl = new URL("/complete-profile", request.url);
+      completeUrl.searchParams.set("returnTo", "/book");
+      return NextResponse.redirect(completeUrl);
+    }
+
+    return applyCurrencyHeaders(request, response);
+  }
+
+  // Handle /mentor-apply and /mentor-application route protection
+  if (pathname.startsWith("/mentor-apply") || pathname.startsWith("/mentor-application")) {
+    if (!user) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("returnTo", "/mentor-apply");
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (!isVerifiedUser(user)) {
+      const verifyUrl = new URL("/verify-email", request.url);
+      if (user.email) verifyUrl.searchParams.set("email", user.email);
+      verifyUrl.searchParams.set("next", "/mentor-apply");
+      return NextResponse.redirect(verifyUrl);
+    }
+
     return applyCurrencyHeaders(request, response);
   }
 

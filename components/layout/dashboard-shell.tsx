@@ -32,6 +32,7 @@ import {
   Building2,
   FileCheck,
   UserCog,
+  UserCheck,
 } from "lucide-react";
 
 export interface DashboardNavSubItem {
@@ -91,6 +92,7 @@ export function DashboardShell({
     { label: "Support Requests", href: "/admin/projects", icon: FolderKanban },
     { label: "Bookings and Pool", href: "/admin/bookings", icon: CalendarCheck },
     { label: "Faculty Mentors", href: "/admin/mentors", icon: Award },
+    { label: "Mentor Onboarding", href: "/admin/mentor-applications", icon: UserCheck },
     { label: "Researchers", href: "/admin/students", icon: Users },
     { label: "Quality and Disputes", href: "/admin/disputes", icon: Scale },
     { label: "Institutional B2B", href: "/admin/institutions", icon: Building2 },

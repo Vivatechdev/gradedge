@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -18,8 +18,16 @@ import {
   Filter,
 } from "lucide-react";
 
+interface LinkedAccount {
+  id: string;
+  fullName: string;
+  email: string;
+}
+
 interface BookingItem {
   id: string;
+  studentId?: string | null;
+  linkedAccount?: LinkedAccount | null;
   candidateName: string;
   candidateEmail: string;
   mentorName: string;
@@ -28,6 +36,17 @@ interface BookingItem {
   timezone: string;
   meetingUrl: string;
   status: "confirmed" | "completed" | "pending_payment";
+}
+
+interface LeadItem {
+  id: string;
+  fullName: string;
+  email: string;
+  type: string;
+  message: string;
+  status: string;
+  createdAt: string;
+  linkedAccount?: LinkedAccount | null;
 }
 
 interface MentorFaculty {
@@ -40,19 +59,39 @@ interface MentorFaculty {
   status: "Available" | "At Capacity" | "On Leave";
 }
 
-const INITIAL_BOOKINGS: BookingItem[] = [];
-
-const MENTOR_POOL: MentorFaculty[] = [];
-
 export default function AdminBookingsPage() {
-  const [activeTab, setActiveTab] = useState<"sessions" | "mentors">("sessions");
+  const [activeTab, setActiveTab] = useState<"sessions" | "leads" | "mentors">("sessions");
   const [search, setSearch] = useState("");
+  const [bookings, setBookings] = useState<BookingItem[]>([]);
+  const [leads, setLeads] = useState<LeadItem[]>([]);
+  const [mentors, setMentors] = useState<MentorFaculty[]>([]);
 
-  const filteredBookings = INITIAL_BOOKINGS.filter(
+  useEffect(() => {
+    fetch("/api/admin/bookings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) {
+          setBookings(data.bookings || []);
+          setLeads(data.leads || []);
+          setMentors(data.mentors || []);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const filteredBookings = bookings.filter(
     (b) =>
       b.candidateName.toLowerCase().includes(search.toLowerCase()) ||
+      b.candidateEmail.toLowerCase().includes(search.toLowerCase()) ||
       b.mentorName.toLowerCase().includes(search.toLowerCase()) ||
       b.serviceTitle.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const filteredLeads = leads.filter(
+    (l) =>
+      l.fullName.toLowerCase().includes(search.toLowerCase()) ||
+      l.email.toLowerCase().includes(search.toLowerCase()) ||
+      l.type.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -101,7 +140,7 @@ export default function AdminBookingsPage() {
                 Upcoming Sessions
               </span>
               <CardTitle className="text-2xl font-serif text-navy">
-                {INITIAL_BOOKINGS.filter((b) => b.status === "confirmed").length} Sessions
+                {bookings.filter((b) => b.status === "confirmed").length} Sessions
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -115,7 +154,7 @@ export default function AdminBookingsPage() {
                 Faculty Mentors Active
               </span>
               <CardTitle className="text-2xl font-serif text-emerald-700">
-                {MENTOR_POOL.length} Scholars
+                {mentors.length} Scholars
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -129,8 +168,8 @@ export default function AdminBookingsPage() {
                 Total Pool Capacity
               </span>
               <CardTitle className="text-2xl font-serif text-navy">
-                {MENTOR_POOL.reduce((acc, m) => acc + m.activeMentees, 0)} /{" "}
-                {MENTOR_POOL.reduce((acc, m) => acc + m.capacity, 0)}
+                {mentors.reduce((acc, m) => acc + m.activeMentees, 0)} /{" "}
+                {mentors.reduce((acc, m) => acc + m.capacity, 0)}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -161,7 +200,17 @@ export default function AdminBookingsPage() {
                 : "border-transparent text-tone-muted hover:text-tone-heading"
             }`}
           >
-            Scheduled Consultations ({INITIAL_BOOKINGS.length})
+            Scheduled Consultations ({bookings.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("leads")}
+            className={`pb-2 px-1 text-sm font-sans font-semibold transition-colors cursor-pointer border-b-2 -mb-2.5 ${
+              activeTab === "leads"
+                ? "border-gold text-navy"
+                : "border-transparent text-tone-muted hover:text-tone-heading"
+            }`}
+          >
+            Leads ({leads.length})
           </button>
           <button
             onClick={() => setActiveTab("mentors")}
@@ -171,7 +220,7 @@ export default function AdminBookingsPage() {
                 : "border-transparent text-tone-muted hover:text-tone-heading"
             }`}
           >
-            Faculty Mentor Pool ({MENTOR_POOL.length})
+            Faculty Mentor Pool ({mentors.length})
           </button>
         </div>
 
@@ -213,6 +262,9 @@ export default function AdminBookingsPage() {
                     </div>
                     <div className="text-xs text-tone-heading font-medium">{b.candidateName}</div>
                     <div className="text-[11px] text-stone-400 break-all">{b.candidateEmail}</div>
+                    <div className="text-[11px] text-navy">
+                      {b.linkedAccount ? `Linked Account: ${b.linkedAccount.email}` : "Legacy Guest Booking"}
+                    </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-tone-rule/60 text-xs">
                       <div className="flex items-center gap-1 text-tone-muted">
                         <Clock className="w-3.5 h-3.5 text-stone-400" />
@@ -261,6 +313,9 @@ export default function AdminBookingsPage() {
                       <td className="py-3.5 px-4">
                         <div className="font-semibold text-tone-heading">{b.candidateName}</div>
                         <div className="text-[11px] text-stone-400">{b.candidateEmail}</div>
+                        <div className="text-[10px] font-mono text-navy mt-0.5">
+                          {b.linkedAccount ? `Account: ${b.linkedAccount.id.slice(0, 8)}...` : "Legacy Guest"}
+                        </div>
                       </td>
 
                       <td className="py-3.5 px-4 font-serif text-sm text-navy">
@@ -296,16 +351,82 @@ export default function AdminBookingsPage() {
           </div>
         )}
 
-        {/* Tab 2: Faculty Mentor Pool */}
+        {/* Tab 2: Leads with Linked Account */}
+        {activeTab === "leads" && (
+          <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
+            <div className="md:hidden divide-y divide-tone-rule">
+              {filteredLeads.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs text-stone-500">
+                  No leads recorded yet.
+                </div>
+              ) : (
+                filteredLeads.map((l) => (
+                  <div key={l.id} className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-semibold text-sm text-tone-heading">{l.fullName}</div>
+                        <div className="text-[11px] text-stone-400 break-all">{l.email}</div>
+                      </div>
+                      <Badge variant="outline">{l.type}</Badge>
+                    </div>
+                    <div className="text-[11px] text-navy font-mono">
+                      {l.linkedAccount ? `Linked Account: ${l.linkedAccount.email}` : "No Linked Account"}
+                    </div>
+                    {l.message && <p className="text-xs text-tone-muted line-clamp-2">{l.message}</p>}
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs font-sans">
+                <thead className="bg-paper border-b border-tone-rule text-[11px] uppercase tracking-wider text-tone-muted font-semibold">
+                  <tr>
+                    <th className="py-3 px-4">Contact</th>
+                    <th className="py-3 px-4">Linked Account</th>
+                    <th className="py-3 px-4">Type</th>
+                    <th className="py-3 px-4">Message</th>
+                    <th className="py-3 px-4 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-tone-rule">
+                  {filteredLeads.map((l) => (
+                    <tr key={l.id} className="hover:bg-paper/40 transition-colors">
+                      <td className="py-3.5 px-4">
+                        <div className="font-semibold text-tone-heading">{l.fullName}</div>
+                        <div className="text-[11px] text-stone-400">{l.email}</div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {l.linkedAccount ? (
+                          <span className="font-mono text-[11px] text-navy">
+                            {l.linkedAccount.fullName} ({l.linkedAccount.email})
+                          </span>
+                        ) : (
+                          <span className="text-stone-400 text-[11px]">Unlinked</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 capitalize">{l.type}</td>
+                      <td className="py-3.5 px-4 max-w-xs truncate text-tone-muted">{l.message}</td>
+                      <td className="py-3.5 px-4 text-right">
+                        <Badge variant="outline">{l.status}</Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 3: Faculty Mentor Pool */}
         {activeTab === "mentors" && (
           <div className="bg-white border border-tone-rule rounded-[4px] overflow-hidden shadow-2xs">
             <div className="md:hidden divide-y divide-tone-rule">
-              {MENTOR_POOL.length === 0 ? (
+              {mentors.length === 0 ? (
                 <div className="py-8 px-4 text-center text-xs text-stone-500">
                   No faculty mentors registered yet.
                 </div>
               ) : (
-                MENTOR_POOL.map((m) => (
+                mentors.map((m) => (
                   <div key={m.id} className="p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -351,7 +472,7 @@ export default function AdminBookingsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-tone-rule">
-                  {MENTOR_POOL.map((m) => (
+                  {mentors.map((m) => (
                     <tr key={m.id} className="hover:bg-paper/40 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="font-semibold text-tone-heading">{m.name}</div>

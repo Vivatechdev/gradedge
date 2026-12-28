@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { PageBreadcrumb, PageHero } from "@/components/marketing/page-components";
 import { Button } from "@/components/ui/button";
+import { GoldSquareMarker } from "@/components/ui/checklist";
 import {
   PPP_MEMBERSHIP_PLANS,
   COMPLEXITY_ADJUSTMENT_NOTE,
@@ -93,8 +94,9 @@ function PlanSelector() {
                     <p className="text-xs text-tone-muted mt-0.5">{p.description}</p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-tone-muted">
                       {p.features.map((f, i) => (
-                        <li key={i} className="flex items-center gap-1">
-                          <span className="text-gold font-bold">&check;</span> {f}
+                        <li key={i} className="flex items-center gap-1.5">
+                          <GoldSquareMarker className="mt-0" />
+                          <span>{f}</span>
                         </li>
                       ))}
                     </ul>

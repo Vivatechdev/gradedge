@@ -191,11 +191,6 @@ export default function AdminPricesPage() {
     <DashboardShell
       role="admin"
       title="Currency and Regional Pricing"
-      user={{
-        name: "Platform Administrator",
-        email: "freedom.sola@gradedge.internal",
-        institution: "Academic Administration",
-      }}
     >
       <div className="space-y-6 max-w-7xl font-sans">
         {/* Header Bar */}

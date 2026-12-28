@@ -217,7 +217,7 @@ export default function AcceleratorApplyPage() {
               disabled={isSubmitting}
               className="w-full sm:w-auto px-8 py-2.5 bg-gold text-navy font-semibold text-xs sm:text-sm rounded-[4px] transition-colors hover:bg-gold/90 disabled:opacity-50 cursor-pointer shadow-xs"
             >
-              {isSubmitting ? "Submitting Application..." : "Submit Accelerator Application &rarr;"}
+              {isSubmitting ? "Submitting Application..." : "Submit Accelerator Application →"}
             </button>
           </div>
         </form>

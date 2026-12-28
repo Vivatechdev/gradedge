@@ -58,6 +58,13 @@ export default function PrivacyPage() {
             To exercise your data protection rights, request document erasure, or submit privacy inquiries, please contact our data compliance officer at: support@getgradedge.com.
           </p>
         </section>
+
+        <section className="space-y-3">
+          <h2 className="type-h3 text-tone-heading">6. Mentor Onboarding, Identity Verification, and Payout Data</h2>
+          <p>
+            When you apply to join GradEdge as a mentor, we record explicit consent for application processing, identity verification, and electronic agreement execution. Referee details are stored strictly for internal records and we never send emails to referees. Government ID and selfie images submitted by shortlisted applicants are stored in private, access-restricted storage without saving ID numbers and are automatically deleted on schedule after the verification retention window. Payout bank account numbers and any required tax identifiers are encrypted at rest, with only the last four digits displayed. Declined applications are anonymised after 12 months, and applicants may export their application data or request deletion of uploaded documents at any time unless a legal hold applies.
+          </p>
+        </section>
       </div>
     </>
   );

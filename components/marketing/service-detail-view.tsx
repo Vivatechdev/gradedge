@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Checklist } from "@/components/ui/checklist";
 import { Badge } from "@/components/ui/badge";
 import { Photo } from "@/components/ui/photo";
 import { Check, ShieldCheck, Sparkles, BookOpen, Terminal, FileCode, Award, Users } from "lucide-react";
@@ -627,14 +628,12 @@ export function ServiceDetailView({
                                 {pkg.popular && <Badge variant="gold">Most Selected</Badge>}
                               </div>
                               <p className="text-xs text-tone-muted">{pkg.description}</p>
-                              <ul className="pt-2 space-y-1 text-[11px] text-tone-body">
-                                {pkg.includes.map((inc, i) => (
-                                  <li key={i} className="flex items-center gap-1.5">
-                                    <span className="text-gold font-bold">&check;</span>
-                                    <span>{inc}</span>
-                                  </li>
-                                ))}
-                              </ul>
+                              <Checklist
+                                items={pkg.includes}
+                                className="pt-2 space-y-1 text-[11px] text-tone-body"
+                                itemClassName="gap-2"
+                                markerClassName="mt-[5px]"
+                              />
                             </td>
                             <td className="p-4 sm:p-5 align-top text-tone-body font-medium">
                               {pkg.rounds_of_feedback}

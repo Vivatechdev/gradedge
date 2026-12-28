@@ -6,6 +6,7 @@ import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useStudent } from "@/components/layout/student-context";
 import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
+import { Checklist } from "@/components/ui/checklist";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -173,14 +174,11 @@ export default function StudentBillingPage() {
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-tone-heading block">
                     Included membership perks:
                   </span>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-tone-body">
-                    {plan.perks.map((p: string, i: number) => (
-                      <li key={i} className="flex items-start gap-1.5">
-                        <span className="text-gold font-bold">&check;</span>
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Checklist
+                    items={plan.perks}
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 space-y-0 text-xs text-tone-body"
+                    markerClassName="mt-[5px]"
+                  />
                 </div>
               )}
 

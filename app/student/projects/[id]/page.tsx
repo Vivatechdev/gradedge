@@ -29,6 +29,7 @@ import {
   UploadCloud,
   X,
   FileCheck,
+  Check,
 } from "lucide-react";
 
 export default function ProjectDetailPage({
@@ -350,7 +351,7 @@ export default function ProjectDetailPage({
                                 : "border-tone-rule bg-white text-transparent"
                             }`}
                           >
-                            {isDone ? "✓" : isInProgress ? "●" : ""}
+                            {isDone ? <Check className="w-3 h-3" /> : isInProgress ? <span className="w-1.5 h-1.5 rounded-full bg-amber-800" /> : null}
                           </div>
                           <div className="space-y-1">
                             <span className="font-serif text-sm font-medium text-tone-heading block">
@@ -487,7 +488,7 @@ export default function ProjectDetailPage({
                         {f.file_name}
                       </span>
                       <span className="text-[10px] text-tone-muted block">
-                        Version {f.version_label || "v1.0"} &bull; {Math.round((f.size_bytes || 250000) / 1024)} KB &bull;{" "}
+                        Version {f.version_label || "v1.0"} · {Math.round((f.size_bytes || 250000) / 1024)} KB ·{" "}
                         {f.visibility === "shared_with_mentor" ? "Shared with faculty mentor" : "Private draft"}
                       </span>
                     </div>

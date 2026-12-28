@@ -4,10 +4,12 @@ import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const initialEmail = searchParams.get("email") || "";
+  const nextPath = sanitizeNextPath(searchParams.get("next"), "");
 
   const [email, setEmail] = useState(initialEmail);
   const [resending, setResending] = useState(false);
@@ -39,7 +41,7 @@ function VerifyEmailContent() {
       const res = await fetch("/api/auth/resend-verification", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, next: nextPath || "/student" }),
       });
 
       const data = await res.json();
@@ -126,7 +128,7 @@ function VerifyEmailContent() {
 
         <div className="pt-4 border-t border-tone-rule">
           <Link
-            href="/login"
+            href={nextPath ? `/login?returnTo=${encodeURIComponent(nextPath)}` : "/login"}
             className="text-xs text-navy hover:text-gold transition-colors font-medium underline"
           >
             Proceed to Sign In &rarr;

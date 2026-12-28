@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Checklist } from "@/components/ui/checklist";
 import { cn } from "@/lib/utils";
 import { Edit3, CheckCircle, SplitSquareVertical, FileCheck, Layers } from "lucide-react";
 
@@ -147,11 +148,16 @@ export function RedlineDiffVisualizer({ className }: { className?: string }) {
               <p className="text-tone-body leading-relaxed">
                 &ldquo;While scholarly inquiry has extensively investigated instructional retention factors (e.g., Anderson and Thorne, 2021; Williams, 2023), the affective mechanisms mediated by administrative leadership remain under-theorized. Addressing this empirical void, the present investigation employs a convergent mixed-methods design integrating semi-structured phenomenology with structural equation modeling.&rdquo;
               </p>
-              <div className="pt-2 font-sans text-[11px] text-emerald-900 space-y-1">
-                <span className="font-semibold block">&check; Formal academic register and domain-specific lexicon</span>
-                <span className="font-semibold block">&check; Accurate epistemological phrasing (&lsquo;convergent mixed-methods&rsquo;)</span>
-                <span className="font-semibold block">&check; Seamless citation integration</span>
-              </div>
+              <Checklist
+                items={[
+                  "Formal academic register and domain-specific lexicon",
+                  "Accurate epistemological phrasing (\u2018convergent mixed-methods\u2019)",
+                  "Seamless citation integration",
+                ]}
+                className="pt-2 font-sans text-[11px] text-emerald-900 space-y-1"
+                itemClassName="font-semibold"
+                markerClassName="mt-[5px]"
+              />
             </div>
           </div>
         )}

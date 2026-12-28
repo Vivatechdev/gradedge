@@ -23,7 +23,7 @@ export default async function FullFaqPage() {
       id: "1",
       category: "Getting started",
       question: "Do I need to know what service I want before I book?",
-      answer: "No. Book a free twenty-minute consultation and tell us where you are in your research. We will review your degree requirements, deadline, and bottlenecks, and suggest an appropriate service or package.",
+      answer: "No. Create a free account first, then pick a time for a free twenty-minute consultation and tell us where you are in your research. We will review your degree requirements, deadline, and bottlenecks, and suggest an appropriate service or package.",
     },
     {
       id: "2",

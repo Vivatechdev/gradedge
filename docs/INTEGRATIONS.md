@@ -120,6 +120,44 @@ This document tracks all third-party integrations, environment variables, mock a
 
 ---
 
+### 10. CAPTCHA Verification Adapter (Mentor Applications)
+- **Environment Variables**:
+  - `CAPTCHA_PROVIDER`: Provider identifier (`turnstile`).
+  - `NEXT_PUBLIC_CAPTCHA_SITE_KEY`: Public site key for the widget.
+  - `CAPTCHA_SECRET_KEY`: Server-side verification secret key.
+- **Adapter**: `lib/adapters/captcha.ts` (`getCaptchaAdapter()`).
+- **Fallback / Mock**: When `CAPTCHA_SECRET_KEY` is missing and `MOCK_SERVICES=true`, `MockCaptchaAdapter` logs `[MOCK CAPTCHA]` and requires explicit user checkbox interaction rather than silently bypassing.
+
+---
+
+### 11. Identity Verification Adapter (Mentor Shortlist)
+- **Environment Variables**:
+  - `ID_VERIFICATION_PROVIDER`: `manual` (default stub), `veriff`, `persona`, or `smile_id`.
+  - `ID_VERIFICATION_API_KEY`: Server-side API key for the automated provider.
+  - `ID_VERIFICATION_API_URL`: Provider session endpoint URL.
+  - `ID_VERIFICATION_WEBHOOK_SECRET`: HMAC-SHA256 webhook signature secret.
+- **Adapter**: `lib/adapters/id-verification.ts` (`IdVerificationProvider` with `createSession`, `handleWebhook`, and `mapProviderResult` -> `verified | failed | needs_review`).
+- **Plugging in Smile ID / Persona / Veriff**: Set `ID_VERIFICATION_PROVIDER` (`smile_id` / `persona` / `veriff`), `ID_VERIFICATION_API_KEY`, `ID_VERIFICATION_API_URL`, and `ID_VERIFICATION_WEBHOOK_SECRET`, and point the provider webhook to `/api/webhooks/id-verification` (or adapt `LiveIdVerificationAdapter` payload mapping if custom fields are needed).
+- **Fallback / Mock**: When `ID_VERIFICATION_PROVIDER=manual` or `ID_VERIFICATION_API_KEY` is missing, `ManualIdVerificationAdapter` logs `[MOCK ID Verification]` and lets shortlisted applicants upload a government ID and selfie to the private `id-verification` bucket for admin review. ID numbers are never stored, and images are purged after `id_retention_days` by `/api/cron/id-retention`.
+
+---
+
+### 12. Document Virus-Scan Hook
+- **Environment Variables**:
+  - `VIRUS_SCAN_API_KEY`: Optional malware scanning API key for `application-docs` uploads.
+- **Adapter**: `lib/adapters/virus-scan.ts` (`scanUploadedFile()`).
+- **Fallback / Mock**: Logs `[MOCK VirusScan]` when `VIRUS_SCAN_API_KEY` is unset.
+
+---
+
+### 13. Mentor Payout Field Encryption & Paystack Recipients
+- **Environment Variables**:
+  - `PAYOUT_ENCRYPTION_KEY`: 32+ character secret used for AES-256-GCM field-level encryption of mentor bank account numbers and tax IDs (`lib/security/encryption.ts`).
+  - `PAYSTACK_SECRET_KEY`: Existing Paystack key reused for `resolveAccountName` and `createTransferRecipient` (`lib/payments/paystack.ts`). Never calls live mode (`sk_live_`) from development.
+- **Fallback / Mock**: When Paystack Transfers are not enabled, the mentor's country is unsupported, or keys are in test/mock mode, recipient creation falls back to a stub (`provider_mode = 'stub'`), encrypts and masks the account number (`******1234`), and informs the mentor neutrally.
+
+---
+
 ## Checklist for Adding New Integrations
 1. Define a TypeScript interface in `lib/<service>/types.ts`.
 2. Implement the real provider and a mock fallback adapter that logs `[MOCK <Service>]`.

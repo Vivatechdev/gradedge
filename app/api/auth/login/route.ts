@@ -8,6 +8,7 @@ import {
   recordFailedLoginAttempt,
   resetLoginRateLimit,
 } from "@/lib/auth/server";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 
 export async function POST(request: Request) {
   try {
@@ -118,14 +119,15 @@ export async function POST(request: Request) {
     }
 
     // If a valid safe internal returnTo was requested, honor it only when it matches the user's portal
-    if (returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")) {
+    const safeReturnTo = sanitizeNextPath(returnTo, "");
+    if (safeReturnTo) {
       const isAllowedReturn =
-        (role === "admin" && returnTo.startsWith("/admin")) ||
-        (role === "mentor" && returnTo.startsWith("/mentor")) ||
-        (role === "student" && !returnTo.startsWith("/admin") && !returnTo.startsWith("/mentor"));
+        (role === "admin" && safeReturnTo.startsWith("/admin")) ||
+        (role === "mentor" && safeReturnTo.startsWith("/mentor")) ||
+        (role === "student" && !safeReturnTo.startsWith("/admin") && !safeReturnTo.startsWith("/mentor"));
 
       if (isAllowedReturn) {
-        target = returnTo;
+        target = safeReturnTo;
       }
     }
 

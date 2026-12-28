@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Checklist } from "@/components/ui/checklist";
 import { ShieldCheck, Lock, AlertCircle, Info, CheckCircle2, UserCheck } from "lucide-react";
 import { Currency, PaymentPurpose, formatMoney } from "@/lib/payments/types";
 import {
@@ -196,14 +197,11 @@ export function CheckoutForm({
         <p className="text-xs text-tone-muted leading-relaxed">{description}</p>
 
         {includes.length > 0 && (
-          <ul className="space-y-1.5 pt-2 text-xs text-tone-body">
-            {includes.map((inc, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="text-gold font-bold">&check;</span>
-                <span>{inc}</span>
-              </li>
-            ))}
-          </ul>
+          <Checklist
+            items={includes}
+            className="space-y-1.5 pt-2 text-xs text-tone-body"
+            markerClassName="mt-[5px]"
+          />
         )}
       </div>
 

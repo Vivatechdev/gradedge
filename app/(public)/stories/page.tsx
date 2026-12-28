@@ -91,7 +91,7 @@ export default async function StudentStoriesIndexPage() {
             >
               <div className="space-y-3">
                 <span className="type-micro text-gold">
-                  {story.study_level ? `${story.study_level} &bull; ` : ""}
+                  {story.study_level ? `${story.study_level} · ` : ""}
                   {story.field_of_study ?? "Research"}
                 </span>
                 {story.headline && (

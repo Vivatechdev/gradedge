@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { Check } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -42,8 +43,8 @@ export default function ForgotPasswordPage() {
     <AuthShell title="Reset your password">
       {submitted ? (
         <div className="space-y-5 text-center font-sans py-4">
-          <div className="w-12 h-12 rounded-[4px] bg-forest/10 text-forest flex items-center justify-center mx-auto text-xl font-serif">
-            ✓
+          <div className="w-12 h-12 rounded-[4px] bg-forest/10 text-forest flex items-center justify-center mx-auto">
+            <Check className="w-6 h-6" />
           </div>
           <div className="space-y-2">
             <h2 className="font-serif text-xl font-medium text-tone-heading">

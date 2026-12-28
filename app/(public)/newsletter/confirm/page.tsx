@@ -4,6 +4,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { PageBreadcrumb } from "@/components/marketing/page-components";
 import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 
 function NewsletterConfirmContent() {
   const searchParams = useSearchParams();
@@ -38,8 +39,8 @@ function NewsletterConfirmContent() {
 
   return (
     <div className="site-container py-16 md:py-24 max-w-xl text-center space-y-6">
-      <div className="w-12 h-12 bg-success/10 border border-success/30 rounded-[2px] flex items-center justify-center mx-auto text-success font-bold text-xl">
-        &check;
+      <div className="w-12 h-12 bg-success/10 border border-success/30 rounded-[2px] flex items-center justify-center mx-auto text-success">
+        <Check className="w-6 h-6" />
       </div>
 
       <div className="space-y-2">

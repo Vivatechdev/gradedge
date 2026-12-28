@@ -324,6 +324,135 @@ export class PaystackProvider implements PaymentProvider {
       rawPayload: data.data,
     };
   }
+
+  /**
+   * Resolves a bank account name via Paystack (or falls back to stub in dev/unsupported countries).
+   */
+  async resolveAccountName(
+    accountNumber: string,
+    bankCode: string
+  ): Promise<{ resolved: boolean; accountName?: string; mocked?: boolean; reason?: string }> {
+    if (process.env.NODE_ENV !== "production" && this.secretKey.startsWith("sk_live_")) {
+      throw new Error("Refusing to call Paystack live mode from development.");
+    }
+
+    if (this.isMock || !this.secretKey || !bankCode) {
+      console.log(`[MOCK Paystack] resolveAccountName stub for bank=${bankCode || "manual"}`);
+      return {
+        resolved: true,
+        accountName: undefined,
+        mocked: true,
+        reason: "Stub mode active; account name kept as entered.",
+      };
+    }
+
+    try {
+      const response = await fetch(
+        `https://api.paystack.co/bank/resolve?account_number=${encodeURIComponent(
+          accountNumber
+        )}&bank_code=${encodeURIComponent(bankCode)}`,
+        {
+          method: "GET",
+          headers: { Authorization: `Bearer ${this.secretKey}` },
+        }
+      );
+      const data = await response.json();
+      if (!response.ok || !data.status) {
+        console.warn(`[Paystack] resolveAccountName fallback: ${data?.message || response.status}`);
+        return {
+          resolved: false,
+          mocked: true,
+          reason: data?.message || "Account resolution unavailable; saved for manual review.",
+        };
+      }
+      return {
+        resolved: true,
+        accountName: data.data?.account_name,
+        mocked: false,
+      };
+    } catch (err: any) {
+      return {
+        resolved: false,
+        mocked: true,
+        reason: err?.message || "Paystack resolve fallback.",
+      };
+    }
+  }
+
+  /**
+   * Creates a Paystack transfer recipient (or falls back to stub if Transfers disabled or country unsupported).
+   */
+  async createTransferRecipient(params: {
+    name: string;
+    accountNumber: string;
+    bankCode: string;
+    currency?: string;
+  }): Promise<{ created: boolean; recipientCode?: string; mocked?: boolean; reason?: string }> {
+    if (process.env.NODE_ENV !== "production" && this.secretKey.startsWith("sk_live_")) {
+      throw new Error("Refusing to call Paystack live mode from development.");
+    }
+
+    const supportedCurrencies = ["NGN", "GHS", "ZAR", "KES"];
+    const currency = (params.currency || "NGN").toUpperCase();
+
+    if (
+      this.isMock ||
+      !this.secretKey ||
+      !params.bankCode ||
+      !supportedCurrencies.includes(currency)
+    ) {
+      console.log(
+        `[MOCK Paystack] createTransferRecipient stub for ${params.name} (${currency})`
+      );
+      return {
+        created: true,
+        recipientCode: `RCP_mock_${Date.now()}`,
+        mocked: true,
+        reason: !supportedCurrencies.includes(currency)
+          ? `Country currency ${currency} saved via manual payout stub.`
+          : "Stub mode active; payout recipient saved for verification.",
+      };
+    }
+
+    try {
+      const response = await fetch("https://api.paystack.co/transferrecipient", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${this.secretKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          type: "nuban",
+          name: params.name,
+          account_number: params.accountNumber,
+          bank_code: params.bankCode,
+          currency,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.status) {
+        console.warn(`[Paystack] createTransferRecipient fallback: ${data?.message || response.status}`);
+        return {
+          created: false,
+          recipientCode: `RCP_stub_${Date.now()}`,
+          mocked: true,
+          reason: data?.message || "Paystack Transfers not enabled; saved via stub.",
+        };
+      }
+      return {
+        created: true,
+        recipientCode: data.data?.recipient_code,
+        mocked: false,
+      };
+    } catch (err: any) {
+      return {
+        created: false,
+        recipientCode: `RCP_stub_${Date.now()}`,
+        mocked: true,
+        reason: err?.message || "Paystack recipient fallback.",
+      };
+    }
+  }
 }
 
 export const paystack = new PaystackProvider();

@@ -23,6 +23,9 @@ async function handleJob(request: NextRequest) {
       `${siteUrl}/api/cron/expiring-bookings`,
       `${siteUrl}/api/cron/membership-checks`,
       `${siteUrl}/api/cron/daily-admin-digest`,
+      `${siteUrl}/api/cron/id-retention`,
+      `${siteUrl}/api/cron/mentor-reminders`,
+      `${siteUrl}/api/cron/mentor-privacy`,
     ];
 
     const results: Record<string, any> = {};

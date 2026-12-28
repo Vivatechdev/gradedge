@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { RegisterSchema } from "@/lib/validators";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/auth/server";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 import { sendVerificationEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
 
     const adminSupabase = createServiceRoleClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getgradedge.com";
+    const safeNext = sanitizeNextPath(json.next, "/student");
 
     // 2. Generate signup user & verification token via Admin API (bypasses Supabase default localhost mailer)
     const { data: linkData, error: authError } = await adminSupabase.auth.admin.generateLink({
@@ -111,7 +113,7 @@ export async function POST(request: Request) {
           if (!retryError && retryToken) {
             const retryUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
               retryToken
-            )}&type=magiclink&next=/student`;
+            )}&type=magiclink&next=${encodeURIComponent(safeNext)}`;
 
             const emailRes = await sendVerificationEmail({
               to: email,
@@ -132,7 +134,7 @@ export async function POST(request: Request) {
         return NextResponse.json({
           success: true,
           requiresVerification: true,
-          redirectTo: `/verify-email?email=${encodeURIComponent(email)}`,
+          redirectTo: `/verify-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(safeNext)}`,
           message: "Please check your email to complete registration.",
         });
       }
@@ -176,7 +178,7 @@ export async function POST(request: Request) {
       if (hashedToken) {
         const verificationUrl = `${siteUrl}/api/auth/callback?token_hash=${encodeURIComponent(
           hashedToken
-        )}&type=signup&next=/student`;
+        )}&type=signup&next=${encodeURIComponent(safeNext)}`;
 
         const emailRes = await sendVerificationEmail({
           to: email,
@@ -200,7 +202,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       requiresVerification: true,
-      redirectTo: `/verify-email?email=${encodeURIComponent(email)}`,
+      redirectTo: `/verify-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(safeNext)}`,
       user: {
         id: user?.id,
         email: user?.email,

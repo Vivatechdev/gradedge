@@ -15,6 +15,7 @@ import {
 import { SectionLabel } from "@/components/ui/editorial";
 import { AccordionItem, Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Checklist } from "@/components/ui/checklist";
 
 export const revalidate = 3600;
 
@@ -138,14 +139,11 @@ export default async function MembershipPage() {
                     {p.description}
                   </p>
 
-                  <ul className="space-y-2.5">
-                    {p.features.map((f, i) => (
-                      <li key={i} className="text-xs text-tone-muted flex items-start gap-2 leading-relaxed">
-                        <span className="text-gold font-bold">&check;</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Checklist
+                    items={p.features}
+                    className="space-y-2.5"
+                    itemClassName="text-xs text-tone-muted leading-relaxed"
+                  />
                 </div>
 
                 <div className="pt-6">

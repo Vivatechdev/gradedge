@@ -11,6 +11,11 @@ export interface NavItem {
   children?: NavItem[];
 }
 
+export const MENTOR_CTA: NavItem = {
+  label: "Become a mentor",
+  href: "/become-a-mentor",
+};
+
 export const PRIMARY_NAV: NavItem[] = [
   {
     label: "Services",
@@ -107,6 +112,7 @@ export const FOOTER_COLUMNS: { heading: string; links: NavItem[] }[] = [
       { label: "How It Works", href: "/about/how-it-works" },
       { label: "Academic Integrity", href: "/about/academic-integrity" },
       { label: "FAQ", href: "/faq" },
+      { label: "Become a mentor", href: "/become-a-mentor" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -116,6 +122,7 @@ export const LEGAL_LINKS: NavItem[] = [
   { label: "Terms of Service", href: "/legal/terms" },
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Academic Integrity Policy", href: "/legal/academic-integrity" },
+  { label: "Mentor Code of Conduct", href: "/legal/mentor-code-of-conduct" },
   { label: "Refund Policy", href: "/legal/refunds" },
   { label: "Cookie Policy", href: "/legal/cookies" },
   { label: "Acceptable Use", href: "/legal/acceptable-use" },
@@ -129,6 +136,8 @@ export const ALL_STATIC_ROUTES: string[] = [
   "/about",
   "/about/how-it-works",
   "/about/academic-integrity",
+  "/become-a-mentor",
+  "/legal/mentor-code-of-conduct",
   "/services",
   "/services/dissertation-support",
   "/services/data-analysis",
