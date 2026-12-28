@@ -16,11 +16,11 @@ export interface StudentUser {
 
 const StudentUserContext = createContext<StudentUser>({
   id: "",
-  name: "Doctoral Candidate",
-  email: "scholar@university.edu",
-  institution: "Postgraduate Researcher",
-  studyLevel: "Doctoral / PhD",
-  fieldOfStudy: "Research Methodology",
+  name: "",
+  email: "",
+  institution: "",
+  studyLevel: "",
+  fieldOfStudy: "",
   timezone: "UTC",
 });
 

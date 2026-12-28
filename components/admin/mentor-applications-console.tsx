@@ -48,9 +48,9 @@ export function MentorApplicationsConsole() {
   const [bulkTarget, setBulkTarget] = useState("shortlisted");
 
   // CSV Import state
-  const [csvText, setCsvText] = useState("email,full_name,country,disciplines\ndr.ada@university.edu,Dr. Ada Okafor,Nigeria,Social Sciences");
-  const [preApprovedSteps, setPreApprovedSteps] = useState<string[]>(["shortlisted"]);
-  const [preApprovedReason, setPreApprovedReason] = useState("Invited senior faculty");
+  const [csvText, setCsvText] = useState("email,full_name,country,disciplines\n");
+  const [preApprovedSteps, setPreApprovedSteps] = useState<string[]>([]);
+  const [preApprovedReason, setPreApprovedReason] = useState("");
   const [importResult, setImportResult] = useState<any>(null);
 
   // Config state
